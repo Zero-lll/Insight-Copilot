@@ -122,7 +122,7 @@ const bound=(()=>{
      d.runs.forEach(r=>add(log,'p',runLine(r)))
     })
    }
-   action(tools,'查看原始证据',()=>{$('drawer').classList.remove('wide');$('explore').click()})
+   action(tools,'查看来源',()=>{$('drawer').classList.remove('wide');$('explore').click()})
    for(const s of d.sources){
     const block=add(p,'section','','sourceEntry')
     const head=add(block,'div','','sourceHead')
@@ -157,7 +157,7 @@ const bound=(()=>{
     for(const x of d.items){
      const entry=add(out,'section','','sourceEntry')
      add(entry,'small',sourceText(x)+' · '+x.quality);add(entry,'p',x.title||'原帖来源')
-     if(legal(x)){const link=add(entry,'a','查看原始证据 ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.onclick=()=>track('evidence_view')}
+     if(legal(x)){const link=add(entry,'a','查看来源 ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.onclick=()=>track('evidence_view')}
     }
    }catch(e){out.textContent=e.message}finally{go.disabled=false}
   }
@@ -201,13 +201,13 @@ const bound=(()=>{
     if(r.needs_confirmation){
      const l=add(out,'label','','repoChoice');c=add(l,'input','');c.type='checkbox';l.append('已确认仓库属于生成式 AI 创作工具')
     }
-    action(out,s?'确认更新反馈':'开始采集',async()=>{
+    action(out,s?'确认同步':'确认同步',async()=>{
      if(c&&!c.checked){note.textContent='请确认产品所属领域。';return}
      const task_id=crypto.randomUUID().replaceAll('-','')
      fields.disabled=key.disabled=preview.disabled=true
      out.replaceChildren();note.textContent='正在提交授权请求…'
      const log=add(out,'ol','')
-     const cancel=action(out,'停止同步',async()=>{
+     const cancel=action(out,'取消同步',async()=>{
       cancel.disabled=true
       try{const r=await post('/cancel',{task_id});note.textContent=r.ok?'停止请求已提交，等待同步状态。':'未能提交停止请求。'}catch{note.textContent='无法确认停止，请查看同步记录。'}
      })

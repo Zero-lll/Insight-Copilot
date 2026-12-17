@@ -6,13 +6,59 @@
 
 面向 AI 产品经理、运营和用户研究人员的垂直研究 Agent。它用 SQL 计算反馈规模与趋势，用全文和向量检索查找具体场景，将统计事实、原文依据和产品假设分开呈现。
 
-[快速体验](#快速体验) · [研究方法](outputs/V2/skills/SKILL.md) · [执行器](outputs/V2/dual22/agent.py) · [检索实验](outputs/V2/retrieval22/holdout.json)
+[免安装案例](#免安装案例) · [本地启动](#本地启动) · [产品演进与失败复盘](docs/portfolio.md) · [代码导航](#代码导航)
 
-![Insight Copilot 研究入口](docs/home.png)
+## 免安装案例
 
-## 快速体验
+**如果只能改一处新手引导，应该先改哪里？** 以 ComfyUI 为例，用户描述的“模型用不了”可能发生在三个环节。先问“界面能打开吗”，再问“模型列表里看得到文件吗”，可以把同一句反馈分流到不同排查路径。
 
-**下载后可以自己提问。** 默认入口运行本机研究 Agent，支持 SQL 统计、全文和向量检索、模型归纳、图表、引用核对、追问及报告导出。附带六款创作工具的 19 条真实问题摘要和原帖链接。你也可以同步公开 GitHub Issues，在自己的电脑上建立研究库。
+<details open>
+<summary>查看安装与模型配置的证据、建议和验证方法</summary>
+
+| 可观察现象 | 回到 GitHub 核验 | 产品动作 |
+| --- | --- | --- |
+| 桌面安装程序提前退出 | [#12956](https://github.com/Comfy-Org/ComfyUI/issues/12956) | 保留退出码，提示采集最小复现信息。仅凭退出码无法定位根因 |
+| 文件已下载，列表里找不到 | [#2910](https://github.com/Comfy-Org/ComfyUI/issues/2910) · [#10711](https://github.com/Comfy-Org/ComfyUI/issues/10711) | 显示扫描目录、子目录规则和刷新入口 |
+| 文件存在但加载失败 | [#4186](https://github.com/Comfy-Org/ComfyUI/issues/4186) | 单独检查模型架构和节点兼容性 |
+
+建议优先试行按环节分流的排障指南。在同一系统版本比较有无引导时定位指定模型的操作步骤，再独立核对首次生成。以上为历史案例与待验证方案，没有线上效果数据。
+
+</details>
+
+<details>
+<summary>竞品案例 · 两款工具的用户都需要更好的遮罩，改法相同吗？</summary>
+
+[ComfyUI #6045](https://github.com/Comfy-Org/ComfyUI/issues/6045) 报告安卓端无法绘制，[#9925](https://github.com/Comfy-Org/ComfyUI/issues/9925) 提出透明度与填充需求。[Fooocus #3539](https://github.com/lllyasviel/Fooocus/issues/3539) 关注点选区域和留白调节。前者可先复测绘制动作是否可用，后者可用同一张图对比局部修改的可控性。这些案例不能用于产品排名。
+
+</details>
+
+<details>
+<summary>工作流案例 · 保存图片后，为什么还要测试重新导入？</summary>
+
+[InvokeAI #1101](https://github.com/invoke-ai/InvokeAI/issues/1101) 涉及面部工具配置，[#7335](https://github.com/invoke-ai/InvokeAI/issues/7335) 涉及预处理缩放。[Fooocus #2545](https://github.com/lllyasviel/Fooocus/issues/2545) 涉及不同配置下的导入。建议把保存、关闭、重新打开、逐字段比对纳入同一个验收任务。
+
+</details>
+
+### 界面演示
+
+下图来自本机浏览器的离线走查。点击图片可以查看大图。当前没有公网应用地址。
+
+| 提出问题 | 检查统计与洞察 | 点开引用 |
+| --- | --- | --- |
+| [![研究首页](docs/home.png)](docs/home.png) | [![结果](docs/research.png)](docs/research.png) | [![核验来源](docs/source.png)](docs/source.png) |
+
+## 本地启动
+
+无需密钥即可输入自己的问题。下载仓库并解压后，在根目录用 Python 3.13 运行以下命令，打开 [本机工作台](http://127.0.0.1:8640/)。
+
+```bash
+python run.py --local --fts-only
+```
+
+**首次运行只有 19 条研究摘要。** 这些中文转述覆盖六款工具，附 GitHub 链接。输入问题后会实际查询本地库。查看历史报告用 `python demo.py`，访问 [案例回放](http://127.0.0.1:8642/)。
+
+<details>
+<summary>启用 AI 归纳和向量检索 · Windows / macOS / Linux 完整安装</summary>
 
 ### 1. 安装
 
@@ -46,6 +92,13 @@ cp .env.example .env
 
 Windows 执行 `.\.venv\Scripts\python.exe run.py`，macOS 或 Linux 激活虚拟环境后执行 `python run.py`。首次启动会下载并校验本地向量模型，建立 SQLite 和 FAISS 索引。打开 [本机工作台](http://127.0.0.1:8640/)，按 Ctrl+C 停止。若仅需本地检索，不需要密钥或第三方 Python 包，执行 `python run.py --local --fts-only`。
 
+
+先运行 `python run.py --check` 可检查本机依赖、SQLite、端口、目录权限和配置。检查不调用模型，也不验证账户余额。Windows 请使用上面的虚拟环境解释器。
+
+</details>
+
+## 核心场景
+
 | 想做什么 | 可以直接输入 |
 | --- | --- |
 | 统计反馈规模 | 统计 Fooocus 主帖数量 |
@@ -53,18 +106,7 @@ Windows 执行 `.\.venv\Scripts\python.exe run.py`，macOS 或 Linux 激活虚�
 | 竞品分析 | 对比 ComfyUI 和 Fooocus 的遮罩痛点和反馈数量 |
 | 查看趋势 | 画出 InvokeAI 的反馈趋势 |
 
-![浏览器实测，跨产品主题分析](docs/research.png)
-
-**从摘要到原帖**　初始摘要为编辑转述，不是逐字原文。运行 `python run.py --local --fetch --prepare` 可在本机补取来源原文，再启动服务。使用虚拟环境时，Windows 请把本文后续命令中的 `python` 替换为 `.\.venv\Scripts\python.exe`。也可在“研究数据”添加公开仓库、预览范围和增量同步。GitHub 匿名额度用尽时，已有样本仍可研究。
-
-<details>
-<summary>查看证据面板和历史案例</summary>
-
-![证据及原帖链接](docs/source.png)
-
-独立的 `python demo.py` 仅用于免密钥回放，访问 [历史案例](http://127.0.0.1:8642/)。三个案例涉及首次出图、设置复用和局部重绘，保留 13 条来源链接。案例统计与当前本地研究库分开显示。
-
-</details>
+[同步 GitHub 原帖与添加来源](docs/guide.md) · [查看公开样本](outputs/V2/sources21/starter.json)
 
 ## 研究引擎
 
@@ -88,7 +130,14 @@ flowchart LR
 
 ## 离线评测
 
-公开案例使用 2022-08-18 至 2026-12-14 的历史快照，共 25,237 条清洗主帖。本地 v2 经增量更新后共 25,238 条，其中 24,430 条进入向量索引。两个版本分开计数。公开仓库不分发这些主帖的全文。
+| 数据口径 | 数量 | 用途 |
+| --- | ---: | --- |
+| 历史清洗库 v0 | 25,237 | 历史案例、离线评测，2022-08-18 至 2026-12-14 |
+| 增量库 v2 | 25,238 | 更新后去重主帖，含净增一条 |
+| v2 向量索引 | 24,430 | 进入索引的主帖数，占增量库 96.80%，不是切片数 |
+| 公开启动库 | 19 | 六产品编辑摘要，和私有快照独立，不包含完整研究库 |
+
+[口径、证据及限制](docs/portfolio.md)
 
 ### 检索策略
 
@@ -109,6 +158,23 @@ flowchart LR
 
 [正式评测协议](outputs/V2/dual22/protocol.json)另设 12 道留出题，依赖新增产品的真实迁移。本发布快照未包含其成绩。实验包含程序校验和独立模型辅助评审，未进行真人金标准标注、真实用户投放或线上增长验证。
 
+
+## 产品迭代
+
+开发集曾出现“引用全部可定位，但无法支持建议”的失败。两道定性题在三条执行路径上复测，第一轮通过 0/6，第二轮 3/6。旅程题通过，安装题仍失败。这里是六次运行、两道题，不能推算总体通过率。[从 V1 到 V2.2 的决策与回归](docs/portfolio.md) · [逐项检查](docs/dev-regression.json)
+
+## 部署与测试
+
+仅支持本机回环访问。需要更换端口时追加 `--port 8765`。请勿将带管理接口和个人密钥的本机服务直接暴露到公网。[安装与排障](docs/guide.md) · [离线 CI](.github/workflows/ci.yml)
+
+```bash
+python tests/smoke.py
+python tests/evidence.py
+python tests/transport.py
+```
+
+SDK 测试要求安装模型依赖，使用本地 HTTP 测试响应，无需真实密钥。自动化结果不能代表真实用户体验。
+
 ## 代码导航
 
 | 目录 | 内容 |
@@ -118,19 +184,3 @@ flowchart LR
 | [backend](outputs/V2/backend) · [skills](outputs/V2/skills) · [dual22](outputs/V2/dual22) | 研究范围、专业方法、通道调度及证据核验 |
 | [rag22](outputs/V2/rag22) · [retrieval22](outputs/V2/retrieval22) | 本地向量索引、增量复用和检索评测 |
 | [charts21](outputs/V2/charts21) · [label22](outputs/V2/label22) | 统计图表和探索标签校验 |
-
-## 运行验证
-
-在仓库根目录执行。前两项在隔离环境检查启动和模型接口，SDK 测试使用本地 HTTP 测试响应，不访问商业模型。第三项下载或复用向量模型，核对本机索引。最后两项单独验证历史回放入口。
-
-```bash
-python tests/smoke.py
-python tests/transport.py
-python run.py --local --prepare
-python outputs/V2/deploy/bundle.py
-python outputs/V2/deploy/test_bundle22.py
-```
-
-[操作指南、故障排查与迭代记录](docs/guide.md) · [本机数据初始化](outputs/V2/sources21/starter.py) · [按链接恢复原帖](outputs/V2/sources21/restore.py) · [模型网关与费用记录](outputs/V2/gateway.py)
-
-历史实验基于独立研究库。为保护内容和个人信息，仓库不含私有主帖全文、个人凭据、历史用户行为或原始模型调用日志。无需这些文件即可启动研究。

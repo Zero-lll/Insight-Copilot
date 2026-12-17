@@ -5,7 +5,6 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'outputs/V2'))
 import gateway as g,sources21 as src
 from dual22.agent import execute
-from rag22 import ensure
 with tempfile.TemporaryDirectory() as td:
     g.base=Path(td)
     g.DB=g.base/'test.sqlite'

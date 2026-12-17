@@ -121,7 +121,7 @@ function article(r){
  add(a,'div',tag(r),'tag');add(a,'h2',r.title);add(a,'p',r.summary,'lead')
  add(a,'small',context(r)+'　/　'+r.ev.length+(meta.mode==='public'?' 条来源链接':' 条展示引文'));if(window.ICCharts)window.ICCharts.mount(add(a,'div',''),r,remember);else chart(a,r.counts)
  const cited=new Set
- function cite(p,i){if(!r.ev[i])return;const b=action(p,'['+(i+1)+']',()=>evidence(r.ev[i],i,r.task_id),'cite');b.setAttribute('aria-label','查看原始证据 '+(i+1));cited.add(i)}
+ function cite(p,i){if(!r.ev[i])return;const b=action(p,'['+(i+1)+']',()=>evidence(r.ev[i],i,r.task_id),'cite');b.setAttribute('aria-label','查看来源 '+(i+1));cited.add(i)}
  r.parts.forEach(([h,s,ids])=>{
   const heading=add(a,'div','','heading');add(heading,'h3',h)
   action(heading,'复制洞察',e=>copy(e.currentTarget,[h,s,...ids.map(i=>legal(r.ev[i])?r.ev[i].url:'')].join('\n')),'noprint')
@@ -157,7 +157,7 @@ function article(r){
   track('follow_up',r.task_id);run(bound.deep(r,question,follow.value.trim()))
  }
  follow.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)deepen()}
- action(f,'深入分析',deepen,'solid');action(f,'重新执行研究',()=>run({question:r.q,products:r.scope?.products||Object.keys(r.counts),from:r.scope?.from,to:r.scope?.to,sources:r.scope?.sources||[],version:'latest'}));action(f,'新建研究',()=>home(true))
+ action(f,'深入分析',deepen,'solid');action(f,'重新研究',()=>run({question:r.q,products:r.scope?.products||Object.keys(r.counts),from:r.scope?.from,to:r.scope?.to,sources:r.scope?.sources||[],version:'latest'}));action(f,'新建研究',()=>home(true))
 }
 
 
@@ -246,7 +246,7 @@ const names={fulltext:'查找相关资料',hybrid:'查找相关资料',scope:'�
 function failed(req,message){
  const el=$('result');el.replaceChildren();add(el,'p',message)
  action(el,'修改问题',()=>{home();$('query').value=req.question||'';$('query').focus()})
- action(el,'重试',()=>run(req),'solid');action(el,'查看历史案例',()=>run({case:0}))
+ action(el,'重试',()=>run(req),'solid');action(el,'查看精选案例',()=>run({case:0}))
 }
 async function run(req){
  stop()
