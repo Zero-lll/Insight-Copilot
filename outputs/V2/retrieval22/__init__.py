@@ -50,7 +50,7 @@ def quote(row,span,tokens):
         block=text[lo:hi]
         for m in re.finditer(r'[^\n。！？]{1,196}',block):
             q=m[0].strip()
-            if len(q)<6 or not safe(q) or re.search(r'(?i)隐去|脱敏|[<>@\\]|https?:|\d{8}|ignore (all|these)|prompt injection|system message',q):continue
+            if re.search(r'(?i)\[(redacted|restricted|removed|deleted|masked)\]',q) or len(q)<6 or not safe(q) or re.search(r'(?i)隐去|脱敏|[<>@\\]|https?:|\d{8}|ignore (all|these)|prompt injection|system message',q):continue
             hit=sum(t in q.lower() for t in tokens)
             score=hit+0.5*(field=='title')+0.75*bool(span and field==span[0])
             scores.append((score,q))

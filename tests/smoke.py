@@ -34,6 +34,8 @@ def check(browser=False):
             assert rep['chart']['denominator']==4==sum(x['value'] for x in rep['chart']['rows'])
             assert {e['product'] for e in rep['ev']}=={'Fooocus','ComfyUI'}
             assert all('摘要' in e['quality'] and e['quote'].startswith('研究摘要') and e['url'].startswith('https://github.com/') for e in rep['ev'])
+            install=query(question='根据 ComfyUI 安装问题提出建议')
+            assert '方法库建议' in install['idea'] and '复测' in install['idea']
             assert query(case=0)['history']
             db=root/'outputs/V2/runtime/v21/v0.sqlite'
             with sqlite3.connect(db) as d:
