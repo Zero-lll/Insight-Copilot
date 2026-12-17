@@ -1,0 +1,357 @@
+{
+  "A0": {
+    "pass_n": [
+      6,
+      8
+    ],
+    "mean": 0.5251499500000136,
+    "p95": 2.1848883999991813,
+    "tools": 8,
+    "tokens": 0.0,
+    "cost": 0.0,
+    "including_judge": 0.0,
+    "reserved": 0.0,
+    "refs": [
+      0,
+      0
+    ],
+    "chart": [
+      2,
+      2
+    ],
+    "stats": [
+      6,
+      6
+    ],
+    "reviewed": [
+      0,
+      2
+    ],
+    "support": [
+      0,
+      2
+    ],
+    "coverage": [
+      0,
+      2
+    ],
+    "action": [
+      0,
+      2
+    ],
+    "groups": {
+      "统计": [
+        4,
+        4
+      ],
+      "定性": [
+        0,
+        2
+      ],
+      "综合": [
+        0,
+        0
+      ],
+      "边界": [
+        2,
+        2
+      ]
+    },
+    "failures": {
+      "D02": [
+        "products_cited",
+        "reviewed",
+        "support",
+        "coverage",
+        "action"
+      ],
+      "D04": [
+        "products_cited",
+        "reviewed",
+        "support",
+        "coverage",
+        "action"
+      ]
+    }
+  },
+  "A1": {
+    "pass_n": [
+      2,
+      8
+    ],
+    "mean": 2.077326174998234,
+    "p95": 6.414171099997475,
+    "tools": 12,
+    "tokens": 1268.0,
+    "cost": 0.0082533,
+    "including_judge": 0.014352299999999998,
+    "reserved": 0.0,
+    "refs": [
+      10,
+      10
+    ],
+    "chart": [
+      0,
+      0
+    ],
+    "stats": [
+      0,
+      0
+    ],
+    "reviewed": [
+      2,
+      2
+    ],
+    "support": [
+      0,
+      2
+    ],
+    "coverage": [
+      0,
+      2
+    ],
+    "action": [
+      2,
+      2
+    ],
+    "groups": {
+      "统计": [
+        0,
+        4
+      ],
+      "定性": [
+        0,
+        2
+      ],
+      "综合": [
+        0,
+        0
+      ],
+      "边界": [
+        2,
+        2
+      ]
+    },
+    "failures": {
+      "D01": [
+        "status"
+      ],
+      "D02": [
+        "support",
+        "coverage"
+      ],
+      "D03": [
+        "status"
+      ],
+      "D04": [
+        "support",
+        "coverage"
+      ],
+      "D07": [
+        "status"
+      ],
+      "D08": [
+        "status"
+      ]
+    }
+  },
+  "A2": {
+    "pass_n": [
+      6,
+      8
+    ],
+    "mean": 1.8281410375011546,
+    "p95": 8.152375099998608,
+    "tools": 20,
+    "tokens": 1373.0,
+    "cost": 0.0095343,
+    "including_judge": 0.0158403,
+    "reserved": 0.0,
+    "refs": [
+      10,
+      10
+    ],
+    "chart": [
+      2,
+      2
+    ],
+    "stats": [
+      6,
+      6
+    ],
+    "reviewed": [
+      2,
+      2
+    ],
+    "support": [
+      0,
+      2
+    ],
+    "coverage": [
+      0,
+      2
+    ],
+    "action": [
+      1,
+      2
+    ],
+    "groups": {
+      "统计": [
+        4,
+        4
+      ],
+      "定性": [
+        0,
+        2
+      ],
+      "综合": [
+        0,
+        0
+      ],
+      "边界": [
+        2,
+        2
+      ]
+    },
+    "failures": {
+      "D02": [
+        "support",
+        "coverage"
+      ],
+      "D04": [
+        "support",
+        "coverage",
+        "action"
+      ]
+    }
+  },
+  "A3": {
+    "pass_n": [
+      6,
+      8
+    ],
+    "mean": 1.3190585250004006,
+    "p95": 4.742099499999313,
+    "tools": 10,
+    "tokens": 1282.0,
+    "cost": 0.0084241,
+    "including_judge": 0.0145261,
+    "reserved": 0.0,
+    "refs": [
+      10,
+      10
+    ],
+    "chart": [
+      2,
+      2
+    ],
+    "stats": [
+      4,
+      4
+    ],
+    "reviewed": [
+      2,
+      2
+    ],
+    "support": [
+      0,
+      2
+    ],
+    "coverage": [
+      0,
+      2
+    ],
+    "action": [
+      2,
+      2
+    ],
+    "groups": {
+      "统计": [
+        4,
+        4
+      ],
+      "定性": [
+        0,
+        2
+      ],
+      "综合": [
+        0,
+        0
+      ],
+      "边界": [
+        2,
+        2
+      ]
+    },
+    "failures": {
+      "D02": [
+        "support",
+        "coverage"
+      ],
+      "D04": [
+        "support",
+        "coverage"
+      ]
+    }
+  },
+  "legacy": {
+    "pass_n": [
+      8,
+      8
+    ],
+    "mean": 1.0917737125000713,
+    "p95": 4.470087399997283,
+    "tools": 16,
+    "tokens": 1216.0,
+    "cost": 0.0081467,
+    "including_judge": 0.0131567,
+    "reserved": 0.0,
+    "refs": [
+      15,
+      15
+    ],
+    "chart": [
+      2,
+      2
+    ],
+    "stats": [
+      6,
+      6
+    ],
+    "reviewed": [
+      2,
+      2
+    ],
+    "support": [
+      2,
+      2
+    ],
+    "coverage": [
+      2,
+      2
+    ],
+    "action": [
+      2,
+      2
+    ],
+    "groups": {
+      "统计": [
+        4,
+        4
+      ],
+      "定性": [
+        2,
+        2
+      ],
+      "综合": [
+        0,
+        0
+      ],
+      "边界": [
+        2,
+        2
+      ]
+    },
+    "failures": {}
+  }
+}

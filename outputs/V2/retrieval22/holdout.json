@@ -1,0 +1,263 @@
+{
+  "started": "2026-12-17T23:55:36.740621+08:00",
+  "end": "2026-12-17T23:55:42.328994+08:00",
+  "summary": {
+    "R0": {
+      "all": {
+        "n": 20,
+        "errors": 0,
+        "hit": 0.5,
+        "recall": 0.5,
+        "precision": 0.11,
+        "rr": 0.4225,
+        "ms": 51.593195,
+        "p95_ms": 71.287
+      },
+      "keyword": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ms": 52.320875,
+        "p95_ms": 61.488
+      },
+      "error": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.25,
+        "rr": 0.8125,
+        "ms": 55.505025,
+        "p95_ms": 61.207
+      },
+      "semantic": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.25,
+        "ms": 59.714975,
+        "p95_ms": 82.053
+      },
+      "implicit": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.05,
+        "ms": 40.387025,
+        "p95_ms": 71.287
+      },
+      "cross": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "rr": 0,
+        "ms": 50.038075,
+        "p95_ms": 67.83
+      }
+    },
+    "R1": {
+      "all": {
+        "n": 20,
+        "errors": 0,
+        "hit": 0.5,
+        "recall": 0.475,
+        "precision": 0.1,
+        "rr": 0.475,
+        "ms": 48.01827,
+        "p95_ms": 66.306
+      },
+      "keyword": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ms": 56.722175,
+        "p95_ms": 83.438
+      },
+      "error": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 0.875,
+        "precision": 0.2,
+        "rr": 0.875,
+        "ms": 47.384775,
+        "p95_ms": 60.751
+      },
+      "semantic": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.5,
+        "recall": 0.5,
+        "precision": 0.1,
+        "rr": 0.5,
+        "ms": 51.195125,
+        "p95_ms": 64.065
+      },
+      "implicit": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "rr": 0,
+        "ms": 42.08745,
+        "p95_ms": 59.288
+      },
+      "cross": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "rr": 0,
+        "ms": 42.701825,
+        "p95_ms": 56.775
+      }
+    },
+    "R2": {
+      "all": {
+        "n": 20,
+        "errors": 0,
+        "hit": 0.6,
+        "recall": 0.6,
+        "precision": 0.13,
+        "rr": 0.451667,
+        "ms": 73.982525,
+        "p95_ms": 95.907
+      },
+      "keyword": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ms": 69.969425,
+        "p95_ms": 89.058
+      },
+      "error": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.25,
+        "rr": 0.75,
+        "ms": 73.25415,
+        "p95_ms": 83.473
+      },
+      "semantic": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.5,
+        "recall": 0.5,
+        "precision": 0.1,
+        "rr": 0.375,
+        "ms": 91.6749,
+        "p95_ms": 140.911
+      },
+      "implicit": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.083333,
+        "ms": 63.52035,
+        "p95_ms": 95.907
+      },
+      "cross": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.05,
+        "ms": 71.4938,
+        "p95_ms": 89.782
+      }
+    },
+    "R3": {
+      "all": {
+        "n": 20,
+        "errors": 0,
+        "hit": 0.6,
+        "recall": 0.6,
+        "precision": 0.13,
+        "rr": 0.491667,
+        "ms": 98.349615,
+        "p95_ms": 140.696
+      },
+      "keyword": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.2,
+        "rr": 1.0,
+        "ms": 95.8665,
+        "p95_ms": 113.318
+      },
+      "error": {
+        "n": 4,
+        "errors": 0,
+        "hit": 1,
+        "recall": 1.0,
+        "precision": 0.25,
+        "rr": 0.875,
+        "ms": 95.949025,
+        "p95_ms": 105.675
+      },
+      "semantic": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.5,
+        "recall": 0.5,
+        "precision": 0.1,
+        "rr": 0.375,
+        "ms": 111.6076,
+        "p95_ms": 156.439
+      },
+      "implicit": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.125,
+        "ms": 85.99645,
+        "p95_ms": 102.612
+      },
+      "cross": {
+        "n": 4,
+        "errors": 0,
+        "hit": 0.25,
+        "recall": 0.25,
+        "precision": 0.05,
+        "rr": 0.083333,
+        "ms": 102.3285,
+        "p95_ms": 140.696
+      }
+    }
+  },
+  "code": {
+    "retriever": "a83ba570ca96817d95ff5777373f0ee053ab772ec35d40e48a447e9d9852e475",
+    "scorer": "0b8e148b50b9b10ad613f45ba225f0e613b0006b4e3e920d6a1b3dbd64512682",
+    "scope": "6984a9ca6ce540a4125f6a137d4f79825685dc58dc6729b92f842043ac4626e7",
+    "embedding": "e3cfbfe70c8ee2dec0c325804b6f1ecbcf3b13fd78be20d8b43462823a6be7f6",
+    "protocol": "9662e17064626c0d96179f5417145606727b9b4106059687790a9502d44c2e7e",
+    "index": "0df1a963d9e124abdf62706f944d92a1da656c4e77ffe13ca35e110c34ea2de6"
+  },
+  "cost": 0
+}

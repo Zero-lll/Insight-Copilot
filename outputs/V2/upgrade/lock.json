@@ -1,0 +1,10 @@
+{
+  "backend\\engine.py": "6984a9ca6ce540a4125f6a137d4f79825685dc58dc6729b92f842043ac4626e7",
+  "backend\\scope.py": "1199829fc50d1f6719940017f54a18bc421cab776d6ac47fa3b09ab69b8e5281",
+  "backend\\bounded.py": "6f8095243c983fed286fc213cad1d099cc0ab075e128b008e3da1fd25861b8a3",
+  "skills\\registry.json": "12ab149c19bf048d286853742f1e90de8be4f241d54b844d2f3a3d293de48470",
+  "sources21\\__init__.py": "bb241ad7864a76d3f67cbc4bbac3b84738e1d71ecd8d8fa07774b472ff883bae",
+  "charts21\\__init__.py": "2b34ead2d7ac9f58a5af003865d768a14c74602870df8a0be4f2498445a90306",
+  "upgrade\\tasks.json": "466e9547aa98c294e9947c40715a92eb30044bdc208d92496fffb28ca4fa7e5f",
+  "upgrade\\assess.py": "b7f4ed137c8cdd338442140625bbcedac1e5f84f14816b3986f619c043dffa96"
+}

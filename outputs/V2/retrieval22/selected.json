@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-17T23:55:33.545557+08:00",
+  "mode": "R0",
+  "code": {
+    "retriever": "a83ba570ca96817d95ff5777373f0ee053ab772ec35d40e48a447e9d9852e475",
+    "scorer": "0b8e148b50b9b10ad613f45ba225f0e613b0006b4e3e920d6a1b3dbd64512682",
+    "scope": "6984a9ca6ce540a4125f6a137d4f79825685dc58dc6729b92f842043ac4626e7",
+    "embedding": "e3cfbfe70c8ee2dec0c325804b6f1ecbcf3b13fd78be20d8b43462823a6be7f6",
+    "protocol": "9662e17064626c0d96179f5417145606727b9b4106059687790a9502d44c2e7e",
+    "index": "0df1a963d9e124abdf62706f944d92a1da656c4e77ffe13ca35e110c34ea2de6"
+  },
+  "development_scores": {
+    "R0": {
+      "n": 20,
+      "errors": 0,
+      "hit": 0.8,
+      "recall": 0.775,
+      "precision": 0.16,
+      "rr": 0.75,
+      "ms": 53.003985,
+      "p95_ms": 99.853
+    },
+    "R1": {
+      "n": 20,
+      "errors": 0,
+      "hit": 0.5,
+      "recall": 0.5,
+      "precision": 0.1,
+      "rr": 0.475,
+      "ms": 49.174445,
+      "p95_ms": 73.34
+    },
+    "R2": {
+      "n": 20,
+      "errors": 0,
+      "hit": 0.8,
+      "recall": 0.8,
+      "precision": 0.16,
+      "rr": 0.5975,
+      "ms": 69.397115,
+      "p95_ms": 92.996
+    },
+    "R3": {
+      "n": 20,
+      "errors": 0,
+      "hit": 0.55,
+      "recall": 0.55,
+      "precision": 0.11,
+      "rr": 0.516667,
+      "ms": 94.6834,
+      "p95_ms": 132.554
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.ic-chart{margin:16px 0;min-width:0;font:14px/1.75 var(--sans);color:var(--body)}
+.ic-chart-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.ic-chart-tools>*{font:inherit;color:var(--ink);border:1px solid var(--line);padding:6px 12px;background:var(--paper);border-radius:8px;cursor:pointer;transition:background .16s}
+.ic-chart-tools button:hover{background:var(--pale)}
+.ic-chart-tools button:disabled{cursor:default;color:var(--quiet);background:transparent}
+.ic-chart :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ic-chart-msg:not(:empty){margin:12px 0;color:var(--accent)}
+.ic-chart-stage:not(:empty){margin:15px 0;border-top:1px solid var(--line);padding-top:14px;animation:appear .22s var(--ease)}
+.ic-chart-scroll{overflow:auto;max-width:100%;margin-top:14px;border-radius:6px}
+.ic-chart-scroll>svg{width:100%;height:auto;display:block}
+.ic-chart-scroll svg :is(rect,circle,text):hover{filter:brightness(.85)}
+.ic-chart-scroll table{border-collapse:collapse;width:100%;font-size:13px}
+.ic-chart-scroll td,.ic-chart-scroll th{padding:8px;text-align:left;min-width:80px;border-bottom:1px solid var(--line)}
+.ic-chart-scroll a{color:var(--ink);white-space:nowrap}
+.ic-chart-scroll tr.picked{background:var(--pale)}
+.ic-chart details{font-size:13px;color:var(--quiet);padding:8px 1px;border-top:1px solid var(--line)}
+.ic-chart summary{cursor:pointer;color:var(--ink)}
+.ic-chart-note{color:var(--quiet);font-size:13px}
+@media(prefers-reduced-motion:reduce){.ic-chart *{animation:none!important;transition:none!important}}
+@media print{.ic-chart-tools,.ic-chart details,.ic-chart-msg,.ic-chart-stage.ic-unsaved{display:none!important}.ic-chart-scroll>svg{min-width:0!important}}
+

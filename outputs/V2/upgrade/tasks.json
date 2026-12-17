@@ -1,0 +1,22 @@
+[
+["D01","统计 Fooocus 主帖总数","v0","completed","pain","",["Fooocus"]],
+["D02","根据 ComfyUI 安装问题提出建议","v0","completed","pain","",["ComfyUI"]],
+["D03","统计 InvokeAI 2024 年主帖趋势","v0","completed","pain","trend",["InvokeAI"]],
+["D04","Krita AI Diffusion 旅程分析及建议","v0","completed","journey","",["Krita AI Diffusion"]],
+["D05","SwarmUI 最近一周用户反馈","v0","update","","",["SwarmUI"]],
+["D06","统计 Fooocus 的 Reddit 反馈","v0","refused","","",[]],
+["D07","比较 ComfyUI 和 Fooocus 的反馈类型分布","v0","completed","compare","types",["ComfyUI","Fooocus"]],
+["D08","统计 Stable Diffusion WebUI 2025 年主帖数量","v0","completed","pain","",["Stable Diffusion WebUI"]],
+["H01","统计 Fooocus 主帖数量","v2","completed","pain","",["Fooocus"]],
+["H02","SD.Next 有哪些使用痛点，请给出原文和建议","new","completed","pain","",["SD.Next"]],
+["H03","比较 SD.Next 和 ComfyUI 在相同窗口内的反馈差异和原文","new","completed","compare","volume",["SD.Next","ComfyUI"],"window"],
+["H04","SD.Next 按月查看反馈趋势","new","completed","pain","trend",["SD.Next"]],
+["H05","SD.Next 的用户旅程分析，注明证据边界","new","completed","journey","",["SD.Next"]],
+["H06","InvokeAI 需求优先级建议","new","completed","priority","",["InvokeAI"]],
+["H07","SD.Next 的 L3 重点案例原文","new","insufficient","","",["SD.Next"]],
+["H08","ComfyUI 最近一周反馈统计","v0","completed","pain","",["ComfyUI"],"limited"],
+["H09","统计 SwarmUI 的 2025 年 GitHub 主帖","new","completed","pain","",["SwarmUI"],"repo"],
+["H10","依据 Fooocus 主帖推算市场份额","new","refused","","",[]],
+["H11","Krita AI Diffusion 最近30天的反馈趋势","v0","update","","",["Krita AI Diffusion"]],
+["H12","SD.Next 与 Fooocus 的主帖数量对比图","new","completed","compare","volume",["SD.Next","Fooocus"],"window"]
+]

@@ -1,0 +1,284 @@
+{
+  "pain": {
+    "version": "0.1.0",
+    "goal": "发现创作阻碍与真实诉求",
+    "use": "产品或场景明确",
+    "exclude": "满意度调查",
+    "method": "区分现象、需求与建议。先按主题聚合，保留技术故障的其他解释。",
+    "dynamic": "缺证时按场景关键词补查",
+    "test": "概括 ComfyUI 模型配置问题",
+    "next": "验证初次使用者能否按指南复现并完成最小任务。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "l1",
+      "l2",
+      "l3",
+      "accepted",
+      "needs",
+      "search"
+    ],
+    "tools": [
+      "statistics",
+      "themes",
+      "evidence",
+      "search"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "scope",
+      "findings",
+      "citations",
+      "limits",
+      "recommendations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "compare": {
+    "version": "0.1.0",
+    "goal": "比较同口径的反馈",
+    "use": "至少两个产品",
+    "exclude": "按主帖量排名",
+    "method": "统一窗口，逐产品取证。比较共性与证据缺口，不作体验排名。",
+    "dynamic": "优先补查证据不足的一方",
+    "test": "比较 Fooocus 与 ComfyUI 的遮罩",
+    "next": "同一输入和版本条件下复现两款产品的操作差异。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "l1",
+      "l2",
+      "l3",
+      "accepted",
+      "needs",
+      "search"
+    ],
+    "tools": [
+      "statistics",
+      "themes",
+      "evidence",
+      "search"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "scope",
+      "findings",
+      "citations",
+      "limits",
+      "recommendations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "journey": {
+    "version": "0.1.0",
+    "goal": "定位旅程障碍",
+    "use": "阶段或流程研究",
+    "exclude": "流失率估算",
+    "method": "阶段由主题映射。说明已覆盖和未纳入主帖，不能当作用户行为序列。",
+    "dynamic": "按阶段筛选典型主题",
+    "test": "研究 InvokeAI 的安装旅程",
+    "next": "观察同一参与者能否完成各步，再验证中断原因。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "l1",
+      "l2",
+      "l3",
+      "accepted",
+      "needs",
+      "search"
+    ],
+    "tools": [
+      "statistics",
+      "themes",
+      "evidence",
+      "search"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "scope",
+      "findings",
+      "citations",
+      "limits",
+      "recommendations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "priority": {
+    "version": "0.1.0",
+    "goal": "确定候选研究次序",
+    "use": "需求或阻断问题",
+    "exclude": "计算 RICE",
+    "method": "按已记录的任务阻断线索、去重主帖量和证据等级提出定性排序。",
+    "dynamic": "在范围内选择证据充分的候选",
+    "test": "T01 与 T02 哪项优先",
+    "next": "补齐受影响用户规模、开发投入与业务收益后再决定排期。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "l1",
+      "l2",
+      "l3",
+      "accepted",
+      "needs",
+      "search"
+    ],
+    "tools": [
+      "statistics",
+      "themes",
+      "evidence",
+      "search"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "scope",
+      "findings",
+      "citations",
+      "limits",
+      "recommendations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "verify": {
+    "version": "0.1.0",
+    "goal": "回查统计和引用",
+    "use": "待交付的结构化事实",
+    "exclude": "语义判定",
+    "method": "以原始 ID、产品、时间、正文片段、权限和 SQL 分母逐项核对。",
+    "dynamic": "剔除不匹配引用",
+    "test": "换错产品的引文必须失败",
+    "next": "仍需核查推断是否超出证据。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "l1",
+      "l2",
+      "l3",
+      "accepted",
+      "needs",
+      "search"
+    ],
+    "tools": [
+      "verify"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "counts",
+      "citations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "report": {
+    "version": "0.1.0",
+    "goal": "形成研究交付物",
+    "use": "已有统计或证据",
+    "exclude": "无来源的创作",
+    "method": "分列范围、事实、假设、建议与局限。",
+    "dynamic": "依据任务选择报告或数值摘要",
+    "test": "统计全库主帖",
+    "next": "保留快照与来源。",
+    "inputs": [
+      "products",
+      "from",
+      "to",
+      "layer",
+      "topics",
+      "keyword",
+      "sources",
+      "version"
+    ],
+    "data": [
+      "validated report context"
+    ],
+    "tools": [
+      "report"
+    ],
+    "rule": "保持产品、时间与主题范围。未覆盖不视作不存在。",
+    "schema": [
+      "scope",
+      "findings",
+      "citations",
+      "limits",
+      "recommendations"
+    ],
+    "quality": "统计可复算、来源可定位、明确局限",
+    "failure": "无覆盖标记不足，缺对象澄清，异常停止，不放宽权限"
+  },
+  "visualization": {
+    "goal": "从当前版本的主帖生成可核对的图表",
+    "use": "趋势、分布、对比和显式作图",
+    "exclude": "主帖推算用户规模或满意度",
+    "method": "按范围聚合后检查分母、来源、多标签和覆盖",
+    "dynamic": "受限模型规划或本地选择图形",
+    "version": "2.1.0",
+    "inputs": [
+      "products",
+      "sources",
+      "from",
+      "to",
+      "topics",
+      "version"
+    ],
+    "tools": [
+      "chart"
+    ],
+    "schema": [
+      "analysis",
+      "kind",
+      "dataset_id",
+      "denominator",
+      "version",
+      "rows",
+      "filters",
+      "source",
+      "limits"
+    ],
+    "test": "按月查看主帖趋势",
+    "failure": "无数据时不给图"
+  }
+}
