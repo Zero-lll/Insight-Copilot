@@ -8,25 +8,63 @@
 
 [快速体验](#快速体验) · [研究方法](outputs/V2/skills/SKILL.md) · [执行器](outputs/V2/dual22/agent.py) · [检索实验](outputs/V2/retrieval22/holdout.json)
 
+![Insight Copilot 研究入口](docs/home.png)
+
 ## 快速体验
 
-使用 Python 3.13，在终端执行以下命令。公开演示只依赖 Python 标准库，无需 API Key、模型权重或数据库。
+**下载后可以自己提问。** 默认入口运行本机研究 Agent，支持 SQL 统计、全文和向量检索、模型归纳、图表、引用核对、追问及报告导出。附带六款创作工具的 19 条真实问题摘要和原帖链接。你也可以同步公开 GitHub Issues，在自己的电脑上建立研究库。
+
+### 1. 安装
+
+使用 64 位 Python 3.13。Windows PowerShell 下执行以下命令。
+
+```powershell
+git clone https://github.com/Zero-lll/Insight-Copilot.git
+cd Insight-Copilot
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
+```
+
+macOS 或 Linux 下使用以下命令。
 
 ```bash
 git clone https://github.com/Zero-lll/Insight-Copilot.git
 cd Insight-Copilot
-python demo.py
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
-浏览器打开 [http://127.0.0.1:8642/](http://127.0.0.1:8642/)，按 Ctrl+C 停止。若系统使用 `python3`，替换命令中的 `python` 即可。
+### 2. 填入自己的 Key
 
-建议先打开第一篇研究，点击引用，跳转 GitHub 核对问题发生的环节。三个案例均为**历史研究**。公开版只保留汇总和 13 条来源链接，不能实时查询私有语料、同步仓库或调用模型。访问原帖需要联网。
+用文本编辑器打开根目录的 `.env`，只需填入 `CLOSEAI_API_KEY=` 后面的值并保存。使用 **CloseAI Asia** 密钥，需具备 DeepSeek V4.1 Flash 调用权限。不要填写其他平台的密钥。研究请求可能产生费用，配置前请阅读[数据与费用说明](docs/guide.md)。
 
-| 研究案例 | 可以核验的问题 |
+### 3. 启动
+
+Windows 执行 `.\.venv\Scripts\python.exe run.py`，macOS 或 Linux 激活虚拟环境后执行 `python run.py`。首次启动会下载并校验本地向量模型，建立 SQLite 和 FAISS 索引。打开 [本机工作台](http://127.0.0.1:8640/)，按 Ctrl+C 停止。若仅需本地检索，不需要密钥或第三方 Python 包，执行 `python run.py --local --fts-only`。
+
+| 想做什么 | 可以直接输入 |
 | --- | --- |
-| 从安装到首次出图，有三道不同的障碍 | 安装中断、模型不可见、模型加载失败，应该如何分流排查？ |
-| 设置随图保存，还需要能够读回来 | 哪些信息会影响创作者复用工作流？ |
-| 局部重绘，先能画准，再能改小 | ComfyUI 和 Fooocus 的案例分别涉及遮罩操作的哪一步？ |
+| 统计反馈规模 | 统计 Fooocus 主帖数量 |
+| 挖掘需求 | ComfyUI 安装失败的痛点有哪些 |
+| 竞品分析 | 对比 ComfyUI 和 Fooocus 的遮罩痛点和反馈数量 |
+| 查看趋势 | 画出 InvokeAI 的反馈趋势 |
+
+![浏览器实测，跨产品主题分析](docs/research.png)
+
+**从摘要到原帖**　初始摘要为编辑转述，不是逐字原文。运行 `python run.py --local --fetch --prepare` 可在本机补取来源原文，再启动服务。使用虚拟环境时，Windows 请把本文后续命令中的 `python` 替换为 `.\.venv\Scripts\python.exe`。也可在“研究数据”添加公开仓库、预览范围和增量同步。GitHub 匿名额度用尽时，已有样本仍可研究。
+
+<details>
+<summary>查看证据面板和历史案例</summary>
+
+![证据及原帖链接](docs/source.png)
+
+独立的 `python demo.py` 仅用于免密钥回放，访问 [历史案例](http://127.0.0.1:8642/)。三个案例涉及首次出图、设置复用和局部重绘，保留 13 条来源链接。案例统计与当前本地研究库分开显示。
+
+</details>
 
 ## 研究引擎
 
@@ -81,13 +119,18 @@ flowchart LR
 | [rag22](outputs/V2/rag22) · [retrieval22](outputs/V2/retrieval22) | 本地向量索引、增量复用和检索评测 |
 | [charts21](outputs/V2/charts21) · [label22](outputs/V2/label22) | 统计图表和探索标签校验 |
 
-## 验证公开版
+## 运行验证
 
-在仓库根目录执行以下命令，验证静态资源清单、快照校验和、案例数、链接数和隔离启动。
+在仓库根目录执行。前两项在隔离环境检查启动和模型接口，SDK 测试使用本地 HTTP 测试响应，不访问商业模型。第三项下载或复用向量模型，核对本机索引。最后两项单独验证历史回放入口。
 
 ```bash
+python tests/smoke.py
+python tests/transport.py
+python run.py --local --prepare
 python outputs/V2/deploy/bundle.py
 python outputs/V2/deploy/test_bundle22.py
 ```
 
-研究引擎源码供审阅。完整研究环境另需本地授权的业务库、清洗快照、实验参考集、索引及服务端配置，仅安装 [研究依赖](outputs/V2/requirements22.txt) 无法复现私有环境。不要提交密钥、管理口令、数据库、模型权重、访客事件或原始实验轨迹。首次运行演示会在本机 runtime 目录创建运行记录，已加入忽略规则。
+[操作指南、故障排查与迭代记录](docs/guide.md) · [本机数据初始化](outputs/V2/sources21/starter.py) · [按链接恢复原帖](outputs/V2/sources21/restore.py) · [模型网关与费用记录](outputs/V2/gateway.py)
+
+历史实验基于独立研究库。为保护内容和个人信息，仓库不含私有主帖全文、个人凭据、历史用户行为或原始模型调用日志。无需这些文件即可启动研究。

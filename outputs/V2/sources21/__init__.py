@@ -16,26 +16,8 @@ def init():
  with mutex:
   RUN.mkdir(parents=True,exist_ok=True)
   if not (RUN/'v0.sqlite').exists():
-   with closing(read(ROOT.parent/'stage3/raw.sqlite')) as old:
-    start,end=old.execute('select min(since),max(until) from runs where finished is not null').fetchone()
-   temp=RUN/'seed.tmp'
-   shutil.copyfile(BASE,temp)
-   with closing(sqlite3.connect(temp)) as d,d:
-    d.executescript("""
-    create unique index if not exists feedback_id on l1(id);
-    create unique index if not exists feedback_number on l1(repo,number);
-    create table sources(repo text primary key collate nocase, product text, lo text, hi text, checkpoint text, source_type text default 'github');
-    create table updates(version text primary key, data text);
-    create table observed(id integer primary key,collected_at text,language text,version text);
-    create table quarantine(id integer primary key,repo text,updated_at text,reason text);
-    create view feedback as select product as product_id, 'github' as source_type,repo as source_id,l1.*,coalesce(collected_at,checkpoint) as collected,
-      coalesce(language,'und') as lang, label_group as feedback_type,disposition as quality_status,
-      case when disposition='eligible' then 'screened' else 'hold' end privacy_status,
-      case when exists(select 1 from accepted a where a.id=l1.id) then 'verified' when exists(select 1 from l2 b where b.id=l1.id) then 'exploratory' else 'unclassified' end evidence_status,
-      coalesce(version,'v0') as data_version from l1 join sources using(repo,product) left join observed using(id);
-    """)
-    d.execute("insert into sources(repo,product,lo,hi,checkpoint) select distinct repo,product,?,?,? from l1",(start[:10],end[:10],end))
-   temp.replace(RUN/'v0.sqlite')
+   from .starter import build
+   build(RUN/'v0.sqlite')
  return dbpath()
 def dbpath(version='latest'):
  vs=versions()
@@ -182,10 +164,10 @@ def apply(d,row,summary):
  held=d.execute("select updated_at,repo from quarantine where id=?",(i,)).fetchone()
  old=prev or held
  if old and old[1].lower()!=repo.lower():raise ValueError('来源归属冲突')
- if old and row['ut']<=old[0]:summary['duplicates']+=1;return
+ if old and old[0] and row['ut']<=old[0]:summary['duplicates']+=1;return
  if prev:
   d.execute("insert into search(search,rowid,title,body) values('delete',?,?,?)",(i,prev[2],prev[3]))
-  for t in ('l1','l2','l3','accepted','spans','links','observed'):
+  for t in ('l1','l2','l3','accepted','spans','links','observed','notes'):
    d.execute('delete from '+t+' where id=?',(i,))
  d.execute('delete from quarantine where id=?',(i,))
  if 'hold' in row:
@@ -265,5 +247,3 @@ def ingest(p,emit,cancel):
  temp.replace(RUN/(v+'.sqlite'))
  emit(dict(stage='done',message='完成同步 '+v))
  return summary
-
-

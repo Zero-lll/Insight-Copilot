@@ -14,45 +14,18 @@ sys.path.insert(0,str(WEB))
 def encode(x):return json.dumps(x,ensure_ascii=False,allow_nan=False).encode()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def curated():
-    import preview
-    from backend.engine import evidence
-    m=preview.meta.copy()
-    with preview.snapshot() as d:
-        m['productCounts']=dict(d.execute('select product,count(*) from l1 group by product'))
-        scope={'products':m['products'],'layer':'L1','keyword':'','from':m['dates'][0],'to':m['dates'][1],'topics':[]}
-        rows=[present(x,m) for x in evidence(d,scope)]
-    m['lab']=lab_report()
+    import sources21 as src
+    groups=src.catalog()['sources']
+    with contextlib.closing(src.read(src.dbpath())) as d:
+        m=dict(products=sorted({s['product'] for s in groups}),
+               count=sum(s['count'] for s in groups),dates=[min(s['from'] for s in groups),max(s['to'] for s in groups)],
+               topics=dict(d.execute('select tid,name from topics')),
+               cases=[x['q'] for x in PUBLIC],lab=read(ROOT/'deploy/public.json')['meta']['lab'])
+        rows=[dict(id=i,number=n,product=p,url=u,day=day[:10],quote=t,quality='研究摘要',label=m['topics'][tid],tid=tid,offset=0)
+              for i,n,p,u,day,t,tid in d.execute('select id,number,product,url,created_at,title,tid from l1 join notes using(id)')]
     return m,rows
 def present(x,m):
     return dict(x,day=x['created_at'][:10],label=m['topics'].get(x['tid'],'相关原文' if x.get('quality')=='retrieval' else '关键词线索'),id=x['issue_id'])
-def lab_report():
-    path=ROOT/'lab/summary.json'
-    if not path.is_file():return v1lab()
-    x=read(path)
-    if not isinstance(x,dict) or set(x)!={'title','summary','groups','notes'}:raise ValueError('Invalid summary keys')
-    groups=x['groups'];texts=[x['title'],x['summary']]+x['notes']
-    if not 1<=len(groups)<=10:raise ValueError('Invalid groups')
-    for g in groups:
-        if set(g)!={'name','pass','total','seconds'} or type(g['pass'])!=int or type(g['total'])!=int or not 0<=g['pass']<=g['total'] or not 0<=float(g['seconds'])<3600:raise ValueError('Invalid aggregate')
-        texts.append(g['name'])
-    if any(not isinstance(t,str) or len(t)>1000 or re.search(r'@|https?://|[a-zA-Z0-9_-]{36,}|\d{11}|[a-zA-Z]:\\',t) for t in texts):raise ValueError('Summary text is not public-safe')
-    return x
-def v1lab():
-    groups=[]
-    for g,name in zip('ABC',['A · 无资料','B · 预配资料','C · 工具查询']):
-        tasks=[read(ROOT.parent/'InsightCopilot'/'final'/'runs'/f'ZA{i}{g}.json') for i in range(1,11)]
-        groups.append(dict(name=name,total=len(tasks),seconds=round(sum(x['elapsed'] for x in tasks)/len(tasks),2),**{'pass':sum(x['passed'] for x in tasks)}))
-    return dict(title='V1 · 十道历史新题',summary='同一模型和问题，比较无资料、预配资料与工具查询。',groups=groups,notes=['离线任务结果，不能代表真实用户效率。','A、B 各一道留存率公式被评分器误判。C 曾遗漏比较一方的证据。','预配资料与工具查询的通过数相同。'])
-def archive(i,send):
-    import preview
-    for x in preview.stream({'case':i},send):
-        if 'report' in x:r=x['report']
-        elif 'error' in x:raise ValueError()
-        else:send(x)
-    _,ps,ts=preview.cases[i]
-    r['scope']={'from':preview.meta['dates'][0],'to':preview.meta['dates'][1],'products':ps,'topics':ts,'layer':'L1'}
-    for x in r['ev']:x.update(issue_id=x['id'],quality='L3')
-    return r
 def render(q,r,m):
     ev=[present(x,m) for x in r['citations']]
     if 'sections' in r:
@@ -123,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
             if MODE!='public':
                 rows=routes.catalog(app,'latest')['sources']
                 products=list(dict.fromkeys(x['product'] for x in rows))
-                return self.reply(dict(META,products=products,productCounts={p:sum(x['count'] for x in rows if x['product']==p) for p in products},mode=MODE,engine=ENGINE,quota=dict(remaining=0 if MODE=='live' and b>=DAILY else n)))
+                return self.reply(dict(META,count=sum(x['count'] for x in rows),products=products,productCounts={p:sum(x['count'] for x in rows if x['product']==p) for p in products},mode=MODE,engine=ENGINE,quota=dict(remaining=0 if MODE=='live' and b>=DAILY else n)))
             return self.reply(dict(META,mode=MODE,engine=ENGINE,quota=dict(remaining=0 if (MODE=='live' and b>=DAILY) else n)))
         if name=='lab':return self.reply(META['lab'])
         if name=='explore':
@@ -196,10 +169,8 @@ class Handler(BaseHTTPRequestHandler):
                 if req.get('test')=='delay':cancel.wait(5)
             if case is not None:
                 if type(case)!=int or case not in (0,1,2):raise ValueError
-                rep=PUBLIC[case].copy() if MODE=='public' else archive(case,send)
-                if MODE=='public':rep=routes.attach(app,rep)
-                else:
-                    rep['scope'].update(version='v0',sources=[x['repo'] for x in routes.catalog(app,'v0')['sources'] if x['product'] in rep['scope']['products']])
+                rep=routes.attach(app,PUBLIC[case].copy())
+                rep['limits']='历史案例使用单独的研究快照，当前本机样本量请查看研究数据。'+rep['limits']
             elif MODE=='public':
                 rep=routes.restricted(app,req)
                 if not rep:
@@ -251,6 +222,7 @@ def run(mode):
     MODE=mode
     port={'test':8641,'local':8640,'public':8642,'live':8640}[mode]
     if mode=='test' and '--recheck' in sys.argv:port=8643
+    if mode in ('live','local'):port=int(os.getenv('IC_PORT',port))
     HOST='127.0.0.1:'+str(port)
     ENGINE={'test':'rules','local':'rules','live':'model','public':'links'}[mode]
     SECRET=secrets.token_bytes(32);LOCK=threading.Lock();ACTIVE={}
@@ -266,12 +238,12 @@ def run(mode):
         data=read(snap)
         META=data['meta'];PUBLIC=data['cases'];ROWS=data['rows']
     else:
+        PUBLIC=read(ROOT/'deploy/public.json')['cases']
         routes.setup()
         META,ROWS=curated()
         if MODE=='live':
             try:
                 from gateway import ready
-                from live import research_live
                 if not ready():raise ValueError()
             except Exception:
                 ENGINE='rules'
@@ -284,4 +256,3 @@ if __name__=='__main__':
     parser.add_argument('--mode',choices=['test','local','public','live'],default='local')
     parser.add_argument('--recheck',action='store_true')
     run(parser.parse_args().mode)
-

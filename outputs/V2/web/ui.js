@@ -55,7 +55,7 @@ function proofNode(p,x){
 }
 function evidence(x,i,task){
  track('evidence_view',task)
- proofNode(drawer((x.quality==='link-only'?'原帖来源':'核验原文')+'　/　'+(i+1)),x)
+ proofNode(drawer((x.quality==='link-only'?'原帖来源':'核验来源')+'　/　'+(i+1)),x)
 }
 const histKey=()=> 'ic.research.'+(meta?.mode||'local')
 function remember(){
@@ -63,7 +63,7 @@ function remember(){
 }
 function context(r){
  let ran=r.scope||{},window=[ran.from||meta.dates[0],ran.to||meta.dates[1]].join(' — ')
- if(meta.mode==='public'&&r.history)return window+'　·　历史研究样本 '+Object.values(r.counts).reduce((a,b)=>a+b,0).toLocaleString('en-US')+' 条主帖（图表仅统计案例链接）'
+ if(r.history)return window+'　·　历史研究样本 '+Object.values(r.counts).reduce((a,b)=>a+b,0).toLocaleString('en-US')+' 条主帖（图表仅统计案例链接）'
  if(!Object.keys(r.counts).length)return (ran.version||'历史快照')+'　·　'+window+'　·　仅检索案例，未做总体统计'
  return (ran.version||ran.data_version||'历史快照')+'　·　'+window+'　·　'+(ran.layer||'L1')+' 合计 '+Object.values(r.counts).reduce((a,b)=>a+b,0).toLocaleString('en-US')+(meta.mode==='public'?' 条收录链接':' 条主帖')
 }
@@ -242,7 +242,7 @@ $('lab').onclick=()=>{
  for(const note of lab.notes)add(p,'p',note)
  add(p,'small','离线题目结果只反映对应实验条件。没有真实用户投放及线上增长验证。')
 }
-const names={fulltext:'查找相关原文',hybrid:'查找相关原文',scope:'确定研究范围',synthesis:'归纳研究发现',chart:'绘制图表',coverage:'检查数据覆盖',statistics:'统计样本',themes:'核对主题',evidence:'检索原文',verify:'复核出处',report:'组织报告',search:'检索关键词',journey:'用户旅程',needs:'需求汇总'}
+const names={fulltext:'查找相关资料',hybrid:'查找相关资料',scope:'确定研究范围',synthesis:'归纳研究发现',chart:'绘制图表',coverage:'检查数据覆盖',statistics:'统计样本',themes:'核对主题',evidence:'检索原文',verify:'复核出处',report:'组织报告',search:'检索关键词',journey:'用户旅程',needs:'需求汇总'}
 function failed(req,message){
  const el=$('result');el.replaceChildren();add(el,'p',message)
  action(el,'修改问题',()=>{home();$('query').value=req.question||'';$('query').focus()})
@@ -290,14 +290,9 @@ $('form').onsubmit=e=>{e.preventDefault();if(meta?.engine==='archive'){$('cases'
 $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}}
 fetch('/meta').then(r=>r.json()).then(x=>{
  meta=x;historyList=load('sessionStorage',histKey(),[]);$('go').disabled=false;track('page_view')
- $('source').textContent='基于 GitHub 公开反馈　·　'+x.products.length+' 款创作工具　·　'+x.count.toLocaleString('en-US')+' 条主帖'
+ $('source').textContent=(x.mode==='public'?'历史研究　·　':'本机研究样本（含摘要）　·　')+x.products.length+' 款创作工具　·　'+x.count.toLocaleString('en-US')+' 条主帖'
  $('mode').textContent=(x.mode==='test'?'内部测试 · ':'')+({rules:'本地规则研究',model:'AI 辅助研究 · 仅输入公开问题',archive:'仅开放历史案例'}[x.engine]||'')
  if(x.engine==='archive'){$('query').disabled=true;$('query').placeholder='选择下方任一历史案例，追溯研究结论与原始来源';$('go').textContent='浏览案例';$('scope').hidden=true}
  bound.initialize(x)
  x.cases.forEach((q,i)=>{const b=add($('cases'),'button',q,'case');b.insertAdjacentHTML('afterbegin',icon(['book','flow','pair'][i]));b.insertAdjacentHTML('beforeend',icon('arrow'));b.onclick=()=>run({case:i})})
 }).catch(()=>{$('notice').textContent='暂时无法连接研究服务，请刷新重试。'})
-
-
-
-
-

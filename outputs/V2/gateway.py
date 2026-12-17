@@ -22,7 +22,7 @@ def _config():
  p=base/'.env'
  if not p.is_file():raise ValueError('服务器未配置')
  a=dotenv_values(p,encoding='utf-8-sig',interpolate=False)
- if a.get('CLOSEAI_BASE_URL')!=END or not a.get('CLOSEAI_API_KEY'):raise ValueError('服务器配置不可用')
+ if a.get('CLOSEAI_BASE_URL',END)!=END or not a.get('CLOSEAI_API_KEY'):raise ValueError('服务器配置不可用')
  return a['CLOSEAI_API_KEY']
 def ready():
  try:return bool(_config())
@@ -40,7 +40,7 @@ def bill(task_id=None):
   return dict(zip(['cost','inp','out','calls','seconds','reserved'],r))
 def _prior():
  p=ROOT.parent/'InsightCopilot/runtime/budget.sqlite'
- if not p.exists():return 34.30
+ if not p.exists():return 0.
  with contextlib.closing(sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)) as d:
   return 32.7223362+d.execute('select total(cny+reserved) from spend').fetchone()[0]
 def _book(task,model,amount,fingerprint,token_cap):
@@ -94,4 +94,3 @@ def call(messages,task_id,judge=False,max_tokens=950,temperature=0,structured=Fa
     with conn() as d:d.execute("update bill set status=?,seconds=? where id=?",('error'+str(code)+'-'+type(exc).__name__,time.monotonic()-start,key))
     if attempt or code not in (0,429,500,502,503,504) or isinstance(exc,ValueError):raise RuntimeError('服务未完成请求 '+str(code)) from None
     time.sleep(5 if code==429 else 1)
-

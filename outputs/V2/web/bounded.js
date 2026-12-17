@@ -34,7 +34,7 @@ const bound=(()=>{
   latest=d
   const rows=d.sources.reduce((n,x)=>n+x.count,0)
   meta.products=names(d)
-  $('source').textContent='GitHub · '+meta.products.length+' 款创作工具 · '+fmt(rows)+(readonly()?' 个案例来源链接':' 条主帖')+' · '+d.version
+  $('source').textContent='GitHub · '+meta.products.length+' 款创作工具 · '+fmt(rows)+(readonly()?' 个案例来源链接':' 条本机样本（含研究摘要）')+' · '+d.version
  }
  function initialize(x){
   menu(x.products,[])

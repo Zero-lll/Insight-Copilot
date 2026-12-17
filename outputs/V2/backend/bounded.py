@@ -65,6 +65,9 @@ def prepare(req):
     s.update(version=version,sources=[r['repo'] for r in selected])
     coverage='；'.join(r['repo']+' '+r['from']+' 至 '+r['to'] for r in selected)
     limits=['数据版本 '+version+'。请求覆盖窗口（末日可能不完整） '+coverage+'。']
+    with closing(src.read(path)) as d:
+        if d.execute('select 1 from notes limit 1').fetchone():
+            limits.insert(0,'本机为定向样本，日期仅表示检索范围。研究摘要是编辑转述，请点击来源核对原帖。未提供的分类及重点证据保持为空。')
     if not win and key=='compare':
         win=(max(r['from'] for r in selected),min(r['to'] for r in selected))
         if win[0]>win[1]:raise Stop('insufficient','所选来源没有共同覆盖日期。')
@@ -131,5 +134,3 @@ def execute(req,emit,cancel,tid,live=False):
         from gateway import bill
         b=bill('live-v21-'+tid);r.update(tokens=b['inp']+b['out'],cost=b['cost'])
     return r
-
-

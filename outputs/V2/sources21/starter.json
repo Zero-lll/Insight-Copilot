@@ -1,0 +1,256 @@
+{
+  "topics": [
+    {
+      "id": "T01",
+      "name": "首次安装失败后的恢复",
+      "expression": "(install OR installation OR installing OR setup OR installer) AND (fails OR failed OR error OR stuck OR cannot OR unable OR hang OR slow OR \"not working\")",
+      "stage": "安装配置"
+    },
+    {
+      "id": "T02",
+      "name": "本地模型加入后找不到",
+      "expression": "(checkpoint OR checkpoints OR models OR lora) AND (\"not showing\" OR \"not detected\" OR \"not found\" OR \"does not show\" OR \"not listed\" OR \"not loading\" OR \"doesn t appear\" OR subfolder OR \"model path\" OR \"models folder\")",
+      "stage": "模型选择"
+    },
+    {
+      "id": "T03",
+      "name": "工作流的局部执行与复用",
+      "expression": "(workflow OR graph OR nodes OR node) AND (\"skip\" OR bypass OR \"selected nodes\" OR \"execute selected\" OR \"only run\" OR \"reuse\" OR \"save preset\" OR \"partial execution\" OR \"subgraph\")",
+      "stage": "工作流配置"
+    },
+    {
+      "id": "T04",
+      "name": "提示词保存和找回",
+      "expression": "(prompt OR prompts) AND (\"prompt history\" OR \"save prompt\" OR \"save prompts\" OR \"previous prompt\" OR \"reuse prompts\" OR \"prompt styles\" OR \"prompt library\" OR \"prompt presets\" OR \"last prompt\" OR \"prompt manager\")",
+      "stage": "Prompt 配置"
+    },
+    {
+      "id": "T05",
+      "name": "局部编辑的遮罩控制",
+      "expression": "(mask OR masking OR masks OR masked) AND (inpaint OR inpainting OR redraw OR erase OR brush OR \"mask editor\" OR \"mask layer\")",
+      "stage": "内容编辑"
+    },
+    {
+      "id": "T06",
+      "name": "生成结果模糊或细节丢失",
+      "expression": "(blurry OR blurred OR \"loss of detail\" OR \"loses details\" OR \"washed out\" OR \"low quality\") AND (generation OR generated OR image OR output OR upscale OR outpaint OR result)",
+      "stage": "内容生成"
+    },
+    {
+      "id": "T07",
+      "name": "长任务完成提醒",
+      "expression": "(\"notification sound\" OR \"play a sound\" OR \"completion sound\" OR \"sound notification\" OR \"audio notification\" OR \"notification when\" OR \"desktop notification\" OR \"notify when\" OR \"sound when\" OR \"sound on completion\")",
+      "stage": "内容生成"
+    },
+    {
+      "id": "T08",
+      "name": "显存不足与任务中断",
+      "expression": "(\"out of memory\" OR \"outofmemoryerror\" OR \"not enough vram\" OR \"runs out of memory\" OR \"vram leak\") AND (generation OR generating OR load OR render OR upscale OR workflow)",
+      "stage": "内容生成"
+    },
+    {
+      "id": "T09",
+      "name": "导出作品后找回生成参数",
+      "expression": "(metadata OR \"png info\" OR exif) AND (save OR saved OR export OR embed OR restore OR import) AND (image OR png OR jpeg OR webp)",
+      "stage": "导出与复用"
+    },
+    {
+      "id": "T10",
+      "name": "搜索与发现已有功能",
+      "expression": "(\"search bar\" OR \"search box\" OR \"search function\" OR \"search nodes\" OR \"node search\" OR \"search filter\" OR \"search feature\") AND (nodes OR settings OR menu OR option OR shortcuts OR search)",
+      "stage": "首次使用"
+    }
+  ],
+  "notes": [
+    {
+      "id": 4077213454,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 12956,
+      "product": "ComfyUI",
+      "created_at": "2026-03-15T00:48:42Z",
+      "topic": "T01",
+      "summary": "桌面版首次安装时报退出码 1，安装中断。",
+      "keywords": "desktop install failed error"
+    },
+    {
+      "id": 2155548368,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 2910,
+      "product": "ComfyUI",
+      "created_at": "2024-02-27T02:58:26Z",
+      "topic": "T02",
+      "summary": "已发现额外模型路径，加载器列表仍未出现对应权重。",
+      "keywords": "model path checkpoint missing"
+    },
+    {
+      "id": 2361802989,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 3783,
+      "product": "ComfyUI",
+      "created_at": "2024-06-19T09:07:30Z",
+      "topic": "T02",
+      "summary": "额外模型路径配置涉及子文件夹。",
+      "keywords": "model folder subdirectory configuration"
+    },
+    {
+      "id": 3612055894,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 10711,
+      "product": "ComfyUI",
+      "created_at": "2025-11-11T12:12:51Z",
+      "topic": "T02",
+      "summary": "子目录里的模型没有被发现。",
+      "keywords": "model subfolder not found"
+    },
+    {
+      "id": 2446547941,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 4186,
+      "product": "ComfyUI",
+      "created_at": "2024-08-03T18:54:14Z",
+      "topic": "T02",
+      "summary": "PIXART 模型权重无法加载。",
+      "keywords": "PIXART model loading failed"
+    },
+    {
+      "id": 2739764351,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 6045,
+      "product": "ComfyUI",
+      "created_at": "2024-12-14T10:34:37Z",
+      "topic": "T05",
+      "summary": "安卓端无法在遮罩编辑器里绘制。",
+      "keywords": "android mask editor painting"
+    },
+    {
+      "id": 3430763843,
+      "repo": "Comfy-Org/ComfyUI",
+      "number": 9925,
+      "product": "ComfyUI",
+      "created_at": "2025-09-18T14:57:27Z",
+      "topic": "T05",
+      "summary": "希望遮罩编辑器支持图层透明度和填充。",
+      "keywords": "mask editor opacity fill"
+    },
+    {
+      "id": 1409933562,
+      "repo": "invoke-ai/InvokeAI",
+      "number": 1101,
+      "product": "InvokeAI",
+      "created_at": "2022-10-14T22:32:47Z",
+      "topic": "T09",
+      "summary": "PNG 读写时没有保留面部工具的配置。",
+      "keywords": "png metadata export settings"
+    },
+    {
+      "id": 2666389174,
+      "repo": "invoke-ai/InvokeAI",
+      "number": 7335,
+      "product": "InvokeAI",
+      "created_at": "2024-11-17T19:39:04Z",
+      "topic": "T09",
+      "summary": "预处理缩放参数无法从元数据恢复。",
+      "keywords": "scale metadata restore settings"
+    },
+    {
+      "id": 2190477573,
+      "repo": "lllyasviel/Fooocus",
+      "number": 2545,
+      "product": "Fooocus",
+      "created_at": "2024-03-17T04:42:19Z",
+      "topic": "T09",
+      "summary": "关闭 LoRA 后应用 A1111 元数据出错。",
+      "keywords": "lora metadata import error"
+    },
+    {
+      "id": 2208789834,
+      "repo": "lllyasviel/Fooocus",
+      "number": 2640,
+      "product": "Fooocus",
+      "created_at": "2024-03-26T16:52:29Z",
+      "topic": "T09",
+      "summary": "用户质疑生成元数据的格式兼容性。",
+      "keywords": "metadata format compatibility"
+    },
+    {
+      "id": 2471530975,
+      "repo": "lllyasviel/Fooocus",
+      "number": 3539,
+      "product": "Fooocus",
+      "created_at": "2024-08-17T13:43:39Z",
+      "topic": "T05",
+      "summary": "希望局部重绘支持点选范围和留白调节。",
+      "keywords": "inpaint mask padding"
+    },
+    {
+      "id": 2755300115,
+      "repo": "lllyasviel/Fooocus",
+      "number": 3801,
+      "product": "Fooocus",
+      "created_at": "2024-12-23T06:07:56Z",
+      "topic": "T05",
+      "summary": "希望增加编辑遮罩的工具。",
+      "keywords": "mask editor"
+    },
+    {
+      "id": 1899687882,
+      "repo": "Acly/krita-ai-diffusion",
+      "number": 1,
+      "product": "Krita AI Diffusion",
+      "created_at": "2023-09-17T07:25:03Z",
+      "topic": "T02",
+      "summary": "已有的视觉编码器模型文件未被识别。",
+      "keywords": "clip vision model not found"
+    },
+    {
+      "id": 1984535507,
+      "repo": "Acly/krita-ai-diffusion",
+      "number": 40,
+      "product": "Krita AI Diffusion",
+      "created_at": "2023-11-08T22:58:10Z",
+      "topic": "T02",
+      "summary": "希望配置已有模型的存放位置。",
+      "keywords": "model path folder"
+    },
+    {
+      "id": 3349929922,
+      "repo": "mcmonkeyprojects/SwarmUI",
+      "number": 981,
+      "product": "SwarmUI",
+      "created_at": "2025-08-24T21:38:23Z",
+      "topic": "T01",
+      "summary": "后端下载未完成时安装失败。",
+      "keywords": "backend download installation failed"
+    },
+    {
+      "id": 3596933211,
+      "repo": "mcmonkeyprojects/SwarmUI",
+      "number": 1115,
+      "product": "SwarmUI",
+      "created_at": "2025-11-06T18:03:34Z",
+      "topic": "T02",
+      "summary": "工作流无法识别放在子目录中的模型。",
+      "keywords": "workflow model subfolder missing"
+    },
+    {
+      "id": 1368815314,
+      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "number": 258,
+      "product": "Stable Diffusion WebUI",
+      "created_at": "2022-09-11T03:26:04Z",
+      "topic": "T08",
+      "summary": "经过多批次生成后可用显存耗尽。",
+      "keywords": "CUDA out of memory batch generation"
+    },
+    {
+      "id": 1369072948,
+      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "number": 302,
+      "product": "Stable Diffusion WebUI",
+      "created_at": "2022-09-11T21:45:21Z",
+      "topic": "T08",
+      "summary": "显存容量为 12 GB 时仍出现 CUDA 内存不足。",
+      "keywords": "CUDA out of memory VRAM"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "product": "ComfyUI",
+    "total": 7,
+    "indexed": 7,
+    "refs": [
+      2155548368,
+      3612055894,
+      2361802989,
+      2446547941,
+      4077213454
+    ]
+  },
+  {
+    "product": "Fooocus",
+    "total": 4,
+    "indexed": 4,
+    "refs": [
+      2190477573,
+      2471530975,
+      2208789834,
+      2755300115
+    ]
+  },
+  {
+    "product": "InvokeAI",
+    "total": 2,
+    "indexed": 2,
+    "refs": [
+      2666389174,
+      1409933562
+    ]
+  },
+  {
+    "product": "Krita AI Diffusion",
+    "total": 2,
+    "indexed": 2,
+    "refs": [
+      1899687882,
+      1984535507
+    ]
+  },
+  {
+    "product": "Stable Diffusion WebUI",
+    "total": 2,
+    "indexed": 2,
+    "refs": [
+      1368815314,
+      1369072948
+    ]
+  },
+  {
+    "product": "SwarmUI",
+    "total": 2,
+    "indexed": 2,
+    "refs": [
+      3596933211,
+      3349929922
+    ]
+  }
+]
