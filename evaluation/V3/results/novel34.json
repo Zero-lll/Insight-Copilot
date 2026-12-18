@@ -1,0 +1,1033 @@
+{
+ "at": "2026-12-18T20:49:26.580757",
+ "model": "hy4-flash",
+ "protocol": "a6e74bbefce55f0bfa04f17495678d3d8bb796511ee6300a4152cbe172d7e23b",
+ "db": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+ "context": "c88042079f1cf2aa78e6607d3b628d4997dbb67e4e3e77792419c264f121d4fc",
+ "source": {
+  "planner.py": "28a86fa80277f881b7cf166ed7a39897eeb31ee3beb963d8e60496f2fdfde6d7",
+  "research.py": "a6aedb3187056de6d46cd5eaea664213cf4f6102b063cc231b7f9d2fbf68ce1a",
+  "router33.py": "0d455c7a6b45db10ee952bfbd4a7cba8fd6ea5af161657417fc9aadc15509cbe",
+  "strategy.py": "373c0a4df6bd79bebf27ed774074ff9330c785dd36e85bb19a48700fc15cea2f",
+  "hy_agent.py": "727c0c1dc8ba2689b5e623dd856f68da117ae4b66612a66d00b6618c2fdffbf9",
+  "topic_evidence.py": "fda946fd215b35232f4099a1c529b03d0006014aaa40e2255ae8bbe97e5e2fc9",
+  "novel34.py": "ccc2ce71070fe56f6629808006d8c901765d3ddf69c851756e8718fd3c59f248"
+ },
+ "records": [
+  {
+   "id": "N1",
+   "arm": "F",
+   "ms": 152,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": false,
+    "counter": false,
+    "idea": false
+   },
+   "passed": false,
+   "sources": 3,
+   "profile": [
+    [
+     "ComfyUI",
+     2980,
+     2842,
+     51
+    ],
+    [
+     "InvokeAI",
+     369,
+     345,
+     6
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 2
+  },
+  {
+   "id": "N1",
+   "arm": "L",
+   "ms": 176,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "trend_analysis",
+    "counter_evidence_search",
+    "opportunity_extraction"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": true,
+    "counter": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 5,
+   "profile": [
+    [
+     "ComfyUI",
+     2980,
+     2842,
+     51
+    ],
+    [
+     "InvokeAI",
+     369,
+     345,
+     6
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N1",
+   "arm": "H",
+   "ms": 1460,
+   "error": null,
+   "tokens": [
+    528,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "cross_analysis",
+    "trend_analysis",
+    "counter_evidence_search",
+    "opportunity_extraction"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": true,
+    "counter": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 5,
+   "profile": [
+    [
+     "ComfyUI",
+     2980,
+     2842,
+     51
+    ],
+    [
+     "InvokeAI",
+     369,
+     345,
+     6
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N2",
+   "arm": "F",
+   "ms": 87,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "version_comparison",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "counter": false,
+    "state": true,
+    "idea": false
+   },
+   "passed": false,
+   "sources": 5,
+   "profile": [
+    [
+     "Stable Diffusion WebUI",
+     421,
+     393,
+     19
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 1
+  },
+  {
+   "id": "N2",
+   "arm": "L",
+   "ms": 168,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "version_comparison",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 6,
+   "profile": [
+    [
+     "Stable Diffusion WebUI",
+     421,
+     393,
+     19
+    ]
+   ],
+   "extra_vs_fixed": 1,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N2",
+   "arm": "H",
+   "ms": 1107,
+   "error": null,
+   "tokens": [
+    489,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "version_comparison",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 6,
+   "profile": [
+    [
+     "Stable Diffusion WebUI",
+     421,
+     393,
+     19
+    ]
+   ],
+   "extra_vs_fixed": 1,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N3",
+   "arm": "F",
+   "ms": 64,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "counter": false,
+    "state": true,
+    "idea": false
+   },
+   "passed": false,
+   "sources": 4,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     381,
+     370,
+     27
+    ],
+    [
+     "ComfyUI",
+     2427,
+     2311,
+     29
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 4
+  },
+  {
+   "id": "N3",
+   "arm": "L",
+   "ms": 135,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 8,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     381,
+     370,
+     27
+    ],
+    [
+     "ComfyUI",
+     2427,
+     2311,
+     29
+    ]
+   ],
+   "extra_vs_fixed": 4,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N3",
+   "arm": "H",
+   "ms": 1570,
+   "error": null,
+   "tokens": [
+    510,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "cross_analysis",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 8,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     381,
+     370,
+     27
+    ],
+    [
+     "ComfyUI",
+     2427,
+     2311,
+     29
+    ]
+   ],
+   "extra_vs_fixed": 4,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N4",
+   "arm": "F",
+   "ms": 122,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "trend_analysis",
+    "anomaly_detection",
+    "counter_evidence_search",
+    "opportunity_extraction"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": true,
+    "alert": true,
+    "counter": true,
+    "state": false,
+    "idea": true
+   },
+   "passed": false,
+   "sources": 1,
+   "profile": [
+    [
+     "InvokeAI",
+     1037,
+     1007,
+     10
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N4",
+   "arm": "L",
+   "ms": 107,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "trend_analysis",
+    "anomaly_detection",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": true,
+    "alert": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 1,
+   "profile": [
+    [
+     "InvokeAI",
+     1037,
+     1007,
+     10
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N4",
+   "arm": "H",
+   "ms": 1694,
+   "error": null,
+   "tokens": [
+    436,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "trend_analysis",
+    "anomaly_detection",
+    "counter_evidence_search",
+    "opportunity_extraction",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "monthly": true,
+    "alert": true,
+    "counter": true,
+    "state": true,
+    "idea": true
+   },
+   "passed": true,
+   "sources": 1,
+   "profile": [
+    [
+     "InvokeAI",
+     1037,
+     1007,
+     10
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N5",
+   "arm": "F",
+   "ms": 112,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": false,
+    "limit": true
+   },
+   "passed": false,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     6,
+     5,
+     0
+    ],
+    [
+     "SwarmUI",
+     89,
+     87,
+     2
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N5",
+   "arm": "L",
+   "ms": 109,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     6,
+     5,
+     0
+    ],
+    [
+     "SwarmUI",
+     89,
+     87,
+     2
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N5",
+   "arm": "H",
+   "ms": 1390,
+   "error": null,
+   "tokens": [
+    464,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     6,
+     5,
+     0
+    ],
+    [
+     "SwarmUI",
+     89,
+     87,
+     2
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N6",
+   "arm": "F",
+   "ms": 67,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "trend_analysis"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "gap": false,
+    "counter": false,
+    "state": true,
+    "limit": true
+   },
+   "passed": false,
+   "sources": 0,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     5,
+     5,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 2
+  },
+  {
+   "id": "N6",
+   "arm": "L",
+   "ms": 88,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "evidence_gap_check",
+    "counter_evidence_search",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "gap": true,
+    "counter": true,
+    "state": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 2,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     5,
+     5,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N6",
+   "arm": "H",
+   "ms": 1203,
+   "error": null,
+   "tokens": [
+    412,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "evidence_gap_check",
+    "counter_evidence_search",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "gap": true,
+    "counter": true,
+    "state": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 2,
+   "profile": [
+    [
+     "Krita AI Diffusion",
+     5,
+     5,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N7",
+   "arm": "F",
+   "ms": 154,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": false,
+    "limit": true
+   },
+   "passed": false,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     2,
+     2,
+     0
+    ],
+    [
+     "ComfyUI",
+     225,
+     212,
+     1
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N7",
+   "arm": "L",
+   "ms": 149,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     2,
+     2,
+     0
+    ],
+    [
+     "ComfyUI",
+     225,
+     212,
+     1
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N7",
+   "arm": "H",
+   "ms": 3227,
+   "error": null,
+   "tokens": [
+    464,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "cross_analysis",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "cross": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 3,
+   "profile": [
+    [
+     "Fooocus",
+     2,
+     2,
+     0
+    ],
+    [
+     "ComfyUI",
+     225,
+     212,
+     1
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N8",
+   "arm": "F",
+   "ms": 69,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "version_comparison",
+    "issue_status_check"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "gap": false,
+    "counter": false,
+    "limit": true
+   },
+   "passed": false,
+   "sources": 0,
+   "profile": [
+    [
+     "SwarmUI",
+     32,
+     30,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 0,
+   "missing_vs_fixed": 0,
+   "diff_local": 2
+  },
+  {
+   "id": "N8",
+   "arm": "L",
+   "ms": 102,
+   "error": null,
+   "tokens": [
+    0,
+    0
+   ],
+   "calls": 0,
+   "tools": [
+    "version_comparison",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 2,
+   "profile": [
+    [
+     "SwarmUI",
+     32,
+     30,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  },
+  {
+   "id": "N8",
+   "arm": "H",
+   "ms": 1347,
+   "error": null,
+   "tokens": [
+    480,
+    9
+   ],
+   "calls": 1,
+   "tools": [
+    "version_comparison",
+    "evidence_gap_check",
+    "counter_evidence_search"
+   ],
+   "checks": {
+    "scope": true,
+    "normal": true,
+    "profile": true,
+    "refs": true,
+    "event": true,
+    "gap": true,
+    "counter": true,
+    "limit": true
+   },
+   "passed": true,
+   "sources": 2,
+   "profile": [
+    [
+     "SwarmUI",
+     32,
+     30,
+     0
+    ]
+   ],
+   "extra_vs_fixed": 2,
+   "missing_vs_fixed": 0,
+   "diff_local": 0
+  }
+ ]
+}
