@@ -37,6 +37,12 @@ with patch.object(hy_agent,'enabled',return_value=True),patch.object(hy_agent,'b
     public=json.dumps(r,ensure_ascii=False)
     assert not any(t in public for _,_,texts in docs for t in texts if len(t)>25)
     assert run()['semantic']['cached']==r['semantic']['selected']
+    def broken(msgs,usage,tools=None):
+        if tools:return chat(msgs,usage,tools)
+        return {'content':'{}'}
+    with patch.object(hy_agent,'chat',side_effect=broken):
+        fallback=run()
+        assert '自由归纳未通过' in fallback['hosted'] and len(fallback['parts'][1][2])==2
     reader._cache.clear()
     reader.analyze(base,'模型配置',original,'standard',lambda *a:1/0,[0,0],time.monotonic()+30)
     assert base['semantic']['failed']==16 and not base['ev']
