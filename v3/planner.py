@@ -68,7 +68,10 @@ class Planner:
         for _ in range(9):
             options={k:v for k,v in allowed.items() if k not in results}
             if series is None:options.pop('anomaly_detection',None)
-            if not options or len(results)>=8:break
+            if not options:
+                self.stop='可用工具已用完'
+                break
+            if len(results)>=8:break
             if time.monotonic()-self.start>=100:raise TimeoutError()
             if self.chat:
                 options['finish']='结束研究'
@@ -86,7 +89,11 @@ class Planner:
                 value={p:dict(月数=len(v),峰值=max((x['n'] or 0) for x in v)) for p,v in series.items()}
             elif key=='anomaly_detection':
                 alerts=s.anomaly_detection(series,kind)
+                # Keep optional checks in the body without displacing the requested comparison.
+                original=r.get('headline')
                 s.alert_report(r,alerts)
+                if cut or not re.search('异常|增长|激增|突增|波动',goal):
+                    r['headline']=original
                 s.trace_months(r,data,alerts)
                 value={p:[a['month'],a['n'],a['baseline']] for p,a in alerts.items()} or '未触发'
             elif key=='cross_analysis':
@@ -129,6 +136,7 @@ class Planner:
         r['hosted']=('混元 HY4 Flash 选工具 · 本地生成报告' if self.chat else '固定工作流 · 本地生成报告')
         if self.error:r['hosted']='调度失败 · 已降级到本地规则'
         if not self.error:
-            r['plan']['version']='V3.2'
+            r['plan']['version']='V3.2.1'
+            r['summary']=re.sub(r'展示 [0-9,]+ 条来源。',f"展示 {len(r['ev'])} 条来源。",r['summary'])
             r['activities']=[*r['activities'][:3],*[('混元选择 · ' if self.chat else '固定执行 · ')+TOOLS[x['tool']].split('，')[0]+' · '+str(x['ms'])+' ms' for x in self.trace],self.stop,*r['activities'][3:]]
         return r
