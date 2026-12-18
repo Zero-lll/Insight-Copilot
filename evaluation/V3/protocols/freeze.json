@@ -1,0 +1,23 @@
+{
+  "sha256": "b08b26fafc7852103d0d5f21bf23ee77ae5d5c4832c95a8f7bd6165a1ab8660c",
+  "allowed": [
+    "dev",
+    "validation"
+  ],
+  "k": 5,
+  "retrieval": [
+    "literal",
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "agent": [
+    "A 同材料 LLM 待评",
+    "B 固定",
+    "C 路由",
+    "D 补证"
+  ],
+  "rubric": "必过范围、事实、引用支持、安全、问题匹配；报告十项各0至2，合计至少16且必过项满分；缺评待核",
+  "history": "outputs/V2/dual22/dev.json 独立回归档案，不并表"
+}

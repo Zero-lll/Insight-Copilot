@@ -1,0 +1,18 @@
+{
+  "https://github.com/Acly/krita-ai-diffusion/issues/2351": {
+    "state": "closed",
+    "kind": "配置问题线索",
+    "resolution": "仓库所有者解释安装状态，未证实修复",
+    "reply": "模型文件是否存在与样式是否可用是不同问题。",
+    "reply_url": "https://github.com/Acly/krita-ai-diffusion/issues/2351#issuecomment-3923392558",
+    "version": "未知"
+  },
+  "https://github.com/mcmonkeyprojects/SwarmUI/issues/1453": {
+    "state": "closed",
+    "kind": "使用咨询",
+    "resolution": "仓库成员给出操作建议，未核实结果",
+    "reply": "可检查新增自启动后端的配置说明。",
+    "reply_url": "https://github.com/mcmonkeyprojects/SwarmUI/issues/1453",
+    "version": "未知"
+  }
+}

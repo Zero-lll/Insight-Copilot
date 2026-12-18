@@ -161,7 +161,7 @@ def analyze(r,kind,original,depth,chat,usage,deadline):
                 decisions[key]=_cache[key][1]
             else:pending.append(item)
     cached=len(decisions)
-    calls=0
+    calls=submitted=0
     for start in range(0,len(pending),16):
         if time.monotonic()+14>=deadline:break
         jobs=[]
@@ -170,6 +170,7 @@ def analyze(r,kind,original,depth,chat,usage,deadline):
             jobs.append((batch,_pool.submit(read_batch,batch,kind,chat,deadline)))
         for batch,job in jobs:
             judged,cost,used=job.result()
+            if used:submitted+=len(batch)
             calls+=used
             usage[0]+=cost[0]
             usage[1]+=cost[1]
@@ -201,7 +202,7 @@ def analyze(r,kind,original,depth,chat,usage,deadline):
             quote+=' 另有规则线索：'+old['label']
         per[p].append(dict(info,label=label,quality=QUALITY,quote=quote))
     summary=dict(candidates=total,screened=tested,selected=len(docs),classified=len(decisions),cached=cached,
-                 batches=calls,related=stats['related'],uncertain=stats['uncertain'],off_topic=stats['off'],
+                 batches=calls,submitted=submitted,related=stats['related'],uncertain=stats['uncertain'],off_topic=stats['off'],
                  failed=len(docs)-len(decisions),groups=groups,by_product=judged)
     r['semantic']=summary
     r['activities'].extend([f'合并检索与规则候选 {total} 条，检查 {tested} 条，选入 {len(docs)} 条',

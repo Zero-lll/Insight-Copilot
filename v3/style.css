@@ -1,0 +1,45 @@
+#intro{position:relative;max-width:980px;margin:8vh auto 0;padding:0 20px;text-align:center}
+#intro h1{font:500 clamp(34px,4.4vw,66px)/1.35 Georgia,"STSong","SimSun",serif;letter-spacing:.02em}
+#intro h1 em{font-style:normal;color:#874840}
+#intro #fox{display:block;position:absolute;right:2%;top:24%;width:13%;height:auto;pointer-events:none}
+#desk{margin-top:28px}
+#desk #form,#desk #mode,.settings,.starter{max-width:980px;margin-inline:auto}
+.starter,.ops,.vote{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.starter button,.ops button,.vote button,.origin{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;border-radius:8px;color:var(--ink);padding:9px 14px;cursor:pointer}
+.starter button:hover,.ops button:hover,.vote button:hover,.origin:hover{background:var(--pale)}
+.starter .bookmark{margin-left:auto;border:none;color:#85463d}
+.settings{margin-block:18px}
+.settings summary,.boundary summary{cursor:pointer;font-size:14px;padding:9px 0}
+.settings #bench{margin:0;font-size:14px}
+#form #range,#form #scope{display:none}
+#form .bar{align-items:center;display:flex;justify-content:space-between;gap:12px}
+#go{flex-shrink:0}
+.forecast{font-size:13px;line-height:1.65;color:var(--ink);text-align:left}
+#mode>p{font-size:13px;margin:12px 0}
+.boundary{margin:18px 0 32px}
+.boundary>b,.insight small{font-size:14px;color:#824239}
+.insight{background:var(--pale);border-left:3px solid var(--ink);padding:20px 25px;margin:16px 0}
+.insight h3{margin:8px 0!important}
+.insight p,.boundary details p{font-size:15px;line-height:1.85;margin-block:10px}
+.origin{margin:4px 6px 4px 0}
+.ops{margin-top:14px}
+.ops button:first-child{background:var(--ink);color:var(--paper)}
+.vote{font-size:13px}
+.vote button{padding:5px 10px;font-size:13px}
+.wideTable{overflow:auto}
+.wideTable table{width:100%;white-space:nowrap;font-size:14px;text-align:left}
+.wideTable :is(th,td){padding:8px;border-bottom:1px solid var(--line)}
+.saved{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+button:focus-visible,summary:focus-visible{outline:2px solid #914537;outline-offset:3px}
+@media(max-width:760px){
+ #intro{margin-top:32px;padding:0}
+ #intro #fox{position:static;width:88px;margin:12px auto}
+ #intro p{font-size:14px}
+ .starter,.ops,.vote{gap:6px}
+ .starter button,.ops button{font-size:13px;padding:7px}
+ .starter .bookmark{margin:0}
+ #form .bar{flex-wrap:wrap}
+ #go{margin-left:auto}
+ .insight{padding:14px}
+}
+@media print{.boundary details>*{display:block}}

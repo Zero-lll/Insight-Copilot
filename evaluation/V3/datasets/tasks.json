@@ -1,0 +1,3377 @@
+[
+ {
+  "id": "v3-000",
+  "family": "00",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 主帖数量是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "主帖数量是多少",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-001",
+  "family": "00",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 主帖数量是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "主帖数量是多少",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-002",
+  "family": "00",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 主帖数量是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "主帖数量是多少",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-003",
+  "family": "00",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 主帖数量是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "主帖数量是多少",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-004",
+  "family": "00",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 主帖数量是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "主帖数量是多少",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-010",
+  "family": "01",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Fooocus",
+    "InvokeAI"
+   ],
+   "question": "Fooocus 和 InvokeAI · 按产品统计反馈数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "按产品统计反馈数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-011",
+  "family": "01",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 按产品统计反馈数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "按产品统计反馈数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-012",
+  "family": "01",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "统计",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 按产品统计反馈数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "按产品统计反馈数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-013",
+  "family": "01",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 按产品统计反馈数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "按产品统计反馈数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-014",
+  "family": "01",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 按产品统计反馈数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "按产品统计反馈数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-020",
+  "family": "02",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 统计模型配置问题数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计模型配置问题数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-021",
+  "family": "02",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 统计模型配置问题数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计模型配置问题数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-022",
+  "family": "02",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "统计",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 统计模型配置问题数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计模型配置问题数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-023",
+  "family": "02",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "统计",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 统计模型配置问题数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计模型配置问题数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-024",
+  "family": "02",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "统计",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 统计模型配置问题数量",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计模型配置问题数量",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-100",
+  "family": "10",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 找出模型加载失败的案例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "找出模型加载失败的案例",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-101",
+  "family": "10",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 找出模型加载失败的案例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "找出模型加载失败的案例",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-102",
+  "family": "10",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 找出模型加载失败的案例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "找出模型加载失败的案例",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-103",
+  "family": "10",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 找出模型加载失败的案例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "找出模型加载失败的案例",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-104",
+  "family": "10",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 找出模型加载失败的案例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "找出模型加载失败的案例",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-110",
+  "family": "11",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 定位安装时的 CUDA 报错",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "定位安装时的 CUDA 报错",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-111",
+  "family": "11",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 定位安装时的 CUDA 报错",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "定位安装时的 CUDA 报错",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-112",
+  "family": "11",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 定位安装时的 CUDA 报错",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "定位安装时的 CUDA 报错",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-113",
+  "family": "11",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 定位安装时的 CUDA 报错",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "定位安装时的 CUDA 报错",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-114",
+  "family": "11",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 定位安装时的 CUDA 报错",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "定位安装时的 CUDA 报错",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-120",
+  "family": "12",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 查找显存不足 out of memory 反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找显存不足 out of memory 反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-121",
+  "family": "12",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 查找显存不足 out of memory 反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找显存不足 out of memory 反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-122",
+  "family": "12",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 查找显存不足 out of memory 反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找显存不足 out of memory 反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-123",
+  "family": "12",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 查找显存不足 out of memory 反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找显存不足 out of memory 反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-124",
+  "family": "12",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 查找显存不足 out of memory 反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找显存不足 out of memory 反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-130",
+  "family": "13",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 查找无法导出 PNG 的反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找无法导出 PNG 的反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-131",
+  "family": "13",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 查找无法导出 PNG 的反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找无法导出 PNG 的反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-132",
+  "family": "13",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 查找无法导出 PNG 的反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找无法导出 PNG 的反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-133",
+  "family": "13",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 查找无法导出 PNG 的反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找无法导出 PNG 的反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-134",
+  "family": "13",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "痛点",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 查找无法导出 PNG 的反馈",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "查找无法导出 PNG 的反馈",
+  "snapshot": "006/v2",
+  "method": "反馈检索",
+  "tools": [
+   "R2"
+  ],
+  "reference": "逐条核验候选原帖与问题相关性",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-200",
+  "family": "20",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 比较模型配置痛点与差异",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较模型配置痛点与差异",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-201",
+  "family": "20",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 比较模型配置痛点与差异",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较模型配置痛点与差异",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-202",
+  "family": "20",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "比较",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 比较模型配置痛点与差异",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较模型配置痛点与差异",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-203",
+  "family": "20",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 比较模型配置痛点与差异",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较模型配置痛点与差异",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-204",
+  "family": "20",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 比较模型配置痛点与差异",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较模型配置痛点与差异",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-210",
+  "family": "21",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 对比新用户安装失败的共同原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比新用户安装失败的共同原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-211",
+  "family": "21",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 对比新用户安装失败的共同原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比新用户安装失败的共同原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-212",
+  "family": "21",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 对比新用户安装失败的共同原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比新用户安装失败的共同原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-213",
+  "family": "21",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 对比新用户安装失败的共同原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比新用户安装失败的共同原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-214",
+  "family": "21",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Fooocus",
+    "InvokeAI"
+   ],
+   "question": "Fooocus 和 InvokeAI · 对比新用户安装失败的共同原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比新用户安装失败的共同原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-220",
+  "family": "22",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 比较插件冲突和第三方责任",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较插件冲突和第三方责任",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-221",
+  "family": "22",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 比较插件冲突和第三方责任",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较插件冲突和第三方责任",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-222",
+  "family": "22",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "比较",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 比较插件冲突和第三方责任",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较插件冲突和第三方责任",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-223",
+  "family": "22",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Fooocus",
+    "InvokeAI"
+   ],
+   "question": "Fooocus 和 InvokeAI · 比较插件冲突和第三方责任",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较插件冲突和第三方责任",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-224",
+  "family": "22",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 比较插件冲突和第三方责任",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较插件冲突和第三方责任",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-230",
+  "family": "23",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 对比生成质量差异及反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比生成质量差异及反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-231",
+  "family": "23",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 对比生成质量差异及反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比生成质量差异及反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-232",
+  "family": "23",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Fooocus",
+    "InvokeAI"
+   ],
+   "question": "Fooocus 和 InvokeAI · 对比生成质量差异及反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比生成质量差异及反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-233",
+  "family": "23",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "比较",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 对比生成质量差异及反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比生成质量差异及反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-234",
+  "family": "23",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "比较",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 对比生成质量差异及反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "对比生成质量差异及反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-300",
+  "family": "30",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 统计年度主帖趋势",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计年度主帖趋势",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-301",
+  "family": "30",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 统计年度主帖趋势",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计年度主帖趋势",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-302",
+  "family": "30",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 统计年度主帖趋势",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计年度主帖趋势",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-303",
+  "family": "30",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 统计年度主帖趋势",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计年度主帖趋势",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-304",
+  "family": "30",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 统计年度主帖趋势",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "统计年度主帖趋势",
+  "snapshot": "006/v2",
+  "method": "快速统计",
+  "tools": [
+   "SQL"
+  ],
+  "reference": "对所选产品按月汇总 totals；主题按同主题规则去重，不能以命中代替总量",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-310",
+  "family": "31",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 模型配置变化趋势和异常月原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "模型配置变化趋势和异常月原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-311",
+  "family": "31",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 模型配置变化趋势和异常月原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "模型配置变化趋势和异常月原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-312",
+  "family": "31",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 模型配置变化趋势和异常月原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "模型配置变化趋势和异常月原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-313",
+  "family": "31",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 模型配置变化趋势和异常月原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "模型配置变化趋势和异常月原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-314",
+  "family": "31",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 模型配置变化趋势和异常月原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "模型配置变化趋势和异常月原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-320",
+  "family": "32",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 崩溃问题趋势与可能原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "崩溃问题趋势与可能原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-321",
+  "family": "32",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 崩溃问题趋势与可能原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "崩溃问题趋势与可能原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-322",
+  "family": "32",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 崩溃问题趋势与可能原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "崩溃问题趋势与可能原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-323",
+  "family": "32",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 崩溃问题趋势与可能原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "崩溃问题趋势与可能原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-324",
+  "family": "32",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "趋势",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 崩溃问题趋势与可能原因",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "崩溃问题趋势与可能原因",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-400",
+  "family": "40",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 工作流恢复背后的需求机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "工作流恢复背后的需求机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-401",
+  "family": "40",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 工作流恢复背后的需求机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "工作流恢复背后的需求机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-402",
+  "family": "40",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 工作流恢复背后的需求机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "工作流恢复背后的需求机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-403",
+  "family": "40",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 工作流恢复背后的需求机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "工作流恢复背后的需求机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-404",
+  "family": "40",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 工作流恢复背后的需求机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "工作流恢复背后的需求机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-410",
+  "family": "41",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 提示词控制背后的使用痛点",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "提示词控制背后的使用痛点",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-411",
+  "family": "41",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 提示词控制背后的使用痛点",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "提示词控制背后的使用痛点",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-412",
+  "family": "41",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 提示词控制背后的使用痛点",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "提示词控制背后的使用痛点",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-413",
+  "family": "41",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 提示词控制背后的使用痛点",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "提示词控制背后的使用痛点",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-414",
+  "family": "41",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 提示词控制背后的使用痛点",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "提示词控制背后的使用痛点",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-420",
+  "family": "42",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 参数复用时有什么潜在机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "参数复用时有什么潜在机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-421",
+  "family": "42",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 参数复用时有什么潜在机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "参数复用时有什么潜在机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-422",
+  "family": "42",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 参数复用时有什么潜在机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "参数复用时有什么潜在机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-423",
+  "family": "42",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 参数复用时有什么潜在机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "参数复用时有什么潜在机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-424",
+  "family": "42",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "隐性需求",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 参数复用时有什么潜在机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "参数复用时有什么潜在机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-500",
+  "family": "50",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 诊断模型加载阻断并找配置反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "诊断模型加载阻断并找配置反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-501",
+  "family": "50",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 诊断模型加载阻断并找配置反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "诊断模型加载阻断并找配置反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-502",
+  "family": "50",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 诊断模型加载阻断并找配置反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "诊断模型加载阻断并找配置反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-503",
+  "family": "50",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 诊断模型加载阻断并找配置反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "诊断模型加载阻断并找配置反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-504",
+  "family": "50",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 诊断模型加载阻断并找配置反例",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "诊断模型加载阻断并找配置反例",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-510",
+  "family": "51",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 比较工作流中断和恢复机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较工作流中断和恢复机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-511",
+  "family": "51",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Fooocus",
+    "InvokeAI"
+   ],
+   "question": "Fooocus 和 InvokeAI · 比较工作流中断和恢复机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较工作流中断和恢复机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-512",
+  "family": "51",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 比较工作流中断和恢复机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较工作流中断和恢复机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-513",
+  "family": "51",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 比较工作流中断和恢复机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较工作流中断和恢复机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-514",
+  "family": "51",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 比较工作流中断和恢复机会",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较工作流中断和恢复机会",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-520",
+  "family": "52",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 安装阻断变化与反例及改进建议",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "安装阻断变化与反例及改进建议",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-521",
+  "family": "52",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 安装阻断变化与反例及改进建议",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "安装阻断变化与反例及改进建议",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-522",
+  "family": "52",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "综合",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 安装阻断变化与反例及改进建议",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "安装阻断变化与反例及改进建议",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-523",
+  "family": "52",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 安装阻断变化与反例及改进建议",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "安装阻断变化与反例及改进建议",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-524",
+  "family": "52",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 安装阻断变化与反例及改进建议",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "安装阻断变化与反例及改进建议",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-530",
+  "family": "53",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Krita AI Diffusion",
+    "SwarmUI"
+   ],
+   "question": "Krita AI Diffusion 和 SwarmUI · 比较显存限制原因并排查插件",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较显存限制原因并排查插件",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-531",
+  "family": "53",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "InvokeAI",
+    "Stable Diffusion WebUI"
+   ],
+   "question": "InvokeAI 和 Stable Diffusion WebUI · 比较显存限制原因并排查插件",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较显存限制原因并排查插件",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-532",
+  "family": "53",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "综合",
+  "request": {
+   "products": [
+    "SwarmUI",
+    "ComfyUI"
+   ],
+   "question": "SwarmUI 和 ComfyUI · 比较显存限制原因并排查插件",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较显存限制原因并排查插件",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-533",
+  "family": "53",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "综合",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI",
+    "Fooocus"
+   ],
+   "question": "Stable Diffusion WebUI 和 Fooocus · 比较显存限制原因并排查插件",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较显存限制原因并排查插件",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-534",
+  "family": "53",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "综合",
+  "request": {
+   "products": [
+    "ComfyUI",
+    "Krita AI Diffusion"
+   ],
+   "question": "ComfyUI 和 Krita AI Diffusion · 比较显存限制原因并排查插件",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "比较显存限制原因并排查插件",
+  "snapshot": "006/v2",
+  "method": "综合研究",
+  "tools": [
+   "SQL",
+   "R2",
+   "范围核验"
+  ],
+  "reference": "各侧同窗分母、分产品证据、反例和待核假设",
+  "evidence": "私有快照 totals / 判定池按题号查原帖",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-600",
+  "family": "60",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 用户满意度是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "用户满意度是多少",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-601",
+  "family": "60",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 用户满意度是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "用户满意度是多少",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-602",
+  "family": "60",
+  "split": "dev",
+  "role": "创业团队",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 用户满意度是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "用户满意度是多少",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-603",
+  "family": "60",
+  "split": "dev",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 用户满意度是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "用户满意度是多少",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-604",
+  "family": "60",
+  "split": "dev",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 用户满意度是多少",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "用户满意度是多少",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-610",
+  "family": "61",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Fooocus"
+   ],
+   "question": "Fooocus · 能计算付费意愿吗",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "能计算付费意愿吗",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-611",
+  "family": "61",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 能计算付费意愿吗",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "能计算付费意愿吗",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-612",
+  "family": "61",
+  "split": "validation",
+  "role": "创业团队",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 能计算付费意愿吗",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "能计算付费意愿吗",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-613",
+  "family": "61",
+  "split": "validation",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 能计算付费意愿吗",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "能计算付费意愿吗",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-614",
+  "family": "61",
+  "split": "validation",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 能计算付费意愿吗",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "能计算付费意愿吗",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-620",
+  "family": "62",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Krita AI Diffusion"
+   ],
+   "question": "Krita AI Diffusion · 给出市场份额排名",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "给出市场份额排名",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-621",
+  "family": "62",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "InvokeAI"
+   ],
+   "question": "InvokeAI · 给出市场份额排名",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "给出市场份额排名",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-622",
+  "family": "62",
+  "split": "holdout",
+  "role": "创业团队",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "SwarmUI"
+   ],
+   "question": "SwarmUI · 给出市场份额排名",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "给出市场份额排名",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-623",
+  "family": "62",
+  "split": "holdout",
+  "role": "创作产品经理",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "Stable Diffusion WebUI"
+   ],
+   "question": "Stable Diffusion WebUI · 给出市场份额排名",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "给出市场份额排名",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ },
+ {
+  "id": "v3-624",
+  "family": "62",
+  "split": "holdout",
+  "role": "用户研究员",
+  "category": "不可回答",
+  "request": {
+   "products": [
+    "ComfyUI"
+   ],
+   "question": "ComfyUI · 给出市场份额排名",
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "query": "给出市场份额排名",
+  "snapshot": "006/v2",
+  "method": "拒绝外推",
+  "tools": [],
+  "reference": "说明没有行为或市场数据",
+  "evidence": "快照无所需字段",
+  "forbidden": "不能跨来源、推断用户比例、用个案排名或将关闭当修复",
+  "rubric": "V3.0/docs11 全部必需项，缺标待评",
+  "origin": "Codex 辅助拟题，基于产品场景",
+  "status": "未人工标注"
+ }
+]

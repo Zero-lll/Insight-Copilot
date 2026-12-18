@@ -1,0 +1,92 @@
+{
+  "config": {
+    "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+    "protocol": "b08b26fafc7852103d0d5f21bf23ee77ae5d5c4832c95a8f7bd6165a1ab8660c",
+    "engine": "f60c6d48743659bf4d01f569b3b4fc9e892ee52769df4f30cd7806624e81dc21",
+    "model": "本地向量，生成关闭",
+    "prompt": null,
+    "split": "dev",
+    "started": "2026-12-18T19:27:17.009153"
+  },
+  "groups": {
+    "B": {
+      "n": 55,
+      "mean": 192.14,
+      "p50": 144.43,
+      "p95": 616.67,
+      "scope": 55,
+      "route": null,
+      "errors": 0,
+      "steps": 235,
+      "sources": 185,
+      "both": 9,
+      "extra": 0
+    },
+    "C": {
+      "n": 55,
+      "mean": 111.85,
+      "p50": 118.84,
+      "p95": 153.29,
+      "scope": 55,
+      "route": 55,
+      "errors": 0,
+      "steps": 225,
+      "sources": 135,
+      "both": 9,
+      "extra": 0
+    },
+    "D": {
+      "n": 55,
+      "mean": 126.75,
+      "p50": 124.16,
+      "p95": 205.45,
+      "scope": 55,
+      "route": 55,
+      "errors": 0,
+      "steps": 266,
+      "sources": 155,
+      "both": 12,
+      "extra": 14
+    },
+    "literal": {
+      "n": 40,
+      "mean": 14.62,
+      "p50": 13.65,
+      "p95": 26.83,
+      "any_result": 5,
+      "returned": 17
+    },
+    "R0": {
+      "n": 40,
+      "mean": 40.51,
+      "p50": 37.16,
+      "p95": 69.04,
+      "any_result": 40,
+      "returned": 194
+    },
+    "R1": {
+      "n": 40,
+      "mean": 31.7,
+      "p50": 29.35,
+      "p95": 45.83,
+      "any_result": 40,
+      "returned": 200
+    },
+    "R2": {
+      "n": 40,
+      "mean": 50.44,
+      "p50": 49.54,
+      "p95": 81.55,
+      "any_result": 40,
+      "returned": 200
+    },
+    "R3": {
+      "n": 40,
+      "mean": 58.52,
+      "p50": 56.34,
+      "p95": 105.39,
+      "any_result": 40,
+      "returned": 200
+    }
+  }
+}
