@@ -6,6 +6,8 @@ sys.path[:0]=[str(root),str(Path(sys.argv[1]).resolve())]
 from v3.planner import Planner,TOOLS,PROMPT
 from v3.research import Research
 import service,hy_agent
+auto='--auto33' in sys.argv
+if auto:from v3.router33 import AutoPlanner
 service.init()
 engine=Research(Path(sys.argv[2]).resolve())
 out=Path(sys.argv[3]).resolve()
@@ -38,6 +40,9 @@ def write(path,value):path.write_text(json.dumps(value,ensure_ascii=False,indent
 info=dict(at=datetime.datetime.now().isoformat(),model=hy_agent.MODEL,protocol=sha(protocol),snapshot=sha(engine.path),
           source={p.name:sha(p) for p in [*sorted((root/'v3').glob('*.py')),Path(hy_agent.__file__)]},
           prompt=PROMPT,tools=TOOLS,live=real)
+if auto:
+    info['routing_protocol']=sha(protocol.with_name('router33.json'))
+    info['runner']=sha(Path(__file__))
 write(out/'config.json',info)
 def request(task):
     _,q,a,z,_=task
@@ -58,22 +63,25 @@ if real:
 runs=[]
 failed=0
 for j,task in enumerate(spec['tasks']):
-    for arm in (['fixed'] if not real else ['fixed','hy'] if j%2==0 else ['hy','fixed']):
-        if arm=='hy':
+    for arm in (['fixed'] if not real and not auto else ['fixed','hy'] if j%2==0 else ['hy','fixed']):
+        if arm=='hy' and real:
             time.sleep(max(0,16-(time.monotonic()-last)))
             last=time.monotonic()
         start=time.monotonic()
-        pl=Planner(hy_agent.chat if arm=='hy' else None)
+        if auto and arm=='hy':arm='auto'
+        pl=(AutoPlanner if arm=='auto' else Planner)(hy_agent.chat if real and arm!='fixed' else None)
         r=engine.planned(request(task),pl,task[1])
         ms=round(1000*(time.monotonic()-start))
         checks=score(task,r,pl)
         record=dict(id=task[0],arm=arm,passed=all(checks.values()),checks=checks,tools=[x['tool'] for x in pl.trace],calls=len(pl.calls),
             tokens=pl.usage,ms=ms,reason=pl.error,stop=pl.stop,refs=len(r['ev']))
+        if auto:
+            record.update(route=r['dispatch']['mode'],selected=r['dispatch'].get('selected_by'))
         write(out/(task[0]+arm+'.json'),dict(record=record,task=task,result=r,calls=pl.calls,trace=pl.trace))
         runs.append(record)
         write(out/'scores.json',runs)
         print(record['id'],arm,record['passed'],record['tools'],pl.usage,pl.error,ms,flush=True)
-        if arm=='hy' and pl.error:
+        if arm!='fixed' and pl.error:
             failed+=1
             if pl.error in ('RuntimeError','TimeoutError') or failed>=2:sys.exit('stopped at error limit')
         if sum(x['tokens'][0]*.5+x['tokens'][1]*2 for x in runs)>70000:sys.exit('local estimate cap')

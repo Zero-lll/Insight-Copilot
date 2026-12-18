@@ -184,7 +184,15 @@ class Research:
         if not sum(counts.values()):raise Stop('insufficient','该时间范围未收录记录，请扩大时间。')
         if advanced and not kind and not re.search('主帖|反馈量|反馈数量|总量|全部反馈',q):
             raise Stop('clarify','请明确统计主题，例如模型配置、工作流或全部主帖。')
-        if preview:return dict(method=method,counts=counts,pool=pool,lo=s['from'],hi=s['to'],ai=False)
+        automatic=arm=='live' and planner is None and override=='auto' and advanced and kind
+        if automatic:
+            from .router33 import AutoPlanner, route_scope
+            mode,goals=route_scope(original,len(ps)>1,cut)
+            if goals:
+                planner=AutoPlanner()
+                goal=original
+            else:automatic=False
+        if preview:return dict(route=mode if automatic else ('sql' if method=='快速统计' else 'workflow'),method=method,counts=counts,pool=pool,lo=s['from'],hi=s['to'],ai=False)
         method_name='固定' if arm=='B' else method
         if label and method=='快速统计':
             r=b.call('范围统计工具',lambda:analysis_skill.run(dict(packet,skill=label),rp.totals,rp.chart))
@@ -297,4 +305,8 @@ class Research:
             r['plan']['stop']='已到证据边界，停止外推'
             r['idea']=r['audit']['advice']
         r['activities']=[f'{k} · {v} · {ms} ms' for k,v,ms in b.steps]+[r['plan']['stop']]
+        if automatic:return planner.attach(r)
+        if arm=='live' and planner is None:
+            r['dispatch']=dict(mode='sql' if method=='快速统计' else 'workflow',calls=0,
+                tools=[step[0] for step in b.steps],tokens=[0,0],stop=r['plan']['stop'])
         return r

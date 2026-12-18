@@ -64,7 +64,8 @@ class Planner:
         allowed=dict(TOOLS)
         if not cut:allowed.pop('version_comparison')
         if len(ps)<2:allowed.pop('cross_analysis')
-        workflow=fixed(goal,cut,ps)
+        if hasattr(self,'prepare'):self.prepare(goal,cut,ps,data)
+        else:workflow=fixed(goal,cut,ps)
         for _ in range(9):
             options={k:v for k,v in allowed.items() if k not in results}
             if series is None:options.pop('anomaly_detection',None)
@@ -73,7 +74,11 @@ class Planner:
                 break
             if len(results)>=8:break
             if time.monotonic()-self.start>=100:raise TimeoutError()
-            if self.chat:
+            if hasattr(self,'select'):
+                key=self.select(goal,dict(产品=ps,起始=scope['from'],截止=scope['to'],主题=kind,分界日=cut,
+                    各侧覆盖={p:[n,len(h)] for p,(n,h) in data.items()}),results,options)
+                if key=='finish':break
+            elif self.chat:
                 options['finish']='结束研究'
                 key=self.choose(goal,dict(产品=ps,起始=scope['from'],截止=scope['to'],主题=kind,分界日=cut,
                     各侧覆盖={p:[n,len(h)] for p,(n,h) in data.items()}),dict(results),options)
