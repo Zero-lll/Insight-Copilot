@@ -1,0 +1,10 @@
+.record{padding:1.25rem 0;border-top:1px solid #827c7038}
+#panel select,#panel input{max-width:100%}
+#panel select{display:block;width:100%;padding:.75rem;background:transparent;color:inherit;border:1px solid #827c7060;border-radius:8px;margin:.6rem 0}
+#panel button:disabled{opacity:.5;cursor:not-allowed}
+#mode{font-size:13px}
+article, #goal,#panel{overflow-wrap:anywhere}
+.follow small{display:block;margin-bottom:12px}
+@media(max-width:1050px){nav{position:static;transform:none;gap:12px}}
+@media(max-width:840px){nav{justify-content:space-between;gap:0}nav button{font-size:clamp(11px,3.35vw,14px);padding:6px 0;white-space:nowrap}}
+@media(max-width:540px){.ic-chart-scroll svg{min-width:0!important;width:100%;height:auto}#range{font-size:12px}}

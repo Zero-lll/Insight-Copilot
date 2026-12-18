@@ -1,0 +1,43 @@
+#range{margin-right:auto;margin-left:8px;color:var(--quiet);max-width:33%;font-size:13px;overflow:hidden;white-space:nowrap}
+#scope{max-width:48%;min-width:0}
+#scope span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#go{flex-shrink:0}
+#menu{max-width:95%;max-height:min(280px,40vh);overflow:auto;overflow-wrap:anywhere}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+#drawer.wide{width:min(700px,100vw)}
+.dataBook{animation:appear .22s var(--ease);font-size:15px}
+.dataBook fieldset{margin:0;padding:0;min-width:0;border:0}
+.dataBook a{color:var(--ink);text-underline-offset:4px}
+.dataBook ol{font-size:14px;line-height:1.8}
+.dataNote{color:var(--quiet);font-size:14px}
+.dataActions,.sourceHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sourceHead{justify-content:space-between;color:var(--ink);font:21px var(--book)}
+.sourceHead b{font:14px var(--sans)}
+.sourceEntry{border-top:1px solid var(--line);padding:20px 0;margin-top:16px}
+#panel .sourceEntry p{margin:6px 0;font-size:14px}
+#panel .sourceEntry small{line-height:1.6}
+#panel .dataActions button,.dataActions button{border:1px solid var(--line);border-radius:30px;font-size:13px;padding:8px 13px;width:auto;margin:0;overflow-wrap:anywhere}
+#panel .sourceEntry .dataActions{margin-top:12px}
+#panel .repoChoice{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:14px}
+#panel .repoChoice input{width:16px;height:16px;margin:0;flex-shrink:0;accent-color:var(--ink)}
+.dateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dateGrid input{min-width:0}
+#panel :is(input,select):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:1070px){nav{gap:10px;left:56%}}
+@media(max-width:840px){nav{gap:2%}}
+@media(max-width:600px){
+ nav{justify-content:space-between;gap:0}
+ nav button,#past{padding-inline:3px;font-size:13px}
+ #range{padding:6px 4px;margin-left:3px;font-size:12px}
+ #scope{max-width:35%}
+ #scope svg{display:none}
+ #go{gap:4px;padding:8px 10px}
+ #panel .dataActions button{padding:6px 10px}
+ .sourceHead{font-size:18px}
+ #panel .dateGrid input{padding:8px 4px;font-size:12px}
+}
+@media(max-width:380px){#go svg{display:none}#scope{padding-inline:6px}#scope b{margin:0}}
+
+
+#panel .updatedAt{display:block}
