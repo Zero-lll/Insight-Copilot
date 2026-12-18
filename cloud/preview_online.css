@@ -75,3 +75,4 @@ body:has(#drawer[data-page][open]) main{display:none}
 body:not(.busy) main{padding-top:7vh}
 @media(max-width:900px){#bench #fox{width:78px}.scopeLine strong,.quick strong,#chips span{width:100%}#bench button{font-size:13px;padding:8px}.scopeLine,#chips,.quick{gap:7px}}
  .metrics{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}.metrics th,.metrics td{white-space:nowrap;text-align:left;border-bottom:1px solid var(--line);padding:16px 10px}.metrics th{background:var(--pale);color:var(--ink)}#work:has(.metrics){max-width:1100px}
+#mode div button{background:var(--green,#304b40);color:#fff;padding:7px 14px;border-radius:8px;font:inherit;cursor:pointer}#mode div button[hidden]{display:none}

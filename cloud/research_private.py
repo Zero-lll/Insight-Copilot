@@ -56,10 +56,17 @@ def run(req,client,network):
         if tool and tool!='baseline':
             supplement(out,packet,tool)
         return out
+    def finalize(out):
+        import topic_evidence
+        kind=topic_evidence.topic(q)
+        # Keep explicit keywords, trends and quick comparisons on their own denominators.
+        if kind and not label and not out['scope'].get('keyword') and not re.search('按年|趋势|逐年',q):
+            topic_evidence.enrich(out,kind,notes)
+        return out
     if want_ai and not req.get('skill') and label not in ('反馈量对比','年度趋势'):
         import hy_agent
-        return hy_agent.plan(packet,ctx,label,execute,lambda r,t:supplement(r,packet,t),client,network)
-    return execute()
+        return hy_agent.plan(packet,ctx,label,execute,finalize,lambda r,t:supplement(r,packet,t),client,network)
+    return finalize(execute())
 
 SEARCH={'install':'安装启动失败','models':'模型路径配置','workflow':'工作流复用','quality':'生成质量模糊',
         'stability':'生成崩溃卡死任务中断','speed':'生成等待和创作效率','edit':'遮罩编辑','prompt':'提示词控制'}

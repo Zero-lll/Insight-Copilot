@@ -6,7 +6,7 @@ mode.add(new Option('浏览器分析 · '+notes.length+' 条','local'))
 const indicator=add(options,'p','正在检查研究库…')
 let hostedCount=0, serial=0
 function describe(){
- indicator.textContent=mode.value==='ai'?'腾讯混元 HY4 Flash 根据筛查后的研究问题、范围和精选摘要选择工具、补查并生成假设。每日最多 5 次，额度不足自动回到基础研究。请勿输入个人信息。':
+ indicator.textContent=mode.value==='ai'?'腾讯混元 HY4 Flash 根据研究意图、范围统计、主题信号和获准摘要选择工具、补查并生成假设。每日最多 5 次，额度不足自动回到基础研究。请勿输入个人信息。':
  mode.value==='sql'?'25,238 条历史主帖 · 24,395 条可检索 · 研究数据面板提供 132 条精选摘要。':'本机计算 · 不调用大模型'
 }
 mode.onchange=describe
@@ -15,6 +15,12 @@ fetch('./api/state',{signal:AbortSignal.timeout(9000)}).then(x=>x.json()).then(x
  mode.add(new Option('全库研究 · '+x.count+' 条','sql'))
  if(x.ai)mode.add(new Option('AI 研究 · 混元 · '+x.count+' 条','ai'))
  mode.value='sql';describe()
+ if(x.ai){
+  const enable=add(options,'button','启用混元分析')
+  enable.type='button'
+  enable.onclick=()=>{mode.value='ai';mode.onchange();$('query').focus()}
+  mode.onchange=()=>{enable.hidden=mode.value==='ai';describe()}
+ }
 }).catch(()=>indicator.textContent='研究库暂不可用，可继续浏览器分析。')
 function stop(){serial++}
 async function run(req){

@@ -14,7 +14,8 @@ with patch.object(hy_agent,'enabled',return_value=True):
     with patch.object(hy_agent,'budget',return_value=False),patch.object(hy_agent,'chat') as chat:
         assert '基础研究' in run()['hosted'] and not chat.called
     call={'tool_calls':[{'id':'call','function':{'name':'comparison','arguments':'{}'}}]}
-    for second,ok in [({'content':'{"refs":["E1"],"insight":"测试研究假设","next":"测试验证方法"}'},True),
+    for second,ok in [({'content':'{"refs":["E1","E4"],"insight":"ComfyUI 与 Fooocus 测试研究假设","next":"测试验证方法"}'},True),
+                      ({'content':'{"refs":["E1"],"insight":"ComfyUI 与 Fooocus 单边引用","next":"测试验证方法"}'},False),
                       ({'content':'{"refs":["E9"],"insight":"测试错误引用","next":"测试验证方法"}'},False),
                       (TimeoutError(),False)]:
         with patch.object(hy_agent,'budget',return_value=True),patch.object(hy_agent,'chat',side_effect=[{'tool_calls':[{'function':{'name':'models','arguments':'{}'}}]},call,second]):
