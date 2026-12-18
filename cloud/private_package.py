@@ -10,10 +10,13 @@ for name in ['v21/v2.sqlite','rag22/model_quantized.onnx','rag22/tokenizer.json'
     p.parent.mkdir(exist_ok=True,parents=True)
     shutil.copyfile(assets/name,p)
 shutil.copyfile(here/'research_private.py',dest/'research_private.py')
+shutil.copyfile(here/'hy_agent.py',dest/'hy_agent.py')
 p=dest/'service.py'
 s=p.read_text(encoding='utf8').replace('import quota, gateway, sources21, rag22, charts21','import quota, research_private')
 s=s[:s.index('tools={')]+"""COUNT=25238
-def enabled():return False
+import hy_agent
+enabled=hy_agent.enabled
+salt=hashlib.sha256(os.getenv("IC_PUBLIC_API_KEY","").encode()).hexdigest()
 run=research_private.run
 
 """+s[s.index('def digest('):]
@@ -23,9 +26,10 @@ s=s.replace("if not os.getenv('IC_ORIGIN') or env.get('HTTP_ORIGIN')!=os.environ
 p.write_text(s,encoding='utf8')
 p=dest/'site/client.js'
 s=p.read_text(encoding='utf8').replace('公开摘要 ','历史主帖 ').replace('正在查询公开研究库','正在核对主帖范围与检索证据').replace('服务器只读查询 · 不调用大模型。可在研究数据面板筛选摘要。','25,238 条历史主帖 · 24,395 条可检索 · 研究数据面板提供 132 条精选摘要。').replace('统计与语义检索 · ','全库研究 · ')
+s=s.replace('公开问题和检索摘要将通过 CloseAI 发给 DeepSeek。每天最多 5 次，请勿提交个人信息。','腾讯混元 HY4 Flash 根据研究范围、意图和精选摘要生成假设。每日最多 5 次，额度不足自动回到基础研究。请勿输入个人信息。').replace('AI 研究 · ','AI 研究 · 混元 · ').replace('正在核对主帖范围与检索证据…',"' + (ai?'正在检索证据并准备混元分析…':'正在核对主帖范围与检索证据…') + '")
 p.write_text(s,encoding='utf8')
 p=dest/'site/ui.js'
-s=p.read_text(encoding='utf8').replace("function context(r){","function context(r){if(r.hosted)return r.scope.from+' 至 '+r.scope.to+' · GitHub Issues · 产品与日期口径';").replace('服务器模式基于独立公开摘要库做只读统计与混合检索。模型可用时能选择工具、归纳证据。','全库研究基于 25,238 条主帖汇总、24,395 条可检索反馈，调用受控统计、检索和来源核验工具。本版本不向外部大模型传输数据。').replace('图表仅统计案例链接','图表仅统计案例链接').replace("items.push('按关联来源生成图表')","items.push(r.hosted?'按产品与年份汇总主帖图表':'按关联来源生成图表')")
+s=p.read_text(encoding='utf8').replace("function context(r){","function context(r){if(r.hosted)return r.scope.from+' 至 '+r.scope.to+' · GitHub Issues · 产品与日期口径';").replace('服务器模式基于独立公开摘要库做只读统计与混合检索。模型可用时能选择工具、归纳证据。','全库研究基于 25,238 条主帖汇总、24,395 条可检索反馈，调用受控统计、检索和来源核验工具。可选 AI 研究使用腾讯混元 HY4 Flash，模型只接收研究意图、产品范围、公开摘要或汇总数据。AI 生成的假设需要核验。').replace('图表仅统计案例链接','图表仅统计案例链接').replace("items.push('按关联来源生成图表')","items.push(r.hosted?'按产品与年份汇总主帖图表':'按关联来源生成图表')")
 p.write_text(s,encoding='utf8')
 p=dest/'site/charts.js'
 p.write_text(p.read_text(encoding='utf8').replace("?'链接数':'摘要数'","?'链接数':c.version==='v2'?'主帖数':'摘要数'"),encoding='utf8')
@@ -40,7 +44,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1
 RUN pip install --no-cache-dir --only-binary=:all: 'numpy>=2,<3' 'onnxruntime>=1.21,<2' 'tokenizers==0.21.4' 'faiss-cpu>=1.10,<2' 'psutil>=7,<8' packaging waitress==3.0.2
 COPY outputs/ outputs/
 COPY site/ site/
-COPY service.py quota.py research_private.py ./
+COPY service.py quota.py research_private.py hy_agent.py ./
 USER 10001
 RUN python service.py --prepare
 EXPOSE 8080

@@ -38,7 +38,9 @@ def chart(s,counts,groups,years):
         source='GitHub Issues',limits=['全范围统计，非检索命中数。首尾年度可能不完整，空白表示无记录。'])
 
 def run(req,client,network):
-    if set(req)-{'question','products','from','to','ai'} or req.get('ai'):raise ValueError()
+    if set(req)-{'question','products','from','to','ai'} or type(req.get('ai',False))!=bool:raise ValueError()
+    want_ai=req.get('ai',False)
+    req=dict(req,ai=False)
     q=req['question']
     if not isinstance(q,str) or not 1<=len(q)<=300 or not safe(q) or re.search(r'@|https?://|[\\/]|手机号|联系人|微信|sk-|token|账户|身份证',q,re.I):raise ValueError()
     ps=req.get('products',[])
@@ -96,8 +98,13 @@ def run(req,client,network):
     if rag and not ev:parts.append(['证据不足','没有找到可核验的来源，保留范围统计，不推断具体诉求。',[]])
     plots=[chart(s,counts,groups,t) for t in [False,True]]
     scope=dict(s,topics=[topics[t] for t in s['topics']])
-    return dict(q=q,title=q,hosted='受控研究 · '+('统计与检索' if rag else '数据统计')+' · 未调用商业模型',
+    result=dict(q=q,title=q,hosted='受控研究 · '+('统计与检索' if rag else '数据统计')+' · 未调用商业模型',
         activities=activities,scope=scope,counts=counts,summary=f'所选范围共 {n:,} 条历史主帖，其中 {pool:,} 条可检索。'+(f'本次列出 {len(ev)} 个来源。' if rag else ''),
         parts=parts,ev=ev,idea=rules['next'] if ev else '',test=rules['method'] if rag else '按仓库和主帖创建日期汇总，按主帖去重。',
         plots=plots,chart=plots[int(bool(re.search('按年|年度|趋势',q)))],
         limits='统计和图表反映产品与时间范围，不能代表主题占比或用户规模。检索主题为候选线索，未获准展示的内容仅链接到来源。')
+
+    if want_ai and rag:
+        import hy_agent
+        hy_agent.augment(result,key,client,network)
+    return result
