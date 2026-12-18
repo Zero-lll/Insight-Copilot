@@ -17,6 +17,8 @@ jobs:
         run: |
           python -m compileall -q run.py demo.py outputs tests
           for file in outputs/V2/web/*.js; do node --check "$file"; done
+          python online/build.py
+          for file in site/*.js; do node --check "$file"; done
           python run.py --local --fts-only --check
           python tests/smoke.py
           python tests/evidence.py

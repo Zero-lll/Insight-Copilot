@@ -41,3 +41,13 @@ D04 询问 Krita AI Diffusion 用户旅程。初评由导入日志推断任务�
 - [首次公开历史回放](https://github.com/Zero-lll/Insight-Copilot/commit/c9aad04c665589f7cc41c2d1577fb3391d7f2015) → [可启动研究引擎](https://github.com/Zero-lll/Insight-Copilot/commit/bb4c3b03fb67219f8dd72646966c805e7bdeec5c)。下载者能用自己的密钥和来源，默认不会拿到项目私有库。
 - 只读核对历史主帖去重数 25,237，增量库 25,238，增量索引覆盖 24,430 条。公开库也从 v0 编号，实际为 [19 条编辑摘要](../outputs/V2/sources21/starter.json)，[六款接入检查](../outputs/V2/dual22/scopes-v0.json)只验证链接、检索和分母。
 - 公开内容限自编转述、必要的来源标识、汇总及程序。未逐条取得原帖全文的再分发许可，未附完整语料、模型权重或私人运行记录。内容权利边界参考 [GitHub 用户生成内容条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)。项目未声明开源许可证，第三方内容和依赖不随仓库统一授权。
+
+## 在线研究版
+
+**2026-12-18 · 从阅读案例到自己验证问题。** 参考 [TeaMind 的交付方式](https://github.com/a-little-snack-123/teamind)，将免安装体验放到首屏。用户授权仅开放 19 条公开摘要、历史案例和浏览器研究功能。招聘方能否更快理解项目仍待验证。
+
+- **选择**　[CloudBase 默认域名](https://docs.cloudbase.net/hosting/manage)有访问频率限制。为免开新账号和托管带写权限的服务，采用 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) 和[独立发布分支](https://github.com/Zero-lll/Insight-Copilot/commit/aaaf63df29875d18529d1f29510d5f56d8c68c41)。本次新增 API 和托管付费均为 0 元。私有库、实时模型、SQL、向量检索和 GitHub 同步留在本地版。
+- **取舍**　[构建器](../online/build.py)从已有前端提取菜单、证据、编辑器和图表，替换服务端请求。共享脚本结构变更时需复核构建锚点。[浏览器逻辑](../online/research.js)使用产品别名、年份、五类主题词和引号关键词，可能漏解复杂限定语。每份报告显示口径。历史案例的原研究范围、案例来源数与新分析的样本分母分开计算。浏览器存储可清空，不跨设备同步。
+- **问题与修复**　首次脚本读取折叠表格的可见文字得到空值，改读单元格内容，合计 19。推送分支后 Pages 自动开启，重复启用返回 409，核实来源分支后等待构建。首次并发校验出现 503，逐项复查 9 个网页资源均为 HTTP 200，内容与本地构建逐字节一致。
+- **[验收脚本](../online/check.py)**　Chrome 159 在本地和公网分别通过桌面 1440×900、移动视口 390×844 的自动化走查。页面加载后断网，ComfyUI 安装与配置命中 5/7，核对 [#12956](https://github.com/Comfy-Org/ComfyUI/issues/12956) 链接，按年份制图、加入报告并检查 PNG、CSV 和 Markdown 文件。追问 2024 年命中 3 条，编辑标题后恢复网络、刷新重开成功。还验证了 Fooocus 重绘筛选、统计合计、方法页、换色、三个历史案例、限定时间无匹配和满意度拒答。没有调用模型或重跑历史实验。外站原帖仅测试链接指向。
+- **证据**　[桌面录屏](online/walkthrough.webm) · [移动首页](online/mobile-home.png) · [移动报告](online/mobile-report.png) · [来源面板](online/mobile-proof.png)。结果限内部自动化测试，尚无真实用户效果或跨地区可用性结论。

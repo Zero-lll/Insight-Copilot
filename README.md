@@ -2,9 +2,15 @@
 
 # Insight Copilot
 
+**[立即在线体验 ↗](https://zero-lll.github.io/Insight-Copilot/)**　·　[浏览器实录 WebM](docs/online/walkthrough.webm)　·　[手机预览](docs/online/mobile-home.png)
+
+选择 **ComfyUI**，输入「安装和模型配置有哪些障碍？」。从 7 条摘要中找到 5 条相关反馈，点击引用核对原帖，再追问「只看 2024 年」。可以把年份图加入报告，编辑并导出 Markdown。
+
+**在线版**免安装、免登录、无需密钥。浏览器在六款产品的 19 条公开摘要中按规则筛选、统计和组织建议，自动在本机保留最近 20 份报告。三个历史案例单独标注。在线版不调用云端 AI，也无法搜索历史 25,237 条私有研究记录。
+
 **从生成式 AI 创作工具的 GitHub 反馈中，找出用户卡在哪里，并回到原帖核验。**
 
-面向 AI 产品经理、运营和用户研究人员的垂直研究 Agent。它用 SQL 计算反馈规模与趋势，用全文和向量检索查找具体场景，将统计事实、原文依据和产品假设分开呈现。
+**本地完整版**面向 AI 产品经理、运营和用户研究人员。它用 SQL 计算反馈规模与趋势，用全文和向量检索查找具体场景，将统计事实、原文依据和产品假设分开呈现。
 
 [免安装案例](#免安装案例) · [本地启动](#本地启动) · [产品演进与失败复盘](docs/portfolio.md) · [代码导航](#代码导航)
 
@@ -41,11 +47,11 @@
 
 ### 界面演示
 
-下图来自本机浏览器的离线走查。点击图片可以查看大图。当前没有公网应用地址。
+下图来自在线版 Chrome 自动化走查。点击图片可放大。[部署取舍与验收记录](docs/portfolio.md#在线研究版)
 
 | 提出问题 | 检查统计与洞察 | 点开引用 |
 | --- | --- | --- |
-| [![研究首页](docs/home.png)](docs/home.png) | [![结果](docs/research.png)](docs/research.png) | [![核验来源](docs/source.png)](docs/source.png) |
+| [![研究首页](docs/online/desktop-home.png)](docs/online/desktop-home.png) | [![结果](docs/online/desktop-report.png)](docs/online/desktop-report.png) | [![核验来源](docs/online/desktop-proof.png)](docs/online/desktop-proof.png) |
 
 ## 本地启动
 
@@ -165,7 +171,9 @@ flowchart LR
 
 ## 部署与测试
 
-仅支持本机回环访问。需要更换端口时追加 `--port 8765`。请勿将带管理接口和个人密钥的本机服务直接暴露到公网。[安装与排障](docs/guide.md) · [离线 CI](.github/workflows/ci.yml)
+[公开版构建](online/build.py)复用本地界面和图表组件。运行 `python online/build.py` 后，用 `python -m http.server 8080 --bind 127.0.0.1 --directory site` 在本机预览。浏览器测试需要 Chrome 和 Python Playwright（含录屏用 FFmpeg），运行 `python online/check.py` 会更新截图和视频。
+
+本地完整版仅支持本机回环访问。需要更换端口时追加 `--port 8765`。请勿将带管理接口和个人密钥的本机服务直接暴露到公网。[安装与排障](docs/guide.md) · [离线 CI](.github/workflows/ci.yml)
 
 ```bash
 python tests/smoke.py
