@@ -231,7 +231,7 @@ def execute(req,emit,cancel,tid,live=False,*,arm='A3',experiment=False):
         r['sections']+=facts
     if not (r['total'] or r['citations']):return dict(r,status='insufficient',answer='该范围没有可核验的研究材料，请调整时间、产品或数据层。')
     if sql and ctx['chart'] and r['total']:
-        z=graph(s,q,emit,live and not experiment,tid)
+        z=graph(s,q,emit,live and not experiment and not req.get('_server_chart'),tid)
         events.append(dict(tool='chart',status='failed' if 'error' in z else 'completed'))
         if z.get('error'):r['limits'].append(z['error'])
         else:r['chart']=z;r['versions']['skills']['visualization']=rules['visualization']['version']
