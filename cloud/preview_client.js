@@ -6,37 +6,41 @@ mode.add(new Option('浏览器分析 · '+notes.length+' 条','local'))
 const indicator=add(options,'p','正在检查研究库…')
 let hostedCount=0, serial=0
 function describe(){
- indicator.textContent=mode.value==='ai'?'腾讯混元 HY4 Flash 根据研究意图、范围统计、主题信号和获准摘要选择工具、补查并生成假设。每日最多 5 次，额度不足自动回到基础研究。请勿输入个人信息。':
+ indicator.textContent=['ai','deep'].includes(mode.value)?'混元按需判读脱敏短片段，每次最多 '+(mode.value==='deep'?56:16)+' 条。仅支持已配置主题，其他问题使用汇总或摘要。每天最多 5 次，请勿输入个人信息。':
  mode.value==='sql'?'25,238 条历史主帖 · 24,395 条可检索 · 研究数据面板提供 132 条精选摘要。':'本机计算 · 不调用大模型'
 }
 mode.onchange=describe
 fetch('./api/state',{signal:AbortSignal.timeout(9000)}).then(x=>x.json()).then(x=>{
  hostedCount=x.count
  mode.add(new Option('全库研究 · '+x.count+' 条','sql'))
- if(x.ai)mode.add(new Option('AI 研究 · 混元 · '+x.count+' 条','ai'))
+ if(x.ai){
+  mode.add(new Option('AI 标准研究 · 混元','ai'))
+  mode.add(new Option('AI 深度研究 · 混元','deep'))
+ }
  mode.value='sql';describe()
  if(x.ai){
   const enable=add(options,'button','启用混元分析')
   enable.type='button'
   enable.onclick=()=>{mode.value='ai';mode.onchange();$('query').focus()}
-  mode.onchange=()=>{enable.hidden=mode.value==='ai';describe()}
+  mode.onchange=()=>{enable.hidden=['ai','deep'].includes(mode.value);describe()}
  }
 }).catch(()=>indicator.textContent='研究库暂不可用，可继续浏览器分析。')
 function stop(){serial++}
 async function run(req){
  const id=++serial
  if(!req.skill&&mode.value==='local'||req.case!=null||req.exact)return offlineReport(req)
- const ai=mode.value==='ai'
+ const ai=['ai','deep'].includes(mode.value)&&!req.skill
+ const depth=ai?(mode.value==='deep'?'deep':'standard'):undefined
  let q=req.parent?req.parent+' · '+req.question:req.question
  work(q)
- $('steps').firstChild.textContent='' + (ai?'正在检索证据并准备混元分析…':'正在核对主帖范围与检索证据…') + ''
+ $('steps').firstChild.textContent='' + (ai?'正在请求混元研究，完成后可查看实际判读记录…':'正在核对主帖范围与检索证据…') + ''
  const fallback=()=>{
   failed(req,'研究服务暂不可用。可切换到浏览器分析继续。')
   action($('result'),'改用浏览器分析',()=>offlineReport(req))
  }
  try{
   const res=await fetch('./api/research',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({skill:req.skill,question:q,products:req.products,from:req.from,to:req.to,ai}),signal:AbortSignal.timeout(95000)})
+   body:JSON.stringify({skill:req.skill,question:q,products:req.products,from:req.from,to:req.to,ai,depth}),signal:AbortSignal.timeout(95000)})
   const r=await res.json()
   if(id!==serial)return
   if(!res.ok){

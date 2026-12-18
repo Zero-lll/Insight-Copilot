@@ -39,7 +39,9 @@ def chart(s,counts,groups,years):
 
 def run(req,client,network):
     import analysis_skill, research_router
-    if set(req)-{'skill','question','products','from','to','ai'} or type(req.get('ai',False))!=bool:raise ValueError()
+    if set(req)-{'skill','question','products','from','to','ai','depth'} or type(req.get('ai',False))!=bool:raise ValueError()
+    depth=req.get('depth')
+    if depth not in (None,'standard','deep'):raise ValueError()
     want_ai=req.get('ai',False)
     req=dict(req,ai=False)
     q=req['question']
@@ -47,6 +49,9 @@ def run(req,client,network):
     ps=req.get('products',[])
     if type(ps)!=list or len(ps)>6 or not all(type(p)==str for p in ps):raise ValueError()
     packet,ctx,label=research_router.resolve(req)
+    if want_ai and depth and not req.get('skill') and label not in ('反馈量对比','年度趋势') and re.search('原因|痛点|需求|为何|建议|困难|差异|如何|为什么',q):
+        import topic_evidence
+        if topic_evidence.topic(q):label=None
     def execute(tool=None):
         if label:
             out=analysis_skill.run(dict(packet,skill=label),totals,chart)
@@ -65,7 +70,7 @@ def run(req,client,network):
         return out
     if want_ai and not req.get('skill') and label not in ('反馈量对比','年度趋势'):
         import hy_agent
-        return hy_agent.plan(packet,ctx,label,execute,finalize,lambda r,t:supplement(r,packet,t),client,network)
+        return hy_agent.plan(packet,ctx,label,execute,finalize,lambda r,t:supplement(r,packet,t),client,network,depth)
     return finalize(execute())
 
 SEARCH={'install':'安装启动失败','models':'模型路径配置','workflow':'工作流复用','quality':'生成质量模糊',

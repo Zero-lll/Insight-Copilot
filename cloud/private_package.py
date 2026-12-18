@@ -35,9 +35,9 @@ p=dest/'site/charts.js'
 p.write_text(p.read_text(encoding='utf8').replace("?'链接数':'摘要数'","?'链接数':c.version==='v2'?'主帖数':'摘要数'"),encoding='utf8')
 s=p.read_text('utf8')
 for old,new in [
-    ("report.plots[Number(q.includes('年份'))]", "report.plots[q==='按研究主题'?2:Number(q.includes('年份'))]"),
-    ("report.hosted?['按产品分布','按年份分布']", "report.hosted?[...(report.plots[2]?['按研究主题']:[]),'按产品分布','按年份分布']"),
-    ("report.chart?.analysis==='trend'?", "report.chart?.analysis==='facets'?'按研究主题':report.chart?.analysis==='trend'?")]:
+    ("report.plots[Number(q.includes('年份'))]", "report.plots[q==='按语义需求'?3:q==='按研究主题'?2:Number(q.includes('年份'))]"),
+    ("report.hosted?['按产品分布','按年份分布']", "report.hosted?[...(report.plots[3]?['按语义需求']:[]),...(report.plots[2]?['按研究主题']:[]),'按产品分布','按年份分布']"),
+    ("report.chart?.analysis==='trend'?", "report.chart?.analysis==='semantic'?'按语义需求':report.chart?.analysis==='facets'?'按研究主题':report.chart?.analysis==='trend'?")]:
     if old not in s:raise ValueError('chart adapter mismatch')
     s=s.replace(old,new)
 p.write_text(s,encoding='utf8')
@@ -45,6 +45,7 @@ p=dest/'site/online.css'
 with p.open('a',encoding='utf8') as f:
     f.write('\n#mode select{padding:6px 9px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}#mode p{margin:6px 0;line-height:1.6}\n')
 shutil.copyfile(here/'research_router.py',dest/'research_router.py')
+shutil.copyfile(here/'semantic_reader.py',dest/'semantic_reader.py')
 shutil.copyfile(here/'topic_evidence.py',dest/'topic_evidence.py')
 shutil.copyfile(here/'analysis_skill.py',dest/'analysis_skill.py')
 for f in ['client.js','online.css','ui.js']:
@@ -57,7 +58,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1
 RUN pip install --no-cache-dir --only-binary=:all: 'numpy>=2,<3' 'onnxruntime>=1.21,<2' 'tokenizers==0.21.4' 'faiss-cpu>=1.10,<2' 'psutil>=7,<8' packaging waitress==3.0.2
 COPY outputs/ outputs/
 COPY site/ site/
-COPY service.py quota.py research_private.py hy_agent.py analysis_skill.py research_router.py topic_evidence.py ./
+COPY service.py quota.py research_private.py hy_agent.py analysis_skill.py research_router.py topic_evidence.py semantic_reader.py ./
 USER 10001
 RUN python service.py --prepare
 EXPOSE 8080
