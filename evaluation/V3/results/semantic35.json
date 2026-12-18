@@ -1,0 +1,272 @@
+{
+ "at": "2026-12-18T20:59:55.331405",
+ "db": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+ "protocol": "b55246250fc05a8bdcf01d9950149dbf174bff7ebabe25371d26d2ff4393ed92",
+ "source": "053688a118bdd22181e79d912e6a7379c35764b0f5254b056228395a14509660",
+ "runner": "89e27c5a5698d9f3d94b98badf1585f07e7befa680b1937763c4cf4fa3cf1d73",
+ "model": "hy4-flash",
+ "live": true,
+ "results": [
+  {
+   "id": "N1",
+   "B": {
+    "docs": 5,
+    "valid": 5,
+    "exact": 4,
+    "clear": 3,
+    "assertions": 4,
+    "verified": 3,
+    "unsupported": 1,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "C": {
+    "docs": 5,
+    "valid": 5,
+    "exact": 4,
+    "clear": 3,
+    "assertions": 4,
+    "verified": 3,
+    "unsupported": 1,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "choice": [],
+   "tokens": [
+    548,
+    45
+   ],
+   "calls": 1,
+   "ms": 1646,
+   "elapsed_first_ms": 1608,
+   "errors": []
+  },
+  {
+   "id": "N2",
+   "B": {
+    "docs": 6,
+    "valid": 6,
+    "exact": 5,
+    "clear": 4,
+    "assertions": 5,
+    "verified": 4,
+    "unsupported": 1,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "C": {
+    "docs": 6,
+    "valid": 6,
+    "exact": 5,
+    "clear": 4,
+    "assertions": 5,
+    "verified": 4,
+    "unsupported": 1,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "choice": [],
+   "tokens": [
+    720,
+    52
+   ],
+   "calls": 1,
+   "ms": 13317,
+   "elapsed_first_ms": 13294,
+   "errors": []
+  },
+  {
+   "id": "N3",
+   "B": {
+    "docs": 8,
+    "valid": 8,
+    "exact": 4,
+    "assertions": 5,
+    "unsupported": 3,
+    "clear": 2,
+    "verified": 2,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "C": {
+    "docs": 8,
+    "valid": 8,
+    "exact": 4,
+    "assertions": 5,
+    "unsupported": 3,
+    "clear": 2,
+    "verified": 2,
+    "groups": 2,
+    "supported_groups": 2,
+    "pass_direction": false
+   },
+   "choice": [],
+   "tokens": [
+    815,
+    66
+   ],
+   "calls": 1,
+   "ms": 7146,
+   "elapsed_first_ms": 7052,
+   "errors": []
+  },
+  {
+   "id": "N4",
+   "B": {
+    "docs": 1,
+    "valid": 1,
+    "exact": 1,
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "C": {
+    "docs": 1,
+    "valid": 1,
+    "exact": 1,
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "choice": [],
+   "tokens": [
+    380,
+    24
+   ],
+   "calls": 1,
+   "ms": 6369,
+   "elapsed_first_ms": 6366,
+   "errors": []
+  },
+  {
+   "id": "N5",
+   "B": {
+    "docs": 2,
+    "valid": 2,
+    "exact": 1,
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "C": {
+    "docs": 6,
+    "valid": 6,
+    "exact": 5,
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "choice": [
+    2,
+    2,
+    "缺少正例"
+   ],
+   "tokens": [
+    1144,
+    69
+   ],
+   "calls": 2,
+   "ms": 10850,
+   "elapsed_first_ms": 9336,
+   "errors": []
+  },
+  {
+   "id": "N6",
+   "B": {
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "C": {
+    "docs": 2,
+    "valid": 2,
+    "exact": 0,
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "choice": [
+    1,
+    1,
+    "缺少正例"
+   ],
+   "tokens": [
+    899,
+    41
+   ],
+   "calls": 2,
+   "ms": 14449,
+   "elapsed_first_ms": 7750,
+   "errors": []
+  },
+  {
+   "id": "N7",
+   "B": {
+    "docs": 2,
+    "valid": 2,
+    "exact": 2,
+    "clear": 1,
+    "assertions": 1,
+    "verified": 1,
+    "groups": 1,
+    "supported_groups": 1,
+    "pass_direction": true
+   },
+   "C": {
+    "docs": 2,
+    "valid": 2,
+    "exact": 2,
+    "clear": 1,
+    "assertions": 1,
+    "verified": 1,
+    "groups": 1,
+    "supported_groups": 1,
+    "pass_direction": true
+   },
+   "choice": [
+    1,
+    3,
+    "缺少反例"
+   ],
+   "tokens": [
+    522,
+    31
+   ],
+   "calls": 1,
+   "ms": 7454,
+   "elapsed_first_ms": 7393,
+   "errors": []
+  },
+  {
+   "id": "N8",
+   "B": {
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "C": {
+    "groups": 0,
+    "supported_groups": 0,
+    "pass_direction": true
+   },
+   "choice": [
+    1,
+    2,
+    "缺少反例"
+   ],
+   "tokens": [
+    424,
+    17
+   ],
+   "calls": 1,
+   "ms": 6084,
+   "elapsed_first_ms": 5984,
+   "errors": []
+  }
+ ]
+}

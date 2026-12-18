@@ -81,6 +81,26 @@ if(V3.comparison?.length)action(archiveLinks,'对照实验回放',()=>{
   }
  }
  }
+ if(V3.semanticTasks)action(tabs,'语义核验实验',()=>{
+  body.replaceChildren()
+  add(body,'h3','混元能读懂反例吗？')
+  add(body,'p','历史实测 · 先看第 2 题的黑屏反例，再对比第 1 题把生成正常误读为速度正常的情况。原判断保留，不代表已核实。')
+  for(const [id,q] of V3.semanticTasks){
+   add(body,'h3',id+' · '+q)
+   const buttons=add(body,'div','','archiveLinks')
+   for(const [arm,label] of [['A','规则报告'],['B','混元判读'],['C','按需补查']]){
+    action(buttons,label,async()=>{
+     try{
+      const res=await fetch('/api/semantic/'+id+arm)
+      if(!res.ok)throw Error()
+      const r=await res.json()
+      $('drawer').close()
+      offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
+     }catch{add(body,'p','本地记录不可用。')}
+    })
+   }
+  }
+ })
  const newest=V3.comparison.some(x=>x.startsWith('api/routing/'))
  if(newest)action(tabs,'本轮自动分流',()=>render('routing'))
  if(V3.comparison.some(x=>x.startsWith('api/comparison/')))action(tabs,'上轮混元调度',()=>render('comparison'))
@@ -191,6 +211,7 @@ article=r=>{
  const a=r.audit,box=add($('result').querySelector('article'),'section','','boundary')
  $('result').querySelector('.lead').after(box)
  add(box,'b',a.grade+'　'+a.advice)
+ if(r.plan?.version?.startsWith('IC-S35'))add(box,'p','仅检验一个具体障碍。支持与反例均为模型原始判断，未通过人工核验。图表仍按规则统计。')
  if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型请求 · '+r.dispatch.stop)
  if(r.plan)add(box,'p',r.scope.from+' 至 '+r.scope.to+'　·　范围 '+a.metrics.筛选记录+' 条　·　可检索 '+a.metrics.可检索+' 条　·　'+r.plan.method)
  if(r.monthly){

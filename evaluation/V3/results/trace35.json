@@ -1,0 +1,381 @@
+{
+ "configs": [
+  {
+   "at": "2026-12-18T20:58:13.708545",
+   "db": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+   "protocol": "b55246250fc05a8bdcf01d9950149dbf174bff7ebabe25371d26d2ff4393ed92",
+   "source": "52331c1b525bb56a07abe058cb20ccf631949a2be12fe9ef8fae93afa4879b9e",
+   "runner": "6094639ee6dbdf269387af9cbd16a85202946238be5c212046478b7992dbcea4",
+   "model": "hy4-flash",
+   "live": true
+  },
+  {
+   "at": "2026-12-18T20:59:55.331405",
+   "db": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+   "protocol": "b55246250fc05a8bdcf01d9950149dbf174bff7ebabe25371d26d2ff4393ed92",
+   "source": "053688a118bdd22181e79d912e6a7379c35764b0f5254b056228395a14509660",
+   "runner": "89e27c5a5698d9f3d94b98badf1585f07e7befa680b1937763c4cf4fa3cf1d73",
+   "model": "hy4-flash",
+   "live": true
+  }
+ ],
+ "runs": [
+  {
+   "id": "N1",
+   "version": "IC-S35-1",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "S"
+      ],
+      [
+       2,
+       "S"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "C"
+      ],
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "usage": [
+      548,
+      45
+     ],
+     "ms": 1608,
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "version": "IC-S35-1",
+   "stages": [
+    {
+     "rows": [],
+     "next": [],
+     "sent": true,
+     "error": "ValueError",
+     "usage": [
+      616,
+      52
+     ],
+     "ms": 6681,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "N3",
+   "version": "IC-S35-1",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "U"
+      ],
+      [
+       1,
+       "U"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "C"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "usage": [
+      815,
+      66
+     ],
+     "ms": 7052,
+     "n": 8
+    }
+   ]
+  },
+  {
+   "id": "N4",
+   "version": "IC-S35-1",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "usage": [
+      380,
+      24
+     ],
+     "ms": 6366,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "version": "IC-S35-1",
+   "stages": [
+    {
+     "rows": [],
+     "next": [],
+     "sent": true,
+     "error": "ValueError",
+     "usage": [
+      465,
+      48
+     ],
+     "ms": 7474,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "version": "IC-S35-1b",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "U"
+      ],
+      [
+       2,
+       "S"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "C"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      720,
+      52
+     ],
+     "ms": 13294,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "version": "IC-S35-1b",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "U"
+      ],
+      [
+       2,
+       "U"
+      ]
+     ],
+     "next": [
+      2,
+      2,
+      "缺少正例"
+     ],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      551,
+      31
+     ],
+     "ms": 9336,
+     "n": 2
+    },
+    {
+     "rows": [
+      [
+       1,
+       "N"
+      ],
+      [
+       2,
+       "N"
+      ],
+      [
+       1,
+       "N"
+      ],
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      593,
+      38
+     ],
+     "ms": 1406,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "N6",
+   "version": "IC-S35-1b",
+   "stages": [
+    {
+     "rows": [],
+     "next": [
+      1,
+      1,
+      "缺少正例"
+     ],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      417,
+      17
+     ],
+     "ms": 7750,
+     "n": 0
+    },
+    {
+     "rows": [
+      [
+       1,
+       "U"
+      ],
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      482,
+      24
+     ],
+     "ms": 6650,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "N7",
+   "version": "IC-S35-1b",
+   "stages": [
+    {
+     "rows": [
+      [
+       1,
+       "S"
+      ],
+      [
+       1,
+       "U"
+      ]
+     ],
+     "next": [
+      1,
+      3,
+      "缺少反例"
+     ],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      522,
+      31
+     ],
+     "ms": 7393,
+     "n": 2
+    },
+    {
+     "rows": [],
+     "next": [],
+     "sent": false,
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "N8",
+   "version": "IC-S35-1b",
+   "stages": [
+    {
+     "rows": [],
+     "next": [
+      1,
+      2,
+      "缺少反例"
+     ],
+     "sent": true,
+     "invalid_rows": 0,
+     "usage": [
+      424,
+      17
+     ],
+     "ms": 5984,
+     "n": 0
+    },
+    {
+     "rows": [],
+     "next": [],
+     "sent": false,
+     "n": 0
+    }
+   ]
+  }
+ ]
+}

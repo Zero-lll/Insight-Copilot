@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_run=None):
+def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_run=None,semantic_run=None):
     for k in ('IC_PUBLIC_ENABLED','IC_PUBLIC_API_KEY'):os.environ.pop(k,None)
     engine=None
     site=ROOT/'site'
@@ -72,6 +72,15 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
     if pairs:
         config['paired']=dict(tasks=json.loads(read(ROOT/'evaluation/V3/protocols/planner32.json'))['tasks'],
                               records=records)
+    if semantic_run and engine:
+        config['semanticTasks']=[]
+        for code,q,*_ in json.loads(read(ROOT/'evaluation/V3/protocols/novel34.json'))['tasks']:
+            if not re.fullmatch('N[1-8]',code):continue
+            config['semanticTasks'].append([code,q])
+            for arm in 'ABC':
+                report=json.loads(read(semantic_run/(code+arm+'.json')))
+                if report['q']!=q:raise ValueError('mismatched archive')
+                pairs['api/semantic/'+code+arm]=report
     client=re.sub('const counts=.*','const counts=V3.products',client).replace('n/92.57','n*100/counts[0][1]').replace('[4016,7332,5944,4480,3466].map((v,i)','V3.years.map(([year,v],i)').replace('2022+i','year').replace('v/48','v*140/Math.max(...V3.years.map(x=>x[1]))')
     client=re.sub('核验一条反馈 · .*?</aside>','样本仅用于发现线索，结论请回到讨论核验。</aside>',client)
     if not engine:client=client.replace('25,238 条 GitHub 主帖',f'{n} 条公开摘要')
@@ -113,12 +122,14 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
                 msg=getattr(ex,'reason',None)
                 self.send({'error':msg or '无法完成研究，请检查问题和范围，或改查主帖数量。'},422 if msg or isinstance(ex,(ValueError,TypeError)) else 503)
             finally:gate.release()
-    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    class PreviewServer(ThreadingHTTPServer):
+        request_queue_size=32
+    return PreviewServer(('127.0.0.1',port),Handler)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=18660)
-    for name in ('bundle','context','replay','comparison','auto_run'):parser.add_argument('--'+name,type=Path)
+    for name in ('bundle','context','replay','comparison','auto_run','semantic_run'):parser.add_argument('--'+name,type=Path)
     srv=serve(**vars(parser.parse_args()))
     print('http://127.0.0.1:'+str(srv.server_port),flush=True)
     srv.serve_forever()
