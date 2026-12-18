@@ -1,0 +1,24 @@
+{
+  "id": "IC-R33-1",
+  "base": "planner32.json",
+  "base_commit": "b9137e8",
+  "snapshot": "tcb08 / 006 + context4",
+  "arms": [
+    "fixed",
+    "auto"
+  ],
+  "model": "hy4-flash",
+  "reference": "复用 V3.2 原始动作和耗时作历史参照。固定组本轮重跑；交替先后、预热、四题范围和评分函数不变。开发回归，非独立测试。",
+  "extra": "额外执行数为实际工具序列中不在题目指定交付项映射的步数，重复另记总步数减不同工具数。漏项沿用原评分。调用数含 finish。计时不含题间等待。",
+  "map": {
+    "trend": "trend_analysis",
+    "alert": "anomaly_detection",
+    "counter": "counter_evidence_search",
+    "opportunity": "opportunity_extraction",
+    "cross": "cross_analysis",
+    "gap": "evidence_gap_check",
+    "status": "issue_status_check",
+    "event": "version_comparison"
+  },
+  "limits": "每题至多 2 次混元请求，工具各一次，不允许重跑已完成步骤。云端失败记录并切换本地，不算模型通过。"
+}
