@@ -48,6 +48,32 @@ if(V3.replay)action(archiveLinks,'回看混元案例',async()=>{
   offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
  }catch{$('notice').textContent='历史案例不可用，请改为本地研究。'}
 })
+if(V3.comparison?.length)action(archiveLinks,'对照实验回放',()=>{
+ const el=drawer('固定流程与混元调度')
+ add(el,'p','历史实测 · 四题同库对照。混元只选工具，报告由本地生成。通过表示指定交付项齐全，未评判洞察质量。')
+ const titles={trend_analysis:'月度趋势',anomaly_detection:'异常检测',cross_analysis:'子主题对比',evidence_gap_check:'弱侧补查',counter_evidence_search:'反例检查',issue_status_check:'原帖状态',version_comparison:'更新前后',opportunity_extraction:'机会提炼'}
+ for(const [i,question] of V3.paired.tasks){
+  add(el,'h3',question)
+  for(const arm of ['fixed','hy']){
+   const path='api/comparison/'+i+arm
+   if(!V3.comparison.includes(path))continue
+   const x=V3.paired.records.find(v=>v.id===i&&v.arm===arm)
+   const label=arm==='hy'?'混元':'固定'
+   add(el,'p',label+' · '+(x.passed?'通过':'未通过')+' · '+(x.ms/1000).toFixed(2)+' 秒 · '+x.calls+' 次模型请求')
+   add(el,'p',x.tools.map(k=>titles[k]).join(' → '))
+   action(el,'查看'+label+'报告',async()=>{
+    try{
+     const res=await fetch('/'+path)
+     if(!res.ok)throw Error()
+     const r=await res.json()
+     r.hosted='历史实验回放 · '+r.hosted
+     $('drawer').close()
+     offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
+    }catch{add(el,'p','无法打开此报告，请重新载入。')}
+   })
+  }
+ }
+})
 const saved=()=>load('localStorage',prefix+'saved',[])
 action(archiveLinks,'收藏的洞察',()=>{
  const el=drawer('收藏的洞察')

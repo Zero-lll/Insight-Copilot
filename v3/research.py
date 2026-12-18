@@ -96,10 +96,11 @@ def card(r,topic,alt):
         '观察指标':kpi,'证据限制':r['audit']['advice']})
 
 class Bound:
-    def __init__(self):
+    def __init__(self,seconds=22):
+        self.seconds=seconds
         self.start=time.monotonic();self.steps=[];self.done=set()
     def call(self,key,fn):
-        if key in self.done or len(self.steps)>=8 or time.monotonic()-self.start>22:raise ValueError('已达到研究边界')
+        if key in self.done or len(self.steps)>=8 or time.monotonic()-self.start>self.seconds:raise ValueError('已达到研究边界')
         self.done.add(key)
         for n in range(2):
             t=time.monotonic()
@@ -109,7 +110,7 @@ class Bound:
                 return val
             except (TimeoutError,sqlite3.OperationalError):
                 self.steps.append([key,'中断',round((time.monotonic()-t)*1000)])
-                if n or len(self.steps)>=8 or time.monotonic()-self.start>22:raise
+                if n or len(self.steps)>=8 or time.monotonic()-self.start>self.seconds:raise
 
 class Research:
     def __init__(self,context=None):
@@ -128,10 +129,21 @@ class Research:
         if not isinstance(q,str) or not 1<=len(q)<=220 or not safe(q) or re.search(r'@|https?://|[\\/]|手机号|联系人|微信|sk-|token|账户|身份证',q,re.I):raise ValueError()
         if type(req.get('products',[]))!=list or len(set(req.get('products',[])))!=len(req.get('products',[])):raise ValueError()
         return research_router.resolve(dict(req,ai=False))
-    def run(self,req,arm='D',preview=False):
+    def planned(self,req,planner,goal):
+        # goal is a server-approved research prompt. Never forward arbitrary browser input.
+        try:
+            report=self.run(req,'live',planner=planner,goal=goal)
+            if not planner.trace:raise ValueError('unsupported')
+        except Exception as ex:
+            planner.error=type(ex).__name__
+            planner.stop='调度或验证失败'
+            report=self.run(req,'live')
+        return planner.attach(report)
+
+    def run(self,req,arm='D',preview=False,planner=None,goal=None):
         import topic_evidence as te,research_private as rp,retrieval22 as rr,analysis_skill
         from backend.scope import Stop
-        b=Bound()
+        b=Bound(100 if planner else 22)
         original=req.get('question','')
         if not isinstance(original,str) or len(original)>220:raise ValueError()
         cuts=strategy.CUT.findall(original)
@@ -197,7 +209,11 @@ class Research:
                 if kind:
                     b.call('核对主题与产品交叉分布',lambda:te.enrich(r,kind,rp.notes))
                     data=te.scan(tuple(ps),s['from'],s['to'],kind)
-                alt=strategy.analyze(b,d,r,kind,data,cut,search,method=='综合研究')
+                if planner and kind:
+                    cm=contextlib.closing(sqlite3.connect(self.context.as_uri()+'?mode=ro',uri=True)) if self.context else contextlib.nullcontext()
+                    with cm as side:alt=planner.run(d,side,r,kind,data,cut,search,status,REVIEW,goal)
+                else:
+                    alt=strategy.analyze(b,d,r,kind,data,cut,search,method=='综合研究')
                 r['candidates']=len({x['url'] for x in r['ev']}|{u for _,items in data.values() for _,u,_,_ in items})
             elif arm=='B' or method!='快速统计':
                 found=b.call('混合检索',lambda:search(q,ps))
@@ -251,7 +267,7 @@ class Research:
                 r['parts'].append(['反例检查',alt,[]])
         cm=contextlib.closing(sqlite3.connect(self.context.as_uri()+'?mode=ro',uri=True)) if self.context else contextlib.nullcontext()
         with cm as db:
-            if advanced and r['ev']:b.call('回查问题与讨论状态',lambda:strategy.issue_status_check(r,db,status,REVIEW))
+            if advanced and not planner and r['ev']:b.call('回查问题与讨论状态',lambda:strategy.issue_status_check(r,db,status,REVIEW))
             b.call('校验范围与引文',lambda:review(r,db,self.total))
         if advanced:
             r['plan']['version']='V3.1'
@@ -267,12 +283,16 @@ class Research:
         if label and method=='快速统计' and r.get('matrix') and len(r['matrix'][0])>2:
             r['audit']['grade']='规则命中线索'
             r['audit']['advice']='矩阵按列统计命中，多列可能重复，不能合计。'
-        if advanced and cut and kind and any((row[3] or 0)<2 for row in r['tables'][-1][-1]):
+        if advanced and cut and kind and any((row[3] or 0)<2 for title,_,rows in r['tables'] if title.startswith('更新前后') for row in rows):
             r['audit'].update(grade='证据不足',advice='至少一个时间窗不足两条同主题案例，不推断前后体验变化。')
             r['limits']=r['audit']['advice']+r['limits']
-        if method!='快速统计':
+        if planner and cut and not any(t.startswith('更新前后') for t,_,_ in r['tables']):
+            r['parts'].append(['未完成','缺少分界日对照，不能判断前后变化。',[]])
+        if planner and 'proposal' not in r:r['idea']=''
+        if (not planner and method!='快速统计') or (planner and 'proposal' in r):
             card(r,kind,alt)
             if advanced:strategy.opportunity_extraction(r)
+            if planner and r.get('card'):r['card']['fields']['产品机会假设']=r['proposal']
         if r['audit']['grade'] in ('个案展示','证据不足','样本失衡'):
             r['plan']['stop']='已到证据边界，停止外推'
             r['idea']=r['audit']['advice']

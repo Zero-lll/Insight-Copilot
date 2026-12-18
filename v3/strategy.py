@@ -113,37 +113,9 @@ def counter_evidence_search(db,r,data,alerts):
     return lines
 
 def inspect(db,r,data,alerts,gaps,search):
-    seen={x['url'] for x in r['ev']}
-    more=search(' '.join(r['scope']['topics'])+' 使用障碍',gaps) if gaps else []
-    for p in gaps:
-        ids=[]
-        for x in more:
-            if x['url'] in seen or x['product']!=p:continue
-            row=db.execute("select number,substr(created_at,1,10),title,body from l1 where disposition='eligible' and product=? and id=? and url=?",(p,x['issue_id'],x['url'])).fetchone()
-            if not row or not any(x['quote'] in (text or '') for text in row[2:]):continue
-            ids.append(cite(r,p,(row[1],x['url'],row[0],{'待核查候选':1}),'仅语义检索候选，不计入主题命中'))
-            seen.add(x['url'])
-            if len(ids)==2:break
-        r['parts'].append([p+' · 弱侧补查',f'新增 {len(ids)} 个待核来源。该侧规则证据不足，不能推断主要痛点。',ids])
-    for p,a in alerts.items():
-        items=data[p][1]
-        for name,interval in [('异常月',[a['month']]),('前三月',a['preceding'])]:
-            cases=[x for x in items if x[0][:7] in interval]
-            counts=Counter(k for x in cases for k in x[3])
-            line='、'.join(f'{k} {n} 条' for k,n in counts.most_common(3)) or '缺少同主题案例'
-            ids=[cite(r,p,x,name+'规则命中') for x in cases[:2]]
-            if name=='异常月' and counts:
-                focus=counts.most_common(1)[0][0]
-                primary=next(x for x in cases if focus in x[3])
-                ref=cite(r,p,primary,'异常月子主题')
-                if ref not in ids:ids.append(ref)
-                r.setdefault('opportunities',[]).append(dict(product=p,month=a['month'],focus=focus,n=counts[focus],ref=ref))
-            r['parts'].append([p+' · '+name+' '+interval[0]+' 至 '+interval[-1],line+'。按子主题计数可重叠。',ids])
-    signals=counter_evidence_search(db,r,data,alerts)
-    msg='、'.join(t for t,i in signals) or '没有找到明确的反向词，仍需查维护者回复'
-    alt=msg+'。仅为同帖共现，不能据此认定根因或已修复。'
-    r['parts'].append(['反例与替代解释',alt,[i for t,i in signals]])
-    return alt
+    supplement(db,r,gaps,search)
+    trace_months(r,data,alerts)
+    return counter_report(db,r,data,alerts)
 
 def issue_status_check(r,db,status,reviewed):
     for e in r['ev']:
@@ -161,42 +133,13 @@ def analyze(b,db,r,kind,data,cut,search,deep):
     alerts={}
     if cut:
         pairs=b.call('按分界日比较等长窗口',lambda:version_comparison(db,s,data,cut,kind))
-        panels.append(['更新前后 · 每侧最多 90 天',['产品','起始','截止','命中' if kind else '主帖','分母'],pairs])
-        r['headline']='；'.join(f'{x[0]} 前窗 {x[3]}/{x[4]}，后窗 {y[3]}/{y[4]}' if x[4] and y[4] else x[0]+' 缺少单侧分母' for x,y in zip(pairs,pairs[len(pairs)//2:])) if kind else '；'.join(f"{x[0]} 前窗 {x[4]} 条主帖，后窗 {y[4]} 条主帖" if x[4] and y[4] else x[0]+' 缺少单侧分母' for x,y in zip(pairs,pairs[len(pairs)//2:]))
-        if kind:
-            for i,(product,a,z,n,den) in enumerate(pairs):
-                label='前窗' if i<len(pairs)//2 else '后窗'
-                cases=[x for x in data[product][1] if a<=x[0]<=z]
-                refs=[cite(r,product,x,label+'命中') for x in cases[:2]]
-                r['parts'].append([product+' · '+label,a+' 至 '+z+'，'+(f'命中 {n} 条，可检索 {den} 条。' if den else '无分母。'),refs])
-        r['parts'].append(['版本边界',f'{cut} 由提问者指定，归入后窗。按发帖日期分组，未核实安装版本，不能推断更新造成变化。',[]])
+        event_report(r,kind,data,cut,pairs)
     elif re.search(TEMPORAL,r['q']):
         series=b.call('按月核对分母与环比',lambda:trend_analysis(db,s,kind,data))
-        metric='规则命中' if kind else '主帖'
-        rows=[dict(product=p,label=x['month'],value=x['n'],details=[]) for p,v in series.items() for x in v]
-        panels.append(['月度明细 · 不完整月份不计算环比',['产品','月份',metric,'分母','环比','窗口'],
-            [[p,x['month'],x['n'],x['den'],str(x['change'])+'%' if x['change'] is not None else None,'完整月' if x['full'] else '部分月'] for p,v in series.items() for x in v]])
-        limits='无分母留空，有覆盖但未命中记 0。环比以上月条数为基准，基数为零不计算。'
-        total=sum(x['den'] for v in series.values() for x in v)
-        if kind:
-            facets=[]
-            for p,items in series.items():
-                counts=Counter((day[:7],k) for day,_,_,labels in data[p][1] for k in labels)
-                keys=sorted({k for _,k in counts})
-                for x in items:
-                    for k in keys:facets.append([p,x['month'],k,counts[x['month'],k] if x['den'] else None,x['den']])
-            if facets:panels.append(['按月交叉核查 · 子主题可重叠',['产品','月份','子主题','命中','可检索'],facets])
-        r['monthly']=True
-        r['chart']=dict(r['plots'][1],title=(kind or '全部反馈')+' · 月度'+metric,rows=rows,
-            denominator=total,represented=sum(x['value'] or 0 for x in rows),limits=[limits],aggregation='按月去重主帖',
-            dataset_id=hashlib.sha256(json.dumps([s,rows,kind]).encode()).hexdigest())
-        r['plots'][1]=r['chart']
-        r['parts'].append(['月度口径',limits,[]])
+        month_report(r,kind,data,series)
         if deep:
             alerts=b.call('检查是否触发异常追查',lambda:anomaly_detection(series,kind))
-            msg='；'.join(f"{p} {x['month']} 有 {x['n']} 条，前三个月月均 {x['baseline']} 条" for p,x in alerts.items())
-            r['headline']=msg or '未发现符合筛查条件的增长月份，可能受覆盖期或样本量限制。'
-            r['parts'].append(['异常筛查',r['headline']+'。仅列各产品增量最大的月份。连续四个完整月各有至少 10 条分母，比前三月月均多至少 3 条且达到 1.5 倍，主题还须提及率上升。这是探索阈值，不能证明因果。',[]])
+            alert_report(r,alerts)
     if deep and kind:
         gaps=evidence_gap_check(data)
         key='、'.join([*(['异常月与前期取证'] if alerts else []),*(['弱侧补证'] if gaps else []),'同主题反例检索'])
@@ -217,3 +160,82 @@ def opportunity_extraction(r):
     if r['audit']['grade'] in ('个案展示','样本失衡','证据不足'):
         card['fields']['行动建议']=r['audit']['advice']+' '+card['fields']['行动建议']
     card['fields']['范围']=r['scope']['from']+' 至 '+r['scope']['to']+f" · 关联来源 {len(card['refs'])} 条 · "+r['audit']['grade']
+
+
+def supplement(db,r,gaps,search):
+    seen={x['url'] for x in r['ev']}
+    more=search(' '.join(r['scope']['topics'])+' 使用障碍',gaps) if gaps else []
+    for p in gaps:
+        ids=[]
+        for x in more:
+            if x['url'] in seen or x['product']!=p:continue
+            row=db.execute("select number,substr(created_at,1,10),title,body from l1 where disposition='eligible' and product=? and id=? and url=?",(p,x['issue_id'],x['url'])).fetchone()
+            if not row or not any(x['quote'] in (text or '') for text in row[2:]):continue
+            ids.append(cite(r,p,(row[1],x['url'],row[0],{'待核查候选':1}),'仅语义检索候选，不计入主题命中'))
+            seen.add(x['url'])
+            if len(ids)==2:break
+        r['parts'].append([p+' · 弱侧补查',f'新增 {len(ids)} 个待核来源。该侧规则证据不足，不能推断主要痛点。',ids])
+
+def trace_months(r,data,alerts):
+    for p,a in alerts.items():
+        items=data[p][1]
+        for name,interval in [('异常月',[a['month']]),('前三月',a['preceding'])]:
+            cases=[x for x in items if x[0][:7] in interval]
+            counts=Counter(k for x in cases for k in x[3])
+            line='、'.join(f'{k} {n} 条' for k,n in counts.most_common(3)) or '缺少同主题案例'
+            ids=[cite(r,p,x,name+'规则命中') for x in cases[:2]]
+            if name=='异常月' and counts:
+                focus=counts.most_common(1)[0][0]
+                primary=next(x for x in cases if focus in x[3])
+                ref=cite(r,p,primary,'异常月子主题')
+                if ref not in ids:ids.append(ref)
+                r.setdefault('opportunities',[]).append(dict(product=p,month=a['month'],focus=focus,n=counts[focus],ref=ref))
+            r['parts'].append([p+' · '+name+' '+interval[0]+' 至 '+interval[-1],line+'。按子主题计数可重叠。',ids])
+
+def counter_report(db,r,data,alerts):
+    signals=counter_evidence_search(db,r,data,alerts)
+    msg='、'.join(t for t,i in signals) or '没有找到明确的反向词，仍需查维护者回复'
+    alt=msg+'。仅为同帖共现，不能据此认定根因或已修复。'
+    r['parts'].append(['反例与替代解释',alt,[i for t,i in signals]])
+    return alt
+
+def event_report(r,kind,data,cut,pairs):
+    panels=r["tables"];s=r["scope"]
+    panels.append(['更新前后 · 每侧最多 90 天',['产品','起始','截止','命中' if kind else '主帖','分母'],pairs])
+    r['headline']='；'.join(f'{x[0]} 前窗 {x[3]}/{x[4]}，后窗 {y[3]}/{y[4]}' if x[4] and y[4] else x[0]+' 缺少单侧分母' for x,y in zip(pairs,pairs[len(pairs)//2:])) if kind else '；'.join(f"{x[0]} 前窗 {x[4]} 条主帖，后窗 {y[4]} 条主帖" if x[4] and y[4] else x[0]+' 缺少单侧分母' for x,y in zip(pairs,pairs[len(pairs)//2:]))
+    if kind:
+        for i,(product,a,z,n,den) in enumerate(pairs):
+            label='前窗' if i<len(pairs)//2 else '后窗'
+            cases=[x for x in data[product][1] if a<=x[0]<=z]
+            refs=[cite(r,product,x,label+'命中') for x in cases[:2]]
+            r['parts'].append([product+' · '+label,a+' 至 '+z+'，'+(f'命中 {n} 条，可检索 {den} 条。' if den else '无分母。'),refs])
+    r['parts'].append(['版本边界',f'{cut} 由提问者指定，归入后窗。按发帖日期分组，未核实安装版本，不能推断更新造成变化。',[]])
+
+def month_report(r,kind,data,series):
+    panels=r["tables"];s=r["scope"]
+    metric='规则命中' if kind else '主帖'
+    rows=[dict(product=p,label=x['month'],value=x['n'],details=[]) for p,v in series.items() for x in v]
+    panels.append(['月度明细 · 不完整月份不计算环比',['产品','月份',metric,'分母','环比','窗口'],
+        [[p,x['month'],x['n'],x['den'],str(x['change'])+'%' if x['change'] is not None else None,'完整月' if x['full'] else '部分月'] for p,v in series.items() for x in v]])
+    limits='无分母留空，有覆盖但未命中记 0。环比以上月条数为基准，基数为零不计算。'
+    total=sum(x['den'] for v in series.values() for x in v)
+    if kind:
+        facets=[]
+        for p,items in series.items():
+            counts=Counter((day[:7],k) for day,_,_,labels in data[p][1] for k in labels)
+            keys=sorted({k for _,k in counts})
+            for x in items:
+                for k in keys:facets.append([p,x['month'],k,counts[x['month'],k] if x['den'] else None,x['den']])
+        if facets:panels.append(['按月交叉核查 · 子主题可重叠',['产品','月份','子主题','命中','可检索'],facets])
+    r['monthly']=True
+    r['chart']=dict(r['plots'][1],title=(kind or '全部反馈')+' · 月度'+metric,rows=rows,
+        denominator=total,represented=sum(x['value'] or 0 for x in rows),limits=[limits],aggregation='按月去重主帖',
+        dataset_id=hashlib.sha256(json.dumps([s,rows,kind]).encode()).hexdigest())
+    r['plots'][1]=r['chart']
+    r['parts'].append(['月度口径',limits,[]])
+
+def alert_report(r,alerts):
+    panels=r["tables"];s=r["scope"]
+    msg='；'.join(f"{p} {x['month']} 有 {x['n']} 条，前三个月月均 {x['baseline']} 条" for p,x in alerts.items())
+    r['headline']=msg or '未发现符合筛查条件的增长月份，可能受覆盖期或样本量限制。'
+    r['parts'].append(['异常筛查',r['headline']+'。仅列各产品增量最大的月份。连续四个完整月各有至少 10 条分母，比前三月月均多至少 3 条且达到 1.5 倍，主题还须提及率上升。这是探索阈值，不能证明因果。',[]])
