@@ -48,18 +48,25 @@ if(V3.replay)action(archiveLinks,'回看混元案例',async()=>{
   offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
  }catch{$('notice').textContent='历史案例不可用，请改为本地研究。'}
 })
+const routeName={agent:'动态研究',workflow:'标准研究流程',sql:'直接统计'}
 if(V3.comparison?.length)action(archiveLinks,'对照实验回放',()=>{
- const el=drawer('固定流程与混元调度')
+ const el=drawer('同题对照实验')
+ const tabs=add(el,'div','','archiveLinks')
+ const body=add(el,'section','')
+ function render(prefix){
+ body.replaceChildren()
+ const el=body
+ add(el,'h3',prefix==='routing'?'V3.3 · 按问题选择路径':'V3.2 · 混元逐步选工具')
  add(el,'p','历史实测 · 四题同库对照。混元只选工具，报告由本地生成。通过表示指定交付项齐全，未评判洞察质量。')
  const titles={trend_analysis:'月度趋势',anomaly_detection:'异常检测',cross_analysis:'子主题对比',evidence_gap_check:'弱侧补查',counter_evidence_search:'反例检查',issue_status_check:'原帖状态',version_comparison:'更新前后',opportunity_extraction:'机会提炼'}
  for(const [i,question] of V3.paired.tasks){
   add(el,'h3',question)
-  for(const arm of ['fixed','hy']){
-   const path='api/comparison/'+i+arm
+  for(const arm of ['fixed',prefix==='routing'?'auto':'hy']){
+   const path='api/'+prefix+'/'+i+arm
    if(!V3.comparison.includes(path))continue
-   const x=V3.paired.records.find(v=>v.id===i&&v.arm===arm)
-   const label=arm==='hy'?'混元':'固定'
-   add(el,'p',label+' · '+(x.passed?'通过':'未通过')+' · '+(x.ms/1000).toFixed(2)+' 秒 · '+x.calls+' 次模型请求')
+   const x=V3.paired.records.find(v=>v.id===i&&v.arm===arm&&v.prefix===prefix)
+   const label=arm==='hy'?'混元':arm==='auto'?'自动':'固定'
+   add(el,'p',label+(arm==='auto'?' · '+routeName[x.route]:'')+' · '+(x.passed?'通过':'未通过')+' · '+(x.ms/1000).toFixed(2)+' 秒 · '+x.calls+' 次模型请求')
    add(el,'p',x.tools.map(k=>titles[k]).join(' → '))
    action(el,'查看'+label+'报告',async()=>{
     try{
@@ -73,6 +80,11 @@ if(V3.comparison?.length)action(archiveLinks,'对照实验回放',()=>{
    })
   }
  }
+ }
+ const newest=V3.comparison.some(x=>x.startsWith('api/routing/'))
+ if(newest)action(tabs,'本轮自动分流',()=>render('routing'))
+ if(V3.comparison.some(x=>x.startsWith('api/comparison/')))action(tabs,'上轮混元调度',()=>render('comparison'))
+ render(newest?'routing':'comparison')
 })
 const saved=()=>load('localStorage',prefix+'saved',[])
 action(archiveLinks,'收藏的洞察',()=>{
@@ -106,7 +118,7 @@ function forecast(){
     const x=await api('preview',body(req),AbortSignal.timeout(6000))
     const reason={'快速统计':'可直接计数','反馈检索':'先查相关案例','综合研究':'需核对多项证据'}
     const names=Object.keys(x.counts)
-    text=(q?x.method+' · '+reason[x.method]+' ｜ ':'')+(names.length>3?names.length+' 款工具':names.join('、'))+' · '+x.lo+' 至 '+x.hi+' · 可检索 '+x.pool.toLocaleString()+' 条'
+    text=(q?(routeName[x.route]||x.method)+' · '+reason[x.method]+' ｜ ':'')+(names.length>3?names.length+' 款工具':names.join('、'))+' · '+x.lo+' 至 '+x.hi+' · 可检索 '+x.pool.toLocaleString()+' 条'
     if(Math.min(...Object.values(x.counts))<5)text+=' · 部分产品记录少'
    }else{
     const a=build(req)
@@ -179,6 +191,7 @@ article=r=>{
  const a=r.audit,box=add($('result').querySelector('article'),'section','','boundary')
  $('result').querySelector('.lead').after(box)
  add(box,'b',a.grade+'　'+a.advice)
+ if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型请求 · '+r.dispatch.stop)
  if(r.plan)add(box,'p',r.scope.from+' 至 '+r.scope.to+'　·　范围 '+a.metrics.筛选记录+' 条　·　可检索 '+a.metrics.可检索+' 条　·　'+r.plan.method)
  if(r.monthly){
   for(const o of document.querySelectorAll('#result option'))if(o.text==='按年份分布'){o.value=o.text;o.text='按月份分布'}

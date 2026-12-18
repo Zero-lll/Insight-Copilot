@@ -297,6 +297,12 @@ class Research:
         if planner and cut and not any(t.startswith('更新前后') for t,_,_ in r['tables']):
             r['parts'].append(['未完成','缺少分界日对照，不能判断前后变化。',[]])
         if planner and 'proposal' not in r:r['idea']=''
+        if automatic and method!='快速统计' and 'proposal' not in r:
+            # Preserve the local evidence card without inventing an opportunity or running another tool.
+            card(r,kind,alt)
+            if r.get('card'):
+                for name in ('产品机会假设','观察指标','行动建议'):
+                    r['card']['fields'].pop(name,None)
         if (not planner and method!='快速统计') or (planner and 'proposal' in r):
             card(r,kind,alt)
             if advanced:strategy.opportunity_extraction(r)

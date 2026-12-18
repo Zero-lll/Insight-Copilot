@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-def serve(port=18660,bundle=None,context=None,replay=None,comparison=None):
+def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_run=None):
     for k in ('IC_PUBLIC_ENABLED','IC_PUBLIC_API_KEY'):os.environ.pop(k,None)
     engine=None
     site=ROOT/'site'
@@ -56,19 +56,22 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None):
                 ev.update(quote='原帖主要涉及显存。历史格式标签可能误判，不能用来支持兼容性结论。',label='反例待核')
         card(archive,'模型配置','需排除显存限制。#16335 暴露了格式标签与主题不一致的风险。')
     pairs={}
-    if comparison and engine:
+    records=[]
+    for directory,arms,prefix in ((comparison,('fixed','hy'),'comparison'),(auto_run,('fixed','auto'),'routing')):
+        if not directory or not engine:continue
         for code in ('M1','M2','M3','M4'):
-            for arm in ('fixed','hy'):
-                path=comparison/(code+arm+'.json')
+            for arm in arms:
+                path=directory/(code+arm+'.json')
                 if not path.is_file():continue
                 x=json.loads(read(path))
                 rec=x['record']
                 assert (rec['id'],rec['arm'])==(code,arm)
-                pairs['api/comparison/'+code+arm]=x['result']
+                records.append(dict(rec,prefix=prefix))
+                pairs['api/'+prefix+'/'+code+arm]=x['result']
     config=dict(comparison=list(pairs),full=bool(engine),n=n,products=products,years=years,replay=bool(archive))
     if pairs:
         config['paired']=dict(tasks=json.loads(read(ROOT/'evaluation/V3/protocols/planner32.json'))['tasks'],
-                              records=json.loads(read(comparison/'scores.json')))
+                              records=records)
     client=re.sub('const counts=.*','const counts=V3.products',client).replace('n/92.57','n*100/counts[0][1]').replace('[4016,7332,5944,4480,3466].map((v,i)','V3.years.map(([year,v],i)').replace('2022+i','year').replace('v/48','v*140/Math.max(...V3.years.map(x=>x[1]))')
     client=re.sub('核验一条反馈 · .*?</aside>','样本仅用于发现线索，结论请回到讨论核验。</aside>',client)
     if not engine:client=client.replace('25,238 条 GitHub 主帖',f'{n} 条公开摘要')
@@ -115,7 +118,7 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=18660)
-    for name in ('bundle','context','replay','comparison'):parser.add_argument('--'+name,type=Path)
+    for name in ('bundle','context','replay','comparison','auto_run'):parser.add_argument('--'+name,type=Path)
     srv=serve(**vars(parser.parse_args()))
     print('http://127.0.0.1:'+str(srv.server_port),flush=True)
     srv.serve_forever()
