@@ -44,6 +44,10 @@ D04 询问 Krita AI Diffusion 用户旅程。初评由导入日志推断任务�
 
 ## 在线研究版
 
+**2026-12-18 · 云端全库研究上线。** 19 条摘要便于浏览，却无法回答全库规模或跨产品反馈趋势。获得私有处理许可后，将统计与检索分开部署在同一只读服务中。保留全库统计分母，访客只看到可公开的摘要和来源链接。两种屏宽的 Chrome 走查通过，[查看实测结果与限制](../cloud/部署与验收.md)。尚未验证招聘方使用效果。
+
+### 早期浏览器版
+
 **2026-12-18 · 从阅读案例到自己验证问题。** 参考 [TeaMind 的交付方式](https://github.com/a-little-snack-123/teamind)，将免安装体验放到首屏。用户授权仅开放 19 条公开摘要、历史案例和浏览器研究功能。招聘方能否更快理解项目仍待验证。
 
 - **选择**　[CloudBase 默认域名](https://docs.cloudbase.net/hosting/manage)有访问频率限制。为免开新账号和托管带写权限的服务，采用 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) 和[独立发布分支](https://github.com/Zero-lll/Insight-Copilot/commit/aaaf63df29875d18529d1f29510d5f56d8c68c41)。本次新增 API 和托管付费均为 0 元。私有库、实时模型、SQL、向量检索和 GitHub 同步留在本地版。

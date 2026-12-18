@@ -2,11 +2,11 @@
 
 # Insight Copilot
 
-**[立即在线体验 ↗](https://zero-lll.github.io/Insight-Copilot/)**　·　[浏览器实录 WebM](docs/online/walkthrough.webm)　·　[手机预览](docs/online/mobile-home.png)
+**[立即在线体验 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/)**　·　[手机报告](docs/online/cloud-report.png)　·　[备用浏览器版](https://zero-lll.github.io/Insight-Copilot/)
 
-选择 **ComfyUI**，输入「安装和模型配置有哪些障碍？」。从 7 条摘要中找到 5 条相关反馈，点击引用核对原帖，再追问「只看 2024 年」。可以把年份图加入报告，编辑并导出 Markdown。
+免安装、免登录、无需密钥。保持「全库研究」，输入 **对比 ComfyUI 和 Fooocus 的模型配置痛点与差异**。先核对共同时间范围和图表，再点击引用查看 GitHub 原帖，最后导出 Markdown。
 
-**在线版**免安装、免登录、无需密钥。浏览器在六款产品的 19 条公开摘要中按规则筛选、统计和组织建议，自动在本机保留最近 20 份报告。三个历史案例单独标注。在线版不调用云端 AI，也无法搜索历史 25,237 条私有研究记录。
+**云端研究版**用 SQL 统计六款工具的 25,238 条历史主帖，按问题调用全文与语义检索，覆盖 24,395 条。研究数据面板提供 132 条精选摘要。服务端按研究规范组织报告，不调用商业大模型。体验环境可能冷启动，备用版仅含 19 条摘要。[部署与验收](cloud/部署与验收.md)
 
 **从生成式 AI 创作工具的 GitHub 反馈中，找出用户卡在哪里，并回到原帖核验。**
 
@@ -47,7 +47,7 @@
 
 ### 界面演示
 
-下图来自在线版 Chrome 自动化走查。点击图片可放大。[部署取舍与验收记录](docs/portfolio.md#在线研究版)
+下图和[浏览器实录](docs/online/walkthrough.webm)来自 19 条摘要的备用版 Chrome 自动化走查。点击图片可放大。[部署取舍与验收记录](docs/portfolio.md#在线研究版)
 
 | 提出问题 | 检查统计与洞察 | 点开引用 |
 | --- | --- | --- |
