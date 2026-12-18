@@ -38,15 +38,47 @@ def chart(s,counts,groups,years):
         source='GitHub Issues',limits=['全范围统计，非检索命中数。首尾年度可能不完整，空白表示无记录。'])
 
 def run(req,client,network):
-    if set(req)-{'question','products','from','to','ai'} or type(req.get('ai',False))!=bool:raise ValueError()
+    import analysis_skill, research_router
+    if set(req)-{'skill','question','products','from','to','ai'} or type(req.get('ai',False))!=bool:raise ValueError()
     want_ai=req.get('ai',False)
     req=dict(req,ai=False)
     q=req['question']
     if not isinstance(q,str) or not 1<=len(q)<=300 or not safe(q) or re.search(r'@|https?://|[\\/]|手机号|联系人|微信|sk-|token|账户|身份证',q,re.I):raise ValueError()
     ps=req.get('products',[])
     if type(ps)!=list or len(ps)>6 or not all(type(p)==str for p in ps):raise ValueError()
-    packet=dict(req,limited=True,version='v2')
-    ctx=agent.prepare(packet)
+    packet,ctx,label=research_router.resolve(req)
+    def execute(tool=None):
+        if label:
+            out=analysis_skill.run(dict(packet,skill=label),totals,chart)
+            out['q']=q
+        else:
+            out=detail(packet,ctx)
+        if tool and tool!='baseline':
+            supplement(out,packet,tool)
+        return out
+    if want_ai and not req.get('skill') and label not in ('反馈量对比','年度趋势'):
+        import hy_agent
+        return hy_agent.plan(packet,ctx,label,execute,lambda r,t:supplement(r,packet,t),client,network)
+    return execute()
+
+SEARCH={'install':'安装启动失败','models':'模型路径配置','workflow':'工作流复用','quality':'生成质量模糊',
+        'stability':'生成崩溃卡死任务中断','speed':'生成等待和创作效率','edit':'遮罩编辑','prompt':'提示词控制'}
+def supplement(out,packet,tool):
+    extra=dict(packet,question=SEARCH[tool]+'痛点与原文案例')
+    other=detail(extra,agent.prepare(extra))
+    seen={x['url'] for x in out['ev']}
+    indices=[]
+    for x in other['ev']:
+        if x['url'] in seen or x['product'] not in out['counts'] or not packet['from']<=x['day']<=packet['to']:continue
+        seen.add(x['url'])
+        indices.append(len(out['ev']))
+        out['ev'].append(x)
+    if indices:out['parts'].append(['补充线索',SEARCH[tool]+' · 请核验原帖，关联不代表因果。',indices])
+    out['activities'].append('同范围检索 · '+SEARCH[tool]+' · 新增来源 '+str(len(indices)))
+    out['summary']=re.sub('本次列出 [0-9]+ 个来源。','',out['summary'])
+
+def detail(packet,ctx):
+    q=packet['question']
     s,key,_=ctx['parsed']
     if s['layer']!='L1':raise Stop('clarify','在线版只支持历史主帖库，暂不开放内部分类表。')
     if s['keyword'] and len(s['keyword'])<3:raise ValueError()
@@ -104,7 +136,4 @@ def run(req,client,network):
         plots=plots,chart=plots[int(bool(re.search('按年|年度|趋势',q)))],
         limits='统计和图表反映产品与时间范围，不能代表主题占比或用户规模。检索主题为候选线索，未获准展示的内容仅链接到来源。')
 
-    if want_ai and rag:
-        import hy_agent
-        hy_agent.augment(result,key,client,network)
     return result

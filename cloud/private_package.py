@@ -36,6 +36,10 @@ p.write_text(p.read_text(encoding='utf8').replace("?'链接数':'摘要数'","?'
 p=dest/'site/online.css'
 with p.open('a',encoding='utf8') as f:
     f.write('\n#mode select{padding:6px 9px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}#mode p{margin:6px 0;line-height:1.6}\n')
+shutil.copyfile(here/'research_router.py',dest/'research_router.py')
+shutil.copyfile(here/'analysis_skill.py',dest/'analysis_skill.py')
+for f in ['client.js','online.css','ui.js']:
+    shutil.copyfile(here/('preview_'+f),dest/'site'/f)
 p=dest/'Dockerfile'
 p.write_text("""FROM python:3.13-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 IC_BIND=0.0.0.0 PORT=8080 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -44,7 +48,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1
 RUN pip install --no-cache-dir --only-binary=:all: 'numpy>=2,<3' 'onnxruntime>=1.21,<2' 'tokenizers==0.21.4' 'faiss-cpu>=1.10,<2' 'psutil>=7,<8' packaging waitress==3.0.2
 COPY outputs/ outputs/
 COPY site/ site/
-COPY service.py quota.py research_private.py hy_agent.py ./
+COPY service.py quota.py research_private.py hy_agent.py analysis_skill.py research_router.py ./
 USER 10001
 RUN python service.py --prepare
 EXPOSE 8080

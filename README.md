@@ -1,24 +1,54 @@
-<img src="outputs/V2/web/fox.svg" width="132" align="right" alt="Insight Copilot 的狐狸标识">
+<div align="center">
 
-# Insight Copilot
+<img src="outputs/V2/web/fox.svg" width="110" alt="Insight Copilot 小狐狸">
 
-**[立即在线体验 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/)**　·　[手机报告](docs/online/cloud-report.png)　·　[备用浏览器版](https://zero-lll.github.io/Insight-Copilot/)
+<h1>Insight Copilot</h1>
 
-免安装、免登录、无需密钥。在输入框下方选择「AI 研究 · 混元」（限时开放，额度不足可用「全库研究」），输入 **对比 ComfyUI 和 Fooocus 的模型配置痛点与差异**。先核对共同时间范围和图表，再点击引用查看 GitHub 原帖，最后导出 Markdown。
+**从 AI 创作工具的 GitHub 反馈中发现用户痛点，用原帖核验每一条研究判断。**
 
-**云端研究版**用 SQL 统计六款工具的 25,238 条历史主帖，按问题调用全文与语义检索，覆盖 24,395 条。研究数据面板提供 132 条精选摘要。默认全库研究不调用大模型。可选的混元 HY4 Flash 通过工具调用分析经过核验的公开摘要，生成带引用的研究假设。首轮凭证于北京时间 2026-12-25 11:28 到期，届时保留基础研究。体验环境可能冷启动，备用版仅含 19 条摘要。[部署与验收](cloud/部署与验收.md)
+[**立即在线体验 ↗**](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/)　 ·　 [备用浏览器版](https://zero-lll.github.io/Insight-Copilot/)　 ·　 [产品迭代复盘](docs/portfolio.md)　 ·　 [本地启动](#本地启动)
 
-**从生成式 AI 创作工具的 GitHub 反馈中，找出用户卡在哪里，并回到原帖核验。**
+</div>
 
-**本地完整版**面向 AI 产品经理、运营和用户研究人员。它用 SQL 计算反馈规模与趋势，用全文和向量检索查找具体场景，将统计事实、原文依据和产品假设分开呈现。
+**试着问一句**　「对比 ComfyUI 和 Fooocus 的模型配置痛点与差异」
 
-[免安装案例](#免安装案例) · [本地启动](#本地启动) · [产品演进与失败复盘](docs/portfolio.md) · [代码导航](#代码导航)
+打开云端研究版，直接提问，查看两款产品的反馈分布，再点击引用核对 GitHub 原帖。免安装、免登录，无需填写 API Key。[手机报告预览](docs/online/cloud-report.png)
+
+![新版研究工作台，选择日期与产品后可直接对比或用自然语言提问](docs/online/workspace.png)
+
+*上图为本次提交的本地工作台实测。公网仍运行上一版，界面和分析入口有差异。*
+
+| 体验方式 | 可以做什么 | 数据范围 |
+| --- | --- | --- |
+| [云端研究版](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/) | 统计、检索、核验来源，额度允许时可选混元研究 | 25,238 条主帖参与统计，24,395 条可检索，132 条精选摘要可浏览 |
+| [备用浏览器版](https://zero-lll.github.io/Insight-Copilot/) | 云端冷启动时先试筛选、图表与报告导出 | 19 条公开摘要 |
+| [本地运行](#本地启动) | 自建研究库、同步来源、配置检索和模型 | 初始 19 条摘要，私有研究库与模型密钥不随仓库分发 |
+
+## 一次竞品对比
+
+**用户在讨论稳定性，还是在讨论生成效果？** 在新版工作台选择 ComfyUI 和 Fooocus，点击「竞品对比」。两款产品共同覆盖的时间为 2023-08-12 至 2026-12-14，共 10,113 条主帖，其中 9,705 条可检索。
+
+| 产品 | 可检索主帖 | 稳定性 | 生成效果 | 创作效率 |
+| --- | ---: | ---: | ---: | ---: |
+| ComfyUI | 8,349 | 582 | 85 | 386 |
+| Fooocus | 1,356 | 82 | 16 | 45 |
+
+两边提及稳定性关键词的主帖都多于提及生成效果的主帖。下一步可以打开相关原帖，区分启动失败、生成中断和插件冲突。**关键词命中数只能用于定位研究线索**，不能据此推断故障率或给产品排名。
+
+<details>
+<summary>查看原始对比表、提及比例及时间范围</summary>
+
+![本地研究快照的竞品对比表](docs/online/comparison.png)
+
+[统计实现](cloud/analysis_skill.py) · [问句和按钮一致性测试](cloud/check_routes.py)
+
+</details>
 
 ## 免安装案例
 
 **如果只能改一处新手引导，应该先改哪里？** 以 ComfyUI 为例，用户描述的“模型用不了”可能发生在三个环节。先问“界面能打开吗”，再问“模型列表里看得到文件吗”，可以把同一句反馈分流到不同排查路径。
 
-<details open>
+<details>
 <summary>查看安装与模型配置的证据、建议和验证方法</summary>
 
 | 可观察现象 | 回到 GitHub 核验 | 产品动作 |
@@ -45,13 +75,86 @@
 
 </details>
 
-### 界面演示
+<details>
+<summary>查看备用版操作录屏和页面截图</summary>
 
 下图和[浏览器实录](docs/online/walkthrough.webm)来自 19 条摘要的备用版 Chrome 自动化走查。点击图片可放大。[部署取舍与验收记录](docs/portfolio.md#在线研究版)
 
 | 提出问题 | 检查统计与洞察 | 点开引用 |
 | --- | --- | --- |
 | [![研究首页](docs/online/desktop-home.png)](docs/online/desktop-home.png) | [![结果](docs/online/desktop-report.png)](docs/online/desktop-report.png) | [![核验来源](docs/online/desktop-proof.png)](docs/online/desktop-proof.png) |
+
+</details>
+
+## 核心场景
+
+| 想做什么 | 可以直接输入 |
+| --- | --- |
+| 统计反馈规模 | 统计 Fooocus 主帖数量 |
+| 挖掘需求 | ComfyUI 安装失败的痛点有哪些 |
+| 竞品分析 | 对比 ComfyUI 和 Fooocus 的遮罩痛点和反馈数量 |
+| 查看趋势 | 画出 InvokeAI 的反馈趋势 |
+
+[同步 GitHub 原帖与添加来源](docs/guide.md) · [查看公开样本](outputs/V2/sources21/starter.json)
+
+## 研究引擎
+
+研究范围覆盖 ComfyUI、InvokeAI、AUTOMATIC1111 Stable Diffusion WebUI、Fooocus、Krita AI Diffusion 和 SwarmUI。证据单位为 Issue 主帖。同一人的多次发帖可能分别计入，不能据此推断独立用户数或产品满意度。
+
+```mermaid
+flowchart LR
+    Q[研究问题] --> A[范围确认与受限调度]
+    A --> S[SQLite 定量统计]
+    A --> R[FTS5 与本地向量检索]
+    S --> C[分母和图表核对]
+    R --> E[产品、时间和原文核验]
+    C --> P[研究报告]
+    E --> P
+```
+
+- **定量问题**采用参数化 SQL。反馈占比同时注明数据层和分母，不用检索前五条估算总体。
+- **定性问题**先按产品、时间和权限过滤，再用全文检索或本地 multilingual-e5-small、FAISS 与 RRF 融合召回。明确询问相似反馈、隐含需求时启用混合检索。
+
+- **新版工作台**让快捷按钮与自然语言共用研究范围和分析工具。日期冲突先确认，竞品主题比较取共同覆盖期。复杂问题可由混元在许可工具内选择补查方向，程序核对引用，模型不可用时保留基础查询。[执行逻辑](cloud/research_router.py) · [模型工具](cloud/hy_agent.py)
+- **证据不足**时保留可核对的部分，标注缺失范围。研究报告绑定数据版本，避免后续同步静默改变历史结论。
+
+## 数据范围
+
+| 数据口径 | 数量 | 用途 |
+| --- | ---: | --- |
+| 历史清洗库 v0 | 25,237 | 历史案例、离线评测，2022-08-18 至 2026-12-14 |
+| 增量库 v2 | 25,238 | 更新后去重主帖，含净增一条 |
+| v2 向量索引 | 24,430 | 进入索引的主帖数，占增量库 96.80%，不是切片数 |
+| 云端可检索库 | 24,395 | 经额外筛查的可检索主帖，浏览面板另提供 132 条精选摘要 |
+| 公开启动库 | 19 | 六产品编辑摘要，和私有快照独立，不包含完整研究库 |
+
+[口径、证据及限制](docs/portfolio.md)
+
+## 离线评测
+
+### 检索策略
+
+20 道开发题用于选型，另 20 道留出题一次验证。[原始汇总](outputs/V2/retrieval22/holdout.json)按固定参考主帖 ID 计算，参考集合不完整，漏标的相关文档可能被低估。
+
+| 路径 | Hit@5 | MRR | 平均检索耗时 |
+| --- | ---: | ---: | ---: |
+| 增强全文 | 10/20 | 0.4225 | 51.59 ms |
+| 纯向量 | 10/20 | 0.4750 | 48.02 ms |
+| 混合 | 12/20 | 0.4517 | 73.98 ms |
+| 混合加启发式重排 | 12/20 | 0.4917 | 98.35 ms |
+
+混合检索找回了按目录管理模型的 [SwarmUI #1115](https://github.com/mcmonkeyprojects/SwarmUI/issues/1115)。局部重绘的 [Fooocus #3539](https://github.com/lllyasviel/Fooocus/issues/3539) 则只有增强全文在前五名命中。保留开发集选出的增强全文默认路径，重排仅用于实验。
+
+### 调度与回答质量
+
+[8 道开发题](outputs/V2/dual22/dev.json)中，固定双通道和动态调度均通过 6 道。工具调用总数从 20 次降至 10 次，平均处理时间分别为 1.83 秒和 1.32 秒。同题旧路径通过 8 道。两道定性题的动态结果虽有 10 条可定位引用，语义支持评审仍未通过。**目前没有证据表明动态调度提高了整体研究质量。**
+
+[正式评测协议](outputs/V2/dual22/protocol.json)另设 12 道留出题，依赖新增产品的真实迁移。本发布快照未包含其成绩。实验包含程序校验和独立模型辅助评审，未进行真人金标准标注、真实用户投放或线上增长验证。
+
+
+## 产品迭代
+
+开发集曾出现“引用全部可定位，但无法支持建议”的失败。两道定性题在三条执行路径上复测，第一轮通过 0/6，第二轮 3/6。旅程题通过，安装题仍失败。这里是六次运行、两道题，不能推算总体通过率。[从 V1 到 V2.2 的决策与回归](docs/portfolio.md) · [逐项检查](docs/dev-regression.json)
 
 ## 本地启动
 
@@ -103,73 +206,9 @@ Windows 执行 `.\.venv\Scripts\python.exe run.py`，macOS 或 Linux 激活虚�
 
 </details>
 
-## 核心场景
-
-| 想做什么 | 可以直接输入 |
-| --- | --- |
-| 统计反馈规模 | 统计 Fooocus 主帖数量 |
-| 挖掘需求 | ComfyUI 安装失败的痛点有哪些 |
-| 竞品分析 | 对比 ComfyUI 和 Fooocus 的遮罩痛点和反馈数量 |
-| 查看趋势 | 画出 InvokeAI 的反馈趋势 |
-
-[同步 GitHub 原帖与添加来源](docs/guide.md) · [查看公开样本](outputs/V2/sources21/starter.json)
-
-## 研究引擎
-
-研究范围覆盖 ComfyUI、InvokeAI、AUTOMATIC1111 Stable Diffusion WebUI、Fooocus、Krita AI Diffusion 和 SwarmUI。证据单位为 Issue 主帖。同一人的多次发帖可能分别计入，不能据此推断独立用户数或产品满意度。
-
-```mermaid
-flowchart LR
-    Q[研究问题] --> A[范围确认与受限调度]
-    A --> S[SQLite 定量统计]
-    A --> R[FTS5 与本地向量检索]
-    S --> C[分母和图表核对]
-    R --> E[产品、时间和原文核验]
-    C --> P[研究报告]
-    E --> P
-```
-
-- **定量问题**采用参数化 SQL。反馈占比同时注明数据层和分母，不用检索前五条估算总体。
-- **定性问题**先按产品、时间和权限过滤，再用全文检索或本地 multilingual-e5-small、FAISS 与 RRF 融合召回。明确询问相似反馈、隐含需求时启用混合检索。
-- **综合问题**按研究目标组合通道。调度由本地规则和执行状态控制，模型仅在受控路径归纳观察、建议和待验证假设。Issue 文本没有工具调用权限。
-- **证据不足**时保留可核对的部分，标注缺失范围。研究报告绑定数据版本，避免后续同步静默改变历史结论。
-
-## 离线评测
-
-| 数据口径 | 数量 | 用途 |
-| --- | ---: | --- |
-| 历史清洗库 v0 | 25,237 | 历史案例、离线评测，2022-08-18 至 2026-12-14 |
-| 增量库 v2 | 25,238 | 更新后去重主帖，含净增一条 |
-| v2 向量索引 | 24,430 | 进入索引的主帖数，占增量库 96.80%，不是切片数 |
-| 公开启动库 | 19 | 六产品编辑摘要，和私有快照独立，不包含完整研究库 |
-
-[口径、证据及限制](docs/portfolio.md)
-
-### 检索策略
-
-20 道开发题用于选型，另 20 道留出题一次验证。[原始汇总](outputs/V2/retrieval22/holdout.json)按固定参考主帖 ID 计算，参考集合不完整，漏标的相关文档可能被低估。
-
-| 路径 | Hit@5 | MRR | 平均检索耗时 |
-| --- | ---: | ---: | ---: |
-| 增强全文 | 10/20 | 0.4225 | 51.59 ms |
-| 纯向量 | 10/20 | 0.4750 | 48.02 ms |
-| 混合 | 12/20 | 0.4517 | 73.98 ms |
-| 混合加启发式重排 | 12/20 | 0.4917 | 98.35 ms |
-
-混合检索找回了按目录管理模型的 [SwarmUI #1115](https://github.com/mcmonkeyprojects/SwarmUI/issues/1115)。局部重绘的 [Fooocus #3539](https://github.com/lllyasviel/Fooocus/issues/3539) 则只有增强全文在前五名命中。保留开发集选出的增强全文默认路径，重排仅用于实验。
-
-### 调度与回答质量
-
-[8 道开发题](outputs/V2/dual22/dev.json)中，固定双通道和动态调度均通过 6 道。工具调用总数从 20 次降至 10 次，平均处理时间分别为 1.83 秒和 1.32 秒。同题旧路径通过 8 道。两道定性题的动态结果虽有 10 条可定位引用，语义支持评审仍未通过。**目前没有证据表明动态调度提高了整体研究质量。**
-
-[正式评测协议](outputs/V2/dual22/protocol.json)另设 12 道留出题，依赖新增产品的真实迁移。本发布快照未包含其成绩。实验包含程序校验和独立模型辅助评审，未进行真人金标准标注、真实用户投放或线上增长验证。
-
-
-## 产品迭代
-
-开发集曾出现“引用全部可定位，但无法支持建议”的失败。两道定性题在三条执行路径上复测，第一轮通过 0/6，第二轮 3/6。旅程题通过，安装题仍失败。这里是六次运行、两道题，不能推算总体通过率。[从 V1 到 V2.2 的决策与回归](docs/portfolio.md) · [逐项检查](docs/dev-regression.json)
-
 ## 部署与测试
+
+云端默认使用基础研究。可选的混元 HY4 Flash 仅使用获准的研究材料，首轮凭证计划于北京时间 2026-12-25 11:28 到期。模型不可用时仍可查询数据。[云端构建、权限和验收记录](cloud/部署与验收.md)
 
 [公开版构建](online/build.py)复用本地界面和图表组件。运行 `python online/build.py` 后，用 `python -m http.server 8080 --bind 127.0.0.1 --directory site` 在本机预览。浏览器测试需要 Chrome 和 Python Playwright（含录屏用 FFmpeg），运行 `python online/check.py` 会更新截图和视频。
 
@@ -192,3 +231,5 @@ SDK 测试要求安装模型依赖，使用本地 HTTP 测试响应，无需真�
 | [backend](outputs/V2/backend) · [skills](outputs/V2/skills) · [dual22](outputs/V2/dual22) | 研究范围、专业方法、通道调度及证据核验 |
 | [rag22](outputs/V2/rag22) · [retrieval22](outputs/V2/retrieval22) | 本地向量索引、增量复用和检索评测 |
 | [charts21](outputs/V2/charts21) · [label22](outputs/V2/label22) | 统计图表和探索标签校验 |
+| [分析工具](cloud/analysis_skill.py) · [问题路由](cloud/research_router.py) · [模型调度](cloud/hy_agent.py) | 统一研究口径、受限工具选择和补充检索 |
+| [工作台](cloud/preview_ui.js) · [请求与报告](cloud/preview_client.js) · [样式](cloud/preview_online.css) | 私有部署包的新版界面，依赖经许可的数据资产 |
