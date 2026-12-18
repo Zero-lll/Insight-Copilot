@@ -11,23 +11,28 @@ track=function(name,task,ms,answer){
  saveLocal(key,list.slice(-500))
 }
 track('page_view')
-const settings=add($('desk'),'details','','settings')
+const settings=add($('desk'),'section','','settings')
 $('form').before(settings)
-const toggle=add(settings,'summary','调整产品、时间和分析方式')
+settings.setAttribute('aria-label','研究设置')
 const bench=$('bench')
 settings.append(bench)
-$('intro').append($('fox'))
-$('intro').querySelector('h1').innerHTML='从反馈中发现<em>产品机会</em>'
-$('intro').querySelector('p').textContent='选择一个研究任务，回到真实讨论，判断哪些问题值得验证。'
-const starter=add($('desk'),'div','','starter')
-settings.before(starter)
+bench.querySelector('.scopeLine strong').textContent='研究范围'
+const tasks=add($('desk'),'section','','tasks')
+$('form').after(tasks)
+tasks.setAttribute('aria-label','选择分析')
+const quick=bench.querySelector('.quick')
+tasks.append(quick)
+quick.querySelector('strong').textContent='一键分析'
+quick.querySelectorAll('button')[2].textContent='竞品指标对比'
+const starter=add(tasks,'div','','starter')
+add(starter,'strong','示例提问')
 for(const [label,q] of [
- ['对比竞品','对比 ComfyUI 和 Fooocus 的模型配置痛点与差异'],
- ['定位新手障碍','查找 ComfyUI 安装失败的反馈'],
- ['查看变化','按年统计 InvokeAI 的反馈数量趋势']]){
+ ['两款工具的模型配置有何差异？','对比 ComfyUI 和 Fooocus 的模型配置痛点与差异'],
+ ['ComfyUI 安装时卡在哪里？','查找 ComfyUI 安装失败的反馈'],
+ V3.full?['模型配置反馈何时突增？','分析 ComfyUI 近一年模型配置反馈是否异常增长，核查原因与反例']:['InvokeAI 反馈量如何变化？','按年统计 InvokeAI 的反馈数量趋势']]){
  action(starter,label,()=>{$('query').value=q;track('example_selected');forecast();$('query').focus()})
 }
-const choice=add(bench.querySelector('.scopeLine'),'select','')
+const choice=add(add(bench.querySelector('.scopeLine'),'label','研究方式　'),'select','')
 choice.setAttribute('aria-label','研究方式')
 choice.add(new Option('自动推荐','auto'))
 if(V3.full)for(const v of ['快速统计','反馈检索','综合研究'])choice.add(new Option(v,v))
@@ -36,14 +41,15 @@ line.setAttribute('role','status')
 $('go').before(line)
 $('query').placeholder='想了解用户在哪一步遇到困难？例如，对比 ComfyUI 和 Fooocus 的模型配置问题'
 const info=add($('mode'),'p',V3.full?'本机研究库 · 生成模型关闭，使用统计、向量检索与规则核验':'公开摘要版 · 仅 '+notes.length+' 条，不代表全库。生成模型关闭。')
-if(V3.replay)action(starter,'回看混元案例',async()=>{
+const archiveLinks=add($('mode'),'div','','archiveLinks')
+if(V3.replay)action(archiveLinks,'回看混元案例',async()=>{
  try{
   const r=await (await fetch('/api/archive')).json()
   offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
  }catch{$('notice').textContent='历史案例不可用，请改为本地研究。'}
 })
 const saved=()=>load('localStorage',prefix+'saved',[])
-action(starter,'收藏的洞察',()=>{
+action(archiveLinks,'收藏的洞察',()=>{
  const el=drawer('收藏的洞察')
  if(!saved().length)add(el,'p','还没有收藏。打开研究结果，点击「收藏洞察」。')
  for(const item of saved()){
@@ -132,7 +138,7 @@ function exportCard(x){
  track('insight_exported',x.task)
 }
 const oldMd=markdown,oldArticle=article,oldEvidence=evidence
-markdown=r=>oldMd(r)+(r.audit?'\n\n## 证据边界\n'+md(r.audit.grade+' · '+r.audit.advice)+'\n'+Object.entries(r.audit.metrics).map(([k,v])=>k+' '+(v??'未知')).join(' / ')+'\n产品 · 范围 · 可检索 · 命中 · 判读 · 相关 · 来源\n'+r.audit.rows.map(x=>x.map(i=>i??'—').join(' · ')).join('\n'):'')+(r.card?'\n\n'+cardData(r).text:'')
+markdown=r=>oldMd(r)+(r.audit?'\n\n## 证据边界\n'+md(r.audit.grade+' · '+r.audit.advice)+'\n'+Object.entries(r.audit.metrics).map(([k,v])=>k+' '+(v??'未知')).join(' / ')+'\n产品 · 范围 · 可检索 · 命中 · 判读 · 相关 · 来源\n'+r.audit.rows.map(x=>x.map(i=>i??'—').join(' · ')).join('\n'):'')+(r.tables||[]).map(([title,header,rows])=>'\n\n## '+md(title)+'\n\n'+[header,header.map(()=>'---'),...rows].map(row=>'| '+row.map(x=>md(String(x??'—'))).join(' | ')+' |').join('\n')).join('')+(r.card?'\n\n'+cardData(r).text:'')
 evidence=(x,i,task)=>{
  oldEvidence(x,i,task)
  if(x.check?.pr)add($('panel'),'p','正文提到 PR #'+x.check.pr+'，实际关联及合并状态待核。')
@@ -148,6 +154,22 @@ article=r=>{
  $('result').querySelector('.lead').after(box)
  add(box,'b',a.grade+'　'+a.advice)
  if(r.plan)add(box,'p',r.scope.from+' 至 '+r.scope.to+'　·　范围 '+a.metrics.筛选记录+' 条　·　可检索 '+a.metrics.可检索+' 条　·　'+r.plan.method)
+ if(r.monthly){
+  for(const o of document.querySelectorAll('#result option'))if(o.text==='按年份分布'){o.value=o.text;o.text='按月份分布'}
+ }
+ if(r.plan?.version==='V3.1'){
+  add(box,'small',r.plan.steps.map(x=>x[0]).join(' → '),'pathline')
+ }
+ for(const [title,head,rows] of r.tables||[]){
+  if(!rows.length)continue
+  const panel=add(box,'details','','dataPanel')
+  panel.open=title.includes('更新前后')
+  add(panel,'summary',title)
+  const tbl=add(add(panel,'div','','wideTable'),'table','')
+  for(const [i,row] of [head,...rows].entries()){
+   const tr=add(tbl,'tr','');row.forEach(x=>add(tr,i?'td':'th',String(x??'—')))
+  }
+ }
  const detail=add(box,'details','')
  add(detail,'summary','核查样本分布与研究口径')
  const table=add(add(detail,'div','','wideTable'),'table','')
@@ -161,7 +183,7 @@ article=r=>{
   add(c,'small','产品洞察　/　待验证');add(c,'h3',r.card.title)
   const more=add(c,'details','');add(more,'summary','展开场景、证据与其他解释')
   for(const [k,v] of Object.entries(r.card.fields)){
-   const p=add(['事实观察','产品机会假设','行动建议'].includes(k)?c:more,'p','')
+   const p=add(['事实观察','产品机会假设','行动建议','异常月待查'].includes(k)?c:more,'p','')
    add(p,'strong',k+'　');p.append(v)
   }
   for(const i of r.card.refs)action(c,sourceText(r.ev[i]),()=>evidence(r.ev[i],i,r.task_id),'origin')

@@ -2,6 +2,10 @@
 import collections, contextlib, datetime, json, re, sqlite3, time, hashlib
 from pathlib import Path
 
+if __package__:
+    from . import strategy
+else:
+    import strategy
 REVIEW=json.loads(Path(__file__).with_name('reviewed.json').read_text('utf8'))
 def route(q,skill=None):
     if re.search('满意度|市场份额|留存率|多少用户|多少人|付费意愿|独立账号|用户数|故障率|谁最好|体验排名',q):return '拒绝外推'
@@ -128,25 +132,48 @@ class Research:
         import topic_evidence as te,research_private as rp,retrieval22 as rr,analysis_skill
         from backend.scope import Stop
         b=Bound()
-        packet,ctx,label=b.call('确认研究范围',lambda:self.resolve(req))
+        original=req.get('question','')
+        if not isinstance(original,str) or len(original)>220:raise ValueError()
+        cuts=strategy.CUT.findall(original)
+        if len(cuts)>1:raise Stop('clarify','一次请指定一个分界日。')
+        cut=cuts[0] if cuts else None
+        normalized=re.sub('比较|对比','分析',strategy.CUT.sub('',original)) if cut else original
+        packet,ctx,label=b.call('确认研究范围',lambda:self.resolve(dict(req,question=normalized)))
         s=dict(ctx['parsed'][0]);ps=s['products'];q=packet['question']
         if s['layer']!='L1' or not set(ps)<=self.repos.keys():raise ValueError()
         s.update(sources=[self.repos[p] for p in ps],version='v2')
         method=route(q,req.get('skill'))
+        kind=te.topic(q)
+        advanced=strategy.decide(original,kind) if arm=='live' and not req.get('skill') else None
+        if arm=='live' and re.search('版本对比|更新前后|版本前后|升级前后',q) and not cut:
+            raise Stop('clarify','请提供更新分界日，例如「以 2025-07-01 为界」，并核实发布日期。')
+        if cut:
+            try:datetime.date.fromisoformat(cut)
+            except ValueError:raise Stop('clarify','请使用有效日期，例如以 2025-07-01 为界。')
+        if cut and not s['from']<cut<=s['to']:raise Stop('clarify','分界日两侧均需在研究时间内。')
         if method=='拒绝外推':raise Stop('clarify','缺少行为、账号或市场数据，不能用主帖推断该指标。请改查反馈数量。')
+        if advanced:method=advanced
         override=req.get('method','auto')
         if override not in ('auto','快速统计','反馈检索','综合研究'):raise ValueError()
         if override!='auto' and not req.get('skill'):
             if override=='快速统计' and method!='快速统计':raise Stop('clarify','请明确统计指标，例如主帖数量或年度趋势。')
             method=override
-        kind=te.topic(q)
-        if method=='快速统计' and label is None and not kind and not s.get('keyword'):label='年度趋势' if '趋势' in q else '反馈量对比'
+        if advanced and method!='反馈检索':
+            label=None
+        elif method=='反馈检索':advanced=None
+        if advanced and cut:
+            mid=datetime.date.fromisoformat(cut)
+            days=min((mid-datetime.date.fromisoformat(s['from'])).days,(datetime.date.fromisoformat(s['to'])-mid).days+1,90)
+            s.update({'from':(mid-datetime.timedelta(days=days)).isoformat(),'to':(mid+datetime.timedelta(days=days-1)).isoformat()})
+        if not advanced and method=='快速统计' and label is None and not kind and not s.get('keyword'):label='年度趋势' if '趋势' in q else '反馈量对比'
         if method=='快速统计' and not req.get('skill') and kind and re.search('问题|痛点|加载|配置|安装|工作流|崩溃|稳定|生成质量',q):label=None
         if not req.get('skill') and method!='快速统计':label=None
         counts,groups,pool=b.call('SQL 核对分母',lambda:rp.totals(tuple(ps),s['from'],s['to']))
         if not sum(counts.values()):raise Stop('insufficient','该时间范围未收录记录，请扩大时间。')
+        if advanced and not kind and not re.search('主帖|反馈量|反馈数量|总量|全部反馈',q):
+            raise Stop('clarify','请明确统计主题，例如模型配置、工作流或全部主帖。')
         if preview:return dict(method=method,counts=counts,pool=pool,lo=s['from'],hi=s['to'],ai=False)
-        strategy='固定' if arm=='B' else method
+        method_name='固定' if arm=='B' else method
         if label and method=='快速统计':
             r=b.call('范围统计工具',lambda:analysis_skill.run(dict(packet,skill=label),rp.totals,rp.chart))
         else:
@@ -158,15 +185,23 @@ class Research:
         s=r['scope'];s['version']='v2'
         s['sources']=[self.repos[p] for p in r['counts']]
         if isinstance(s.get('topics'),list) and not label:s['topics']=[]
-        r['plan']=dict(method=strategy,steps=b.steps,version='V3.0',stop='完成范围内检查')
+        r['plan']=dict(method=method_name,steps=b.steps,version='V3.0',stop='完成范围内检查')
         with self.read() as d:
             def search(query,subset):
                 z=dict(s,products=subset,sources=[self.repos[p] for p in subset])
                 return rr.retrieve(d,z,query,mode='R2',k=5)
             found=[]
-            if arm=='B' or method!='快速统计':
+            if advanced:
+                r.update(q=original,title=original)
+                data={}
+                if kind:
+                    b.call('核对主题与产品交叉分布',lambda:te.enrich(r,kind,rp.notes))
+                    data=te.scan(tuple(ps),s['from'],s['to'],kind)
+                alt=strategy.analyze(b,d,r,kind,data,cut,search,method=='综合研究')
+                r['candidates']=len({x['url'] for x in r['ev']}|{u for _,items in data.values() for _,u,_,_ in items})
+            elif arm=='B' or method!='快速统计':
                 found=b.call('混合检索',lambda:search(q,ps))
-                if arm=='D' and method=='综合研究':
+                if arm in ('live','D') and method=='综合研究':
                     thin=[p for p in ps if sum(x['product']==p for x in found)<2]
                     if thin:
                         extra=b.call('弱侧补查',lambda:search((kind or q)+' '+q,thin))
@@ -179,10 +214,10 @@ class Research:
                     r['ev'].append(dict(product=x['product'],number=row[1],day=row[2],url=x['url'],label=(rp.topics[a['topic']] if a else '检索候选'),quality='摘要' if a else '仅链接',quote=a['summary'] if a else '需打开原帖核验。'))
                 if r['ev']:r['parts'].append(['检索线索','仅作检索候选，未确认语义支持。',list(range(len(r['ev'])))])
                 r['candidates']=len(found)
-            if kind and not label and method!='反馈检索':
+            if not advanced and kind and not label and method!='反馈检索':
                 original=list(r['ev'])
                 b.call('同主题去重',lambda:te.enrich(r,kind,rp.notes))
-                if arm=='D' and method=='综合研究':
+                if arm in ('live','D') and method=='综合研究':
                     for product in ps:
                         if not any(x['product']==product for x in r['ev']):
                             more=[x for x in original if x['product']==product][:2]
@@ -201,8 +236,8 @@ class Research:
                             rows=[dict(product=p,label=m,value=monthly[p,m],details=[]) for m in labels for p in ps]
                             r['chart']=dict(r['chart'],rows=rows,title=kind+' · 月度命中（仅有命中的月份）',kind='line',allowed=['line','table'],analysis='trend',dataset_id=hashlib.sha256(json.dumps(rows).encode()).hexdigest())
                             r['plots'][1]=r['chart']
-            alt='尚未核实维护者回复；版本、配置或第三方插件也可能解释现象。'
-            if method=='综合研究' and arm=='D' and r['ev']:
+            if not advanced:alt='尚未核实维护者回复；版本、配置或第三方插件也可能解释现象。'
+            if not advanced and method=='综合研究' and arm in ('live','D') and r['ev']:
                 def check():
                     # Check already scoped, eligible cases. No free text leaves this query.
                     flags=collections.Counter()
@@ -215,7 +250,14 @@ class Research:
                 if flags:alt='候选中发现 '+ '、'.join(f'{k} {v} 条' for k,v in flags.items())+'，请核对原帖。'+alt
                 r['parts'].append(['反例检查',alt,[]])
         cm=contextlib.closing(sqlite3.connect(self.context.as_uri()+'?mode=ro',uri=True)) if self.context else contextlib.nullcontext()
-        with cm as db:b.call('校验范围与引文',lambda:review(r,db,self.total))
+        with cm as db:
+            if advanced and r['ev']:b.call('回查问题与讨论状态',lambda:strategy.issue_status_check(r,db,status,REVIEW))
+            b.call('校验范围与引文',lambda:review(r,db,self.total))
+        if advanced:
+            r['plan']['version']='V3.1'
+            if r.get('headline'):r['summary']=r['headline'].rstrip('。')+'。'+r['summary']
+            if not kind:
+                r['audit'].update(grade='数据库精确统计',advice='仅统计主帖数量，不推断根因或用户体验。')
         r['audit']['metrics']['可检索']=pool
         with self.read() as d:
             for row in r['audit']['rows']:
@@ -225,7 +267,12 @@ class Research:
         if label and method=='快速统计' and r.get('matrix') and len(r['matrix'][0])>2:
             r['audit']['grade']='规则命中线索'
             r['audit']['advice']='矩阵按列统计命中，多列可能重复，不能合计。'
-        if method!='快速统计':card(r,kind,alt)
+        if advanced and cut and kind and any((row[3] or 0)<2 for row in r['tables'][-1][-1]):
+            r['audit'].update(grade='证据不足',advice='至少一个时间窗不足两条同主题案例，不推断前后体验变化。')
+            r['limits']=r['audit']['advice']+r['limits']
+        if method!='快速统计':
+            card(r,kind,alt)
+            if advanced:strategy.opportunity_extraction(r)
         if r['audit']['grade'] in ('个案展示','证据不足','样本失衡'):
             r['plan']['stop']='已到证据边界，停止外推'
             r['idea']=r['audit']['advice']

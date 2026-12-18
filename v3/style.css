@@ -1,15 +1,38 @@
-#intro{position:relative;max-width:980px;margin:8vh auto 0;padding:0 20px;text-align:center}
-#intro h1{font:500 clamp(34px,4.4vw,66px)/1.35 Georgia,"STSong","SimSun",serif;letter-spacing:.02em}
-#intro h1 em{font-style:normal;color:#874840}
-#intro #fox{display:block;position:absolute;right:2%;top:24%;width:13%;height:auto;pointer-events:none}
 #desk{margin-top:28px}
-#desk #form,#desk #mode,.settings,.starter{max-width:980px;margin-inline:auto}
+#desk #form,#desk #mode,.settings,.starter{max-width:1140px;margin-inline:auto}
 .starter,.ops,.vote{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .starter button,.ops button,.vote button,.origin{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;border-radius:8px;color:var(--ink);padding:9px 14px;cursor:pointer}
 .starter button:hover,.ops button:hover,.vote button:hover,.origin:hover{background:var(--pale)}
-.starter .bookmark{margin-left:auto;border:none;color:#85463d}
 .settings{margin-block:18px}
-.settings summary,.boundary summary{cursor:pointer;font-size:14px;padding:9px 0}
+.tasks{max-width:1140px;margin:24px auto 0;color:var(--ink)}
+.tasks .quick,.tasks .starter{display:grid;grid-template-columns:104px repeat(6,minmax(0,1fr));align-items:center;gap:10px;border:0;margin:0;padding:0;font-size:14px}
+.tasks .starter{margin-top:12px}
+.tasks strong{font-weight:600;letter-spacing:.05em;min-width:0}
+.tasks button{font:inherit;border:1px solid transparent;border-radius:10px;min-height:44px;padding:8px 10px;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}
+.tasks .quick button{background:var(--pale)}
+.tasks .starter button{grid-column:span 2;background:transparent;border-color:var(--line);display:flex;align-items:center;justify-content:space-between;text-align:left;padding:8px 16px}
+.tasks .starter button::after{content:'↖';color:var(--quiet);font-size:16px}
+.tasks .quick button:hover{color:var(--paper);background:var(--ink)}
+.tasks .starter button:hover{border-color:var(--ink);background:var(--paper)}
+#desk #mode{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line)}
+#desk #mode .archiveLinks{display:flex;align-items:center;gap:16px;margin:0}
+#desk #mode .archiveLinks button{font-size:13px;font-weight:400;color:#85463d;background:transparent;border:0;padding:6px 0;cursor:pointer}
+#desk #mode .archiveLinks button:hover{text-decoration:underline}
+@media(max-width:980px){
+ .tasks .quick,.tasks .starter{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .tasks strong{grid-column:1/-1}
+ .tasks .starter button{grid-column:1/-1}
+ .tasks .quick button{font-size:13px;padding:7px 2px}
+}
+@media(max-width:375px){.tasks .quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.settings #bench #fox{bottom:calc(100% - 20px)}}
+.settings #bench :is(.scopeLine,#chips,.quick){font-size:14px;gap:9px;margin-bottom:14px}
+.settings #bench :is(button,input,select){padding:9px 11px}
+.settings #bench .scopeLine label{margin:0}
+
+.settings #bench :is(.scopeLine strong,.quick strong,#chips span){min-width:104px}
+@media(max-width:760px){.settings #bench :is(button,input,select){font-size:13px;padding:7px 8px}}
+.boundary summary{cursor:pointer;font-size:14px;padding:9px 0}
 .settings #bench{margin:0;font-size:14px}
 #form #range,#form #scope{display:none}
 #form .bar{align-items:center;display:flex;justify-content:space-between;gap:12px}
@@ -33,13 +56,21 @@
 button:focus-visible,summary:focus-visible{outline:2px solid #914537;outline-offset:3px}
 @media(max-width:760px){
  #intro{margin-top:32px;padding:0}
- #intro #fox{position:static;width:88px;margin:12px auto}
+
  #intro p{font-size:14px}
  .starter,.ops,.vote{gap:6px}
  .starter button,.ops button{font-size:13px;padding:7px}
- .starter .bookmark{margin:0}
  #form .bar{flex-wrap:wrap}
  #go{margin-left:auto}
  .insight{padding:14px}
 }
 @media print{.boundary details>*{display:block}}
+
+.settings #bench .scopeLine label{display:flex;align-items:center;padding:0;gap:4px}
+.settings #bench .scopeLine label :is(input,select){margin:0}
+@media(min-width:1100px){.settings #bench .scopeLine{justify-content:space-between}}
+
+.pathline{display:block;line-height:1.9;color:var(--quiet);margin:12px 0}
+.dataPanel .wideTable{max-height:360px}
+.dataPanel th{position:sticky;top:0;background:var(--paper)}
+.dataPanel summary{color:var(--ink);border-top:1px solid var(--line)}

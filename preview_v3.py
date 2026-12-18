@@ -91,7 +91,7 @@ def serve(port=18660,bundle=None,context=None,replay=None):
                 self.connection.settimeout(30)
                 req=json.loads(self.rfile.read(size))
                 if type(req)!=dict or set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
-                self.send(engine.run(req,preview=self.path.endswith('preview')))
+                self.send(engine.run(req,arm='live',preview=self.path.endswith('preview')))
             except Exception as ex:
                 msg=getattr(ex,'reason',None)
                 self.send({'error':msg or '无法完成研究，请检查问题和范围，或改查主帖数量。'},422 if msg or isinstance(ex,(ValueError,TypeError)) else 503)

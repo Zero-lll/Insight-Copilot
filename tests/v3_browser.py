@@ -25,6 +25,7 @@ with sync_playwright() as w:
    print(width,kind,p.evaluate('document.documentElement.scrollWidth'),flush=True)
   shot('after' if full else 'sample')
   assert not errors
+  assert p.evaluate("document.querySelector('.starter').getBoundingClientRect().top>=document.querySelector('#form').getBoundingClientRect().bottom")
   p.click('.starter button')
   p.wait_for_timeout(700)
   print(p.inner_text('.forecast'))
@@ -54,7 +55,7 @@ with sync_playwright() as w:
   assert p.locator('.saved').count()
   p.click('#close')
   if width==1440:
-   p.click('.settings summary')
+   assert p.is_visible('#dateA') and p.is_visible('#chips') and p.is_visible('.quick')
    p.select_option('#period','custom')
    p.fill('#dateA','2018-01-01');p.fill('#dateB','2018-12-31')
    p.click('#go');p.wait_for_selector('#result button')
