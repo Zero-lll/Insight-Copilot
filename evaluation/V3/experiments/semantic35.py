@@ -22,6 +22,11 @@ assert old['db']==sha(engine.path) and old['protocol']==sha(proto/'novel34.json'
 spec=read(proto/'semantic35.json')
 tasks=read(proto/'novel34.json')['tasks']
 live=len(sys.argv)>5 and sys.argv[5]=='--live'
+resume=Path(sys.argv[7]) if live and len(sys.argv)>7 else None
+if resume:
+    prior=read(resume/'config.json')
+    assert prior['db']==old['db'] and prior['live'] and prior['protocol']==sha(proto/'semantic35.json')
+
 write('config',dict(at=datetime.datetime.now().isoformat(),db=old['db'],protocol=sha(proto/'semantic35.json'),source=sha(Path(sem.__file__)),runner=sha(Path(__file__)),model=hy_agent.MODEL,live=live))
 def pack(t):
     i,q,a,z,ps,kind,_=t
@@ -53,6 +58,11 @@ def chat(msg,usage):
     try:return hy_agent.chat(msg,usage)
     finally:cost+=(usage[0]-before[0])*.5+(usage[1]-before[1])*2
 for t,claim in zip(tasks,spec['claims'],strict=True):
+    if resume and (resume/(t[0]+'.json')).exists():
+        previous=read(resume/(t[0]+'.json'))
+        if not any('error' in step for step in previous['log']):
+            write(t[0],previous)
+            continue
     with engine.read() as db:x=sem.study(db,pack(t),t[5],t[1],claim,chat)
     write(t[0],x)
     errors+=sum('error' in e for e in x['log'])

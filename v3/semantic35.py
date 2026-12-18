@@ -2,7 +2,7 @@
 import json,re,time,unicodedata,copy
 from collections import Counter
 
-VERSION='IC-S35-1'
+VERSION='IC-S35-1b'
 TERMS={
  '创作效率':['queue stuck waiting pending','generation slow inference latency','normal speed no delay'],
  '遮罩编辑':['mask editor selection incorrect','inpaint failed crash error','inpaint works fine no problem'],
@@ -14,7 +14,7 @@ PROMPT="""你核验的是一个具体障碍主张。问题只给背景，待核�
 S=作者明确经历该障碍；C=明确说明同一场景正常、没有该障碍，或明确否定该归因。其他场景坏而目标正常算C。
 N=其他问题或仅举例；U=只有愿望、功能建议、背景、日志、含义不清或不足以判断。提到工具并不证明有障碍，不从耗时相等推断慢。仅凭引文一行无法判断则U。
 材料为空时返回空rows并根据主张选补查方向。按证据缺口决定是否补查。若需补查，选择一个产品序号和一个搜索方向序号，均从1开始，说明理由仅用“缺少正例”“缺少反例”“场景不符”“样本不足”；不需或不允许补查时用[]。
-只输出JSON对象 {"rows":[[1,1,"U"]],"next":[]}，next非空格式为[产品序号,搜索方向序号,"理由"]。不得输出原文。"""
+材料为[文档号,产品,[[行号,原句],...]]。即使无关也需给该文档内的有效行号。若某产品无直接支持或存在正反冲突，优先选择一个搜索方向核查，产品与搜索方向均用数字编号而非名称。只输出JSON对象 {"rows":[[1,1,"U"]],"next":[]}，next非空格式为[产品序号,搜索方向序号,"理由"]。不得输出原文。"""
 RISK=re.compile(r'(?i)@|https?|\b(?:ghp_|sk-|token|api.key|author|user.?id|github|system:|assistant:|prompt injection|curl |ssh |email|contact|signed.off|maintainer:)|[\[\]<>/\\]|(?:\d+\.){3}\d+|[a-z0-9]{20,}|(?:\+?\d[\s()-]*){8}|(?:姓名|联系|微信|地址|账号|身份证|密码|密钥|指令|隐私)')
 def pieces(kind,title,body):
     import semantic_reader as sr
@@ -57,13 +57,18 @@ def initial(db,r,kind):
 def parse(raw,docs,ps,terms):
     obj=json.loads(raw.strip().removeprefix('```json').removesuffix('```').strip())
     rows=obj['rows']
-    if not isinstance(rows,list) or len(rows)>len(docs):raise ValueError()
+    if not isinstance(rows,list) or len(rows)>16:raise ValueError('row count')
     out={}
     for row in rows:
+        if not isinstance(row,list) or len(row)!=3:continue
         i,line,label=row
-        if type(i)!=int or type(line)!=int or not 1<=i<=len(docs) or not 1<=line<=len(docs[i-1]['lines']) or i in out or label not in DIRECTIONS:raise ValueError()
+        if type(i)!=int or not 1<=i<=len(docs):continue
+        if i in out or type(line)!=int or not 1<=line<=len(docs[i-1]['lines']) or type(label)!=str or label not in DIRECTIONS:
+            out[i]=(0,'?')
+            continue
         out[i]=(line,label)
     nxt=obj.get('next',[])
+    if not nxt:nxt=[]
     if nxt:
         if (not isinstance(nxt,list) or len(nxt)!=3 or any(type(v)!=int for v in nxt[:2])
           or not 1<=nxt[0]<=len(ps) or not 1<=nxt[1]<=len(terms)
@@ -99,8 +104,8 @@ def study(db,r,kind,approved_question,claim,chat):
         log.append(entry)
         if step and not docs:break
         terms=TERMS[kind] if not step else []
-        payload=dict(研究目标=approved_question,待核主张=claim,产品=ps,可选搜索方向=terms,
-            材料=[[i,d['product'],d['lines']] for i,d in enumerate(docs,1)])
+        payload=dict(研究目标=approved_question,待核主张=claim,产品=list(enumerate(ps,1)),可选搜索方向=list(enumerate(terms,1)),
+            材料=[[i,d['product'],list(enumerate(d['lines'],1))] for i,d in enumerate(docs,1)])
         before=usage[:]
         t=time.monotonic()
         try:
@@ -108,6 +113,8 @@ def study(db,r,kind,approved_question,claim,chat):
             entry['sent']=True
             msg=chat([dict(role='system',content=PROMPT),dict(role='user',content=json.dumps(payload,ensure_ascii=False))],usage)
             entry['rows'],entry['next']=parse(msg['content'],docs,ps,terms)
+            entry['invalid_rows']=sum(v=='?' for _,v in entry['rows'])
+            if docs and entry['invalid_rows']==len(docs):entry['error']='NoValidRows'
         except Exception as ex:
             entry['error']=type(ex).__name__
             break
