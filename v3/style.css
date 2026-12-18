@@ -74,3 +74,14 @@ button:focus-visible,summary:focus-visible{outline:2px solid #914537;outline-off
 .dataPanel .wideTable{max-height:360px}
 .dataPanel th{position:sticky;top:0;background:var(--paper)}
 .dataPanel summary{color:var(--ink);border-top:1px solid var(--line)}
+/* Fit both study controls into the date row, with a paired fallback on laptops. */
+@media(min-width:1100px){
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) {gap:6px}
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) :is(input,select){padding-inline:6px}
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) label{gap:0}
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) strong{min-width:76px}
+}
+@media(min-width:761px) and (max-width:1199px){
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) {justify-content:flex-start;gap:10px 18px}
+ .settings #bench .scopeLine:has([aria-label="混元分析"]) strong{width:100%}
+}

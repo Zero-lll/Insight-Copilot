@@ -41,6 +41,33 @@ line.setAttribute('role','status')
 $('go').before(line)
 $('query').placeholder='想了解用户在哪一步遇到困难？例如，对比 ComfyUI 和 Fooocus 的模型配置问题'
 const info=add($('mode'),'p',V3.full?'本机研究库 · 生成模型关闭，使用统计、向量检索与规则核验':'公开摘要版 · 仅 '+notes.length+' 条，不代表全库。生成模型关闭。')
+let aiMode
+if(V3.cloud){
+ aiMode=add(add(bench.querySelector('.scopeLine'),'label','混元　'),'select','')
+ aiMode.setAttribute('aria-label','混元分析')
+ aiMode.add(new Option('基础研究','off'))
+ info.textContent='正在连接研究库…'
+ async function checkService(){
+  try{
+   const resp=await fetch('/api/state',{signal:AbortSignal.timeout(45000)})
+   const state=await resp.json()
+   if(!state.ready)throw Error()
+   if(state.ai&&aiMode.options.length===1){
+    for(const [name,val] of [['标准研究','standard'],['深度研究','deep'],['核验证据','verify']])aiMode.add(new Option(name,val))
+   }
+   info.textContent=state.ai?'可选混元分析 · 每天最多 5 次，使用筛查后的反馈片段，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
+   forecast()
+  }catch{
+   info.textContent='研究库正在启动或连接中断，请稍后重试。'
+   if(!info.querySelector('button'))action(info,'重新连接',checkService)
+  }
+ }
+ aiMode.onchange=()=>{
+  if(aiMode.value==='verify')info.textContent='核验遮罩、创作效率、提示词或画质障碍。仅依据片段，请回到原帖核实。'
+  else info.textContent='使用筛查后的反馈片段，每天最多 5 次混元研究。请勿输入个人信息。'
+ }
+ checkService()
+}
 const archiveLinks=add($('mode'),'div','','archiveLinks')
 if(V3.replay)action(archiveLinks,'回看混元案例',async()=>{
  try{
@@ -121,6 +148,7 @@ function body(req){
 }
 async function api(key,data,signal){
  const res=await fetch('/api/'+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal})
+ if(!res.ok&&!res.headers.get('content-type')?.includes('json'))throw Error('研究服务暂不可用，请稍后重试。')
  const x=await res.json()
  if(!res.ok)throw Error(x.error||'服务暂不可用，请重试')
  return x
@@ -173,7 +201,8 @@ async function run(req){
  pending=new AbortController()
  try{
   const data=body(req)
-  const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(30000)])):publicResult(data)
+  if(aiMode)data.model=req.skill?'off':aiMode.value
+  const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(V3.cloud?90000:30000)])):publicResult(data)
   if(id!==serial)return
   offlineReport({question:req.question,response:r,retry:req,task})
   if(!$('result').querySelector('article'))throw Error('无法呈现报告，请重试')

@@ -20,6 +20,9 @@ jobs:
           python online/build.py
           for file in site/*.js; do node --check "$file"; done
           python run.py --local --fts-only --check
+          python tests/readme_entry.py
+          node --check v3/app.js
+          python tests/v35_guards.py
           python tests/smoke.py
           python tests/evidence.py
       - name: SDK contract with local HTTP fixture
