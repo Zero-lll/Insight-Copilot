@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 782" width="1120" height="782" role="img" aria-labelledby="title desc">
+<title id="title">Insight Copilot · 从研究问题到产品机会</title>
+<desc id="desc">在授权快照内确定研究范围，按任务选择 SQL 统计、混合检索或组合研究。核对来源与反例，证据不足时有限补查或标注缺口，最终导出洞察和验证建议。</desc>
+<defs>
+  <marker id="arr" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" viewBox="0 0 10 10"><path fill="#5a7768" d="M0 0 10 5 0 10 3 5Z"/></marker>
+  <marker id="more" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" viewBox="0 0 10 10"><path fill="#984f42" d="M0 0 10 5 0 10 3 5Z"/></marker>
+  <style>
+    text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#213f34;font-size:20px}
+    .serif{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:36px}
+    .tag{font:bold 16px Arial,sans-serif;letter-spacing:2px;fill:#864438}
+    .h{font-weight:bold;font-size:25px}
+    .sub{fill:#465d52}
+    .card{fill:#fffdf7;stroke:#c8cec0;stroke-width:1.5}
+    .line{fill:none;stroke:#5a7768;stroke-width:2.2;marker-end:url(#arr)}
+    .ink{stroke:#30594a;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .white{fill:#fffdf7}
+  </style>
+</defs>
+<rect width="1120" height="782" fill="#f6f3e9" rx="24"/>
+<text x="42" y="59" class="serif">Insight Copilot</text>
+<text x="365" y="57" class="tag">RESEARCH FLOW</text>
+<path d="M588 50H922" stroke="#c7cdbe" stroke-width="1.6"/>
+<g transform="translate(940 9) scale(.49)">
+<defs>
+<pattern id="fur" width="7" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><path d="M1 0l.3 6M5 6l-.4 4" stroke="#763c24" stroke-width=".65" fill="none"/></pattern>
+<pattern id="shade" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(37)"><path d="M0 0v6" stroke="#51392a" stroke-width="1"/></pattern>
+<g id="plant" fill="#77846a" stroke="#4e5e47" stroke-width=".8">
+<path fill="none" d="M0 0Q5-20-8-48M0-15l12-17M-3-27l-14-10"/>
+<path d="M-8-48Q-15-51-14-62Q-5-57-8-48M6-23Q16-21 22-36Q9-32 6-23M-11-32Q-21-29-27-43Q-17-42-11-32M-3-34Q-4-44 5-53Q6-41-3-34M0-10Q-8-23-21-21Q-10-9 0-10"/>
+</g>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<use href="#plant" transform="translate(215 139) rotate(26) scale(1.18)"/><use href="#plant" transform="translate(207 139) rotate(-7) scale(.72)"/><use href="#plant" transform="translate(33 138) rotate(-25) scale(.68)"/>
+<g stroke="#596851" fill="none" stroke-width="1"><path d="M203 131q7-50 30-76M213 121q24-36 39-37M42 139Q21 77 7 78M28 137L5 117M228 139l16-21"/></g>
+<g fill="#a96441"><circle cx="233" cy="55" r="3"/><circle cx="241" cy="54" r="2.4"/><circle cx="231" cy="47" r="2"/></g>
+<g fill="#c37342" stroke="#513e32" stroke-width="1.6">
+<path id="body" d="M64 98C100 94 119 58 165 70Q212 75 212 124L215 138H51Z"/>
+<use href="#body" fill="url(#fur)" opacity=".52"/>
+<path d="M73 81Q67 116 38 138L78 139Q96 129 117 91L114 65Z"/>
+<path fill="#f9e7c6" d="M55 76Q59 102 52 110L62 107Q60 123 49 136Q98 133 105 85Z"/>
+<path d="M54 55L41 14Q39 8 44 10L80 34Q98 33 111 37L143 13Q146 12 145 21L136 61L145 77L136 75L141 86Q120 79 97 96L79 111Q68 110 54 91L32 85L40 80L30 77Z"/>
+<path fill="#553e32" d="M50 26L58 55L71 43Z M116 43L137 26L130 57Z"/>
+<path fill="#f4d9b5" stroke="none" d="M55 37L58 50L64 45ZM134 34L128 51L121 45Z"/>
+<path fill="#fff1d5" stroke="none" d="M34 83Q58 69 77 99Q111 69 138 84Q112 82 80 110Q62 101 55 90Z"/>
+<path fill="#40352c" d="M70 103Q78 100 85 103Q82 111 78 111Q74 110 70 103"/>
+<path fill="none" stroke-width="2.5" d="M55 71q7 7 14 1M92 72q10 7 20-3"/>
+<g fill="none" stroke-width=".8"><path d="M67 61l-8-4m42 5 10-6M69 39l-19-18M116 39l21-17M51 85l-20 4m23 0-19 7m69-9 21 7m-25-3 18 9m-42-46 1 7m6-14-1 8m6-5-2 6m-27 28 5 4m29-2 8-4m-29-2 1 7m14-7-3 8"/></g>
+<path fill="#ce8050" d="M210 113C187 82 163 89 131 105C92 125 57 113 24 125L34 125L13 136Q63 146 109 140L203 140Q228 139 210 113Z"/>
+<path fill="#f9e9ce" stroke="none" d="M17 135L41 124L33 124Q73 118 94 118L86 123L101 122L91 132L102 130L96 140Q54 142 17 135Z"/>
+<path fill="url(#shade)" opacity=".42" stroke="none" d="M20 136Q70 141 125 125T211 115L217 136Q199 141 20 136"/>
+<path d="M134 112q35-24 59-9m-48 11q23-14 35-11m-63 21 29-6m-37 11 29-5m-66 8 9-6m-25 5 13-6m99-43 20 6" fill="none" stroke-width=".9"/>
+<path d="M43 139q0-13 13-11q13 0 13 11m-19 0 2-6m8 6v-5M159 140q0-14 13-13q14 1 14 13m-20-1 2-6m8 6v-6" fill="#664336"/>
+</g></g></g>
+<rect x="40" y="94" width="1040" height="102" rx="16" fill="#25483c"/>
+<text x="70" y="136" class="h white">两款产品的模型配置问题有什么不同？</text>
+<text x="70" y="171" class="white">选择产品与时间，检查双方有多少可用反馈</text>
+<path d="M681 116V174" stroke="#779285"/>
+<text x="715" y="136" class="white" font-weight="bold">GitHub Issues · 只读快照</text>
+<text x="715" y="171" style="fill:#d3e4d7">清洗去重　隐私筛查　来源关联</text>
+<path d="M560 196V218H201Q195 218 195 224V248M560 218H919Q925 218 925 224V248" class="line" marker-mid="none"/>
+<path d="M560 196V248" class="line"/>
+<path d="M195 232V248" class="line"/>
+<rect x="40" y="254" width="310" height="183" rx="16" class="card"/>
+<rect x="405" y="254" width="310" height="183" rx="16" class="card"/>
+<rect x="770" y="254" width="310" height="183" rx="16" class="card"/>
+<g transform="translate(68 279)" class="ink"><path d="M0 0V31H34M7 23V15M17 23V4M27 23V11"/></g>
+<g transform="translate(434 278)" class="ink"><circle cx="14" cy="14" r="13"/><path d="m24 24 10 10M8 11h12M8 17h7"/></g>
+<g transform="translate(799 279)" class="ink"><path d="M6 16h9V5h12M15 16v11h12"/><circle cx="3" cy="16" r="3"/><circle cx="30" cy="5" r="3"/><circle cx="30" cy="27" r="3"/></g>
+<text x="118" y="305" class="h">快速统计</text>
+<text x="484" y="305" class="h">反馈检索</text>
+<text x="849" y="305" class="h">综合研究</text>
+<g text-anchor="middle">
+<text x="195" y="352">有多少？如何变化？</text>
+<text x="560" y="352">用户具体卡在哪里？</text>
+<text x="925" y="352">差异还有其他解释吗？</text>
+<text x="195" y="397" class="sub">SQL · 分母与趋势</text>
+<text x="560" y="397" class="sub">全文 + 向量 · 原帖定位</text>
+<text x="925" y="397" class="sub">组合工具 · 可选混元判读</text>
+</g>
+<path d="M195 437V461Q195 467 201 467H919Q925 467 925 461V437" fill="none" stroke="#5a7768" stroke-width="2.2"/>
+<path d="M560 437V493" class="line"/>
+<rect x="40" y="500" width="1040" height="106" rx="16" fill="#e3e9dd"/>
+<text x="70" y="542" class="h">核对证据</text>
+<text x="70" y="578">复算分母、核对出处，检查反例与样本失衡</text>
+<path d="M603 520V586" stroke="#b7c5b8"/>
+<text x="635" y="542" style="fill:#843e34;font-weight:bold">材料不足时</text>
+<text x="635" y="578">定向补查，仍不足就标明缺口</text>
+<path d="M1016 500V477H1097V346H1085" stroke="#984f42" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#more)"/>
+<path d="M560 606V651" class="line"/>
+<rect x="40" y="658" width="1040" height="90" rx="16" class="card"/>
+<text x="70" y="712" class="h">交付研究报告</text>
+<g text-anchor="middle"><text x="365" y="712">对比图表</text><text x="552" y="712">原帖证据</text><text x="739" y="712">产品洞察卡</text><text x="945" y="712">下一步验证</text></g>
+<path d="M244 684V722M458 693V715M645 693V715M838 693V715" stroke="#c9cbbb" stroke-width="2"/>
+</svg>
