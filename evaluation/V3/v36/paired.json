@@ -1,0 +1,360 @@
+[
+  {
+    "config": {
+      "commit": "03e25e4ec92695ae466e42ece0d2a4427c602aa3",
+      "tasks": "c8e07ead6b8020e6ab0bbe943cf6fdc58cbca49d1018b02df89d46eaa97ccc6c",
+      "scorer": "50c7334597e2b80631d5ee09137b4ef57b31d88809942f2b98c59ae0182bb011",
+      "runner": "9a135631e4ab2f1b9bbffe47a0d91db08eb70effc789f8f9ee61995b20ac1fe1",
+      "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+      "model": "off",
+      "python": "3.13.9"
+    },
+    "summary": {
+      "scope": 12,
+      "passed": 8,
+      "median_ms": 87.88550000000001,
+      "p95_ms": 116.445
+    },
+    "scores": [
+      {
+        "id": "count1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          130.897,
+          101.634,
+          85.942
+        ]
+      },
+      {
+        "id": "count2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          145.524,
+          114.225,
+          98.963
+        ]
+      },
+      {
+        "id": "count3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          98.428,
+          86.611,
+          94.196
+        ]
+      },
+      {
+        "id": "count4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          151.105,
+          103.165,
+          108.17
+        ]
+      },
+      {
+        "id": "month1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          763.626,
+          87.522,
+          106.511
+        ]
+      },
+      {
+        "id": "month2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          202.251,
+          99.229,
+          82.713
+        ]
+      },
+      {
+        "id": "month3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          144.188,
+          84.676,
+          75.646
+        ]
+      },
+      {
+        "id": "month4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          121.157,
+          91.095,
+          81.731
+        ]
+      },
+      {
+        "id": "period1",
+        "scope": false,
+        "passed": false,
+        "ms": [
+          68.938,
+          67.991,
+          71.633
+        ]
+      },
+      {
+        "id": "period2",
+        "scope": false,
+        "passed": false,
+        "ms": [
+          63.924,
+          68.442,
+          63.434
+        ]
+      },
+      {
+        "id": "period3",
+        "scope": false,
+        "passed": false,
+        "ms": [
+          65.634,
+          64.051,
+          61.432
+        ]
+      },
+      {
+        "id": "period4",
+        "scope": false,
+        "passed": false,
+        "ms": [
+          65.49,
+          73.682,
+          60.671
+        ]
+      },
+      {
+        "id": "compare1",
+        "scope": true,
+        "passed": false,
+        "ms": [
+          712.367,
+          116.445,
+          113.686
+        ]
+      },
+      {
+        "id": "compare2",
+        "scope": true,
+        "passed": false,
+        "ms": [
+          516.243,
+          70.219,
+          60.238
+        ]
+      },
+      {
+        "id": "compare3",
+        "scope": true,
+        "passed": false,
+        "ms": [
+          187.53,
+          68.334,
+          61.635
+        ]
+      },
+      {
+        "id": "compare4",
+        "scope": true,
+        "passed": false,
+        "ms": [
+          196.037,
+          75.361,
+          61.753
+        ]
+      }
+    ]
+  },
+  {
+    "config": {
+      "commit": "e20ca27be28cc63594866c105c4b6e2a25506537",
+      "tasks": "c8e07ead6b8020e6ab0bbe943cf6fdc58cbca49d1018b02df89d46eaa97ccc6c",
+      "scorer": "50c7334597e2b80631d5ee09137b4ef57b31d88809942f2b98c59ae0182bb011",
+      "runner": "9a135631e4ab2f1b9bbffe47a0d91db08eb70effc789f8f9ee61995b20ac1fe1",
+      "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+      "model": "off",
+      "python": "3.13.9"
+    },
+    "summary": {
+      "scope": 16,
+      "passed": 16,
+      "median_ms": 84.202,
+      "p95_ms": 127.201
+    },
+    "scores": [
+      {
+        "id": "count1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          86.459,
+          83.277,
+          82.783
+        ]
+      },
+      {
+        "id": "count2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          157.734,
+          85.08,
+          93.646
+        ]
+      },
+      {
+        "id": "count3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          99.086,
+          69.223,
+          75.55
+        ]
+      },
+      {
+        "id": "count4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          113.825,
+          83.812,
+          90.837
+        ]
+      },
+      {
+        "id": "month1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          750.825,
+          76.351,
+          80.187
+        ]
+      },
+      {
+        "id": "month2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          202.844,
+          71.257,
+          78.603
+        ]
+      },
+      {
+        "id": "month3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          148.171,
+          67.676,
+          72.344
+        ]
+      },
+      {
+        "id": "month4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          161.158,
+          71.129,
+          75.588
+        ]
+      },
+      {
+        "id": "period1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          117.918,
+          79.69,
+          80.696
+        ]
+      },
+      {
+        "id": "period2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          103.18,
+          71.542,
+          85.127
+        ]
+      },
+      {
+        "id": "period3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          99.718,
+          67.623,
+          74.984
+        ]
+      },
+      {
+        "id": "period4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          106.195,
+          74.286,
+          90.487
+        ]
+      },
+      {
+        "id": "compare1",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          769.953,
+          118.129,
+          116.053
+        ]
+      },
+      {
+        "id": "compare2",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          539.934,
+          65.538,
+          127.201
+        ]
+      },
+      {
+        "id": "compare3",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          224.539,
+          62.577,
+          101.902
+        ]
+      },
+      {
+        "id": "compare4",
+        "scope": true,
+        "passed": true,
+        "ms": [
+          196.241,
+          76.53,
+          104.174
+        ]
+      }
+    ]
+  }
+]
