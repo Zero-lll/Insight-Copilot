@@ -334,3 +334,17 @@ class Research:
             r['dispatch']=dict(mode='sql' if method=='快速统计' else 'workflow',calls=0,
                 tools=[step[0] for step in b.steps],tokens=[0,0],stop=r['plan']['stop'])
         return r
+
+    def verify_claim(self,report,payload,docs,prompt,kind,terms,chat):
+        """Local approved tasks only. Never expose inputs or private fragments to clients."""
+        from . import evidence37 as ev
+        scope=report['scope']
+        if payload['产品顺序']!=scope['products'] or payload['时间']!=[scope['from'],scope['to']]:
+            raise ValueError('scope')
+        with self.read() as db:
+            for d in docs:
+                if ev.sem.fetch(db,scope,kind,d['product'],d['url'],d['number'])!=d:raise ValueError('source')
+            seen={d['url'] for d in docs}
+            result=ev.study(payload,docs,prompt,lambda p:ev.search(db,scope,kind,p,terms,seen),chat)
+        result.pop('pool')
+        return result
