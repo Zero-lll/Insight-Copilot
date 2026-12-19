@@ -85,7 +85,7 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
     client=re.sub('核验一条反馈 · .*?</aside>','样本仅用于发现线索，结论请回到讨论核验。</aside>',client)
     if not engine:client=client.replace('25,238 条 GitHub 主帖',f'{n} 条公开摘要')
     files.update({k:v.encode() for k,v in {'index.html':html,'ui.js':ui,'online.css':read(ROOT/'cloud/preview_online.css'),
-        'client.js':'const V3='+json.dumps(config)+';\n'+client,'v3.js':read(ROOT/'v3/app.js'),'v3.css':read(ROOT/'v3/style.css')}.items()})
+        'client.js':'const V3='+json.dumps(config)+';\n'+client,'v3.js':read(ROOT/'v3/app.js')+'\n;'+read(ROOT/'v3/review39.js'),'v3.css':read(ROOT/'v3/style.css')+'\n'+read(ROOT/'v3/review39.css')}.items()})
     gate=threading.BoundedSemaphore(2)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -117,7 +117,15 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
                 self.connection.settimeout(30)
                 req=json.loads(self.rfile.read(size))
                 if type(req)!=dict or set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
-                self.send(engine.run(req,arm='live',preview=self.path.endswith('preview')))
+                result=engine.run(req,arm='live',preview=self.path.endswith('preview'))
+                if self.path=='/api/research' and result.get('profile'):
+                    from v3.review39 import attach
+                    try:attach(result,engine)
+                    except (KeyError,ValueError,TypeError,IndexError):
+                        result.pop('review39',None)
+                    if not result.get('review39'):
+                        result.setdefault('activities',[]).append('未能核对明细口径，保留原报告')
+                self.send(result)
             except Exception as ex:
                 msg=getattr(ex,'reason',None)
                 self.send({'error':msg or '无法完成研究，请检查问题和范围，或改查主帖数量。'},422 if msg or isinstance(ex,(ValueError,TypeError)) else 503)
