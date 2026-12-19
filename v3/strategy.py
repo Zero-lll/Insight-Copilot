@@ -134,7 +134,7 @@ def analyze(b,db,r,kind,data,cut,search,deep):
     if cut:
         pairs=b.call('按分界日比较等长窗口',lambda:version_comparison(db,s,data,cut,kind))
         event_report(r,kind,data,cut,pairs)
-    elif re.search(TEMPORAL,r['q']):
+    elif r.get('_keep_months') or re.search(TEMPORAL,r['q']):
         series=b.call('按月核对分母与环比',lambda:trend_analysis(db,s,kind,data))
         month_report(r,kind,data,series)
         if deep:
@@ -212,6 +212,7 @@ def event_report(r,kind,data,cut,pairs):
     r['parts'].append(['版本边界',f'{cut} 由提问者指定，归入后窗。按发帖日期分组，未核实安装版本，不能推断更新造成变化。',[]])
 
 def month_report(r,kind,data,series):
+    if r.get("_keep_months"):r["_period_series"]=series
     panels=r["tables"];s=r["scope"]
     metric='规则命中' if kind else '主帖'
     rows=[dict(product=p,label=x['month'],value=x['n'],details=[]) for p,v in series.items() for x in v]

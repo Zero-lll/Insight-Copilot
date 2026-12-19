@@ -1,0 +1,42 @@
+{
+  "sha256": "8121f1d1e432b6bf232af6c519b2984465bf0295514d1c329f658fb6cb4844bb",
+  "ir_measures": "0.4.3",
+  "arms": {
+    "R0": {
+      "n": 20,
+      "mismatch": [],
+      "hit": 0.5,
+      "rr": 0.4225,
+      "precision": 0.11,
+      "recall": 0.5,
+      "ndcg": 0.440876
+    },
+    "R1": {
+      "n": 20,
+      "mismatch": [],
+      "hit": 0.5,
+      "rr": 0.475,
+      "precision": 0.1,
+      "recall": 0.475,
+      "ndcg": 0.462204
+    },
+    "R2": {
+      "n": 20,
+      "mismatch": [],
+      "hit": 0.6,
+      "rr": 0.451667,
+      "precision": 0.13,
+      "recall": 0.6,
+      "ndcg": 0.488982
+    },
+    "R3": {
+      "n": 20,
+      "mismatch": [],
+      "hit": 0.6,
+      "rr": 0.491667,
+      "precision": 0.13,
+      "recall": 0.6,
+      "ndcg": 0.519639
+    }
+  }
+}

@@ -252,8 +252,18 @@ article=r=>{
  for(const [title,head,rows] of r.tables||[]){
   if(!rows.length)continue
   const panel=add(box,'details','','dataPanel')
-  panel.open=title.includes('更新前后')
+  panel.open=title.includes('更新前后')||['分期提及率','共同子主题'].includes(title)
   add(panel,'summary',title)
+  if(title==='共同子主题'){
+   const ref=rows[0][1]
+   add(panel,'p','各产品规则命中数 ÷ 该产品可检索主帖数。差值用 '+ref+' 减其他产品，不用于体验排名。')
+   for(const [topic,name,n,,rate,delta] of rows){
+    if(delta==null)continue
+    const diff=delta>0?'高 '+delta:delta<0?'低 '+Math.abs(delta):'相差 0'
+    add(panel,'p',topic+' · '+ref+' 比 '+name+' '+diff+' 个百分点'+(n<5||rows.some(x=>x[0]===topic&&x[2]<5)?'（命中不足 5 条的一侧请逐帖核实）':''))
+   }
+  }
+  if(title==='分期提及率')add(panel,'p','按期汇总命中数和分母后相除。缺月不计算，差值使用舍入前的比率。')
   const tbl=add(add(panel,'div','','wideTable'),'table','')
   for(const [i,row] of [head,...rows].entries()){
    const tr=add(tbl,'tr','');row.forEach(x=>add(tr,i?'td':'th',String(x??'—')))

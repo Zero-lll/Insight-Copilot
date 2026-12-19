@@ -3,9 +3,9 @@ import collections, contextlib, datetime, json, re, sqlite3, time, hashlib
 from pathlib import Path
 
 if __package__:
-    from . import strategy
+    from . import strategy, analysis36
 else:
-    import strategy
+    import strategy, analysis36
 REVIEW=json.loads(Path(__file__).with_name('reviewed.json').read_text('utf8'))
 def route(q,skill=None):
     if re.search('满意度|市场份额|留存率|多少用户|多少人|付费意愿|独立账号|用户数|故障率|谁最好|体验排名',q):return '拒绝外推'
@@ -150,6 +150,8 @@ class Research:
         if len(cuts)>1:raise Stop('clarify','一次请指定一个分界日。')
         cut=cuts[0] if cuts else None
         normalized=re.sub('比较|对比','分析',strategy.CUT.sub('',original)) if cut else original
+        halves=arm=='live' and not cut and not req.get('skill') and analysis36.HALVES.search(original)
+        if halves:normalized=analysis36.time_intent(normalized)
         packet,ctx,label=b.call('确认研究范围',lambda:self.resolve(dict(req,question=normalized)))
         s=dict(ctx['parsed'][0]);ps=s['products'];q=packet['question']
         if s['layer']!='L1' or not set(ps)<=self.repos.keys():raise ValueError()
@@ -170,6 +172,8 @@ class Research:
         if override!='auto' and not req.get('skill'):
             if override=='快速统计' and method!='快速统计':raise Stop('clarify','请明确统计指标，例如主帖数量或年度趋势。')
             method=override
+        if halves and (not kind or method=='反馈检索'):
+            raise Stop('clarify','请指定分期主题，例如模型配置，并选择自动推荐。')
         if advanced and method!='反馈检索':
             label=None
         elif method=='反馈检索':advanced=None
@@ -187,11 +191,16 @@ class Research:
         automatic=arm=='live' and planner is None and override=='auto' and advanced and kind
         if automatic:
             from .router33 import AutoPlanner, route_scope
-            mode,goals=route_scope(original,len(ps)>1,cut)
+            planning_goal=original+' 月度趋势' if halves else original
+            mode,goals=route_scope(planning_goal,len(ps)>1,cut)
             if goals:
                 planner=AutoPlanner()
-                goal=original
+                goal=planning_goal
             else:automatic=False
+        if halves:
+            span=list(strategy.months(s['from'],s['to']))
+            if len(span)!=12 or not all(x[1] for x in span):
+                raise Stop('clarify','请在产品共同覆盖期内选择连续十二个完整自然月。')
         if preview:return dict(route=mode if automatic else ('sql' if method=='快速统计' else 'workflow'),method=method,counts=counts,pool=pool,lo=s['from'],hi=s['to'],ai=False)
         method_name='固定' if arm=='B' else method
         if label and method=='快速统计':
@@ -213,6 +222,7 @@ class Research:
             found=[]
             if advanced:
                 r.update(q=original,title=original)
+                if halves:r['_keep_months']=True
                 data={}
                 if kind:
                     b.call('核对主题与产品交叉分布',lambda:te.enrich(r,kind,rp.notes))
@@ -311,7 +321,15 @@ class Research:
             r['plan']['stop']='已到证据边界，停止外推'
             r['idea']=r['audit']['advice']
         r['activities']=[f'{k} · {v} · {ms} ms' for k,v,ms in b.steps]+[r['plan']['stop']]
-        if automatic:return planner.attach(r)
+        if arm=='live' and advanced and kind:
+            series=r.pop('_period_series',None)
+            if r.pop('_keep_months',False) and series is None:
+                raise Stop('clarify','未取得完整月度表，请单独查询该主题的月度变化。')
+            analysis36.apply(r,data,series,original)
+        if automatic:r=planner.attach(r)
+        if r.get('analysis36'):
+            r['activities'].extend(x['name']+' · '+x['version'] for x in r['analysis36'])
+        if automatic:return r
         if arm=='live' and planner is None:
             r['dispatch']=dict(mode='sql' if method=='快速统计' else 'workflow',calls=0,
                 tools=[step[0] for step in b.steps],tokens=[0,0],stop=r['plan']['stop'])

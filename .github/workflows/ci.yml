@@ -23,6 +23,7 @@ jobs:
           python tests/readme_entry.py
           node --check v3/app.js
           python tests/v35_guards.py
+          python tests/v36_checks.py
           python tests/smoke.py
           python tests/evidence.py
       - name: SDK contract with local HTTP fixture

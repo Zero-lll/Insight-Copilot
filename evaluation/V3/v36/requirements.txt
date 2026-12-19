@@ -1,0 +1,4 @@
+# Offline validators only, install separately from the deployed service.
+jsonschema==4.26.0
+ir-measures==0.4.3
+pytrec-eval-terrier==0.5.11

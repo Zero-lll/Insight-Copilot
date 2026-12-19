@@ -1,0 +1,14 @@
+{
+  "name": "period-analysis",
+  "version": "3.6.0",
+  "title": "分期提及率",
+  "tool": "trend_analysis",
+  "columns": [
+    "产品",
+    "期间",
+    "命中",
+    "可检索",
+    "提及率 %",
+    "后减前 · 百分点"
+  ]
+}

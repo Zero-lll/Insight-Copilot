@@ -20,12 +20,16 @@ for name in ('index.html','client.js','ui.js','online.css','v3.css','v3.js'):
     (site/name).write_text(s,'utf8')
 srv.shutdown()
 (dest/'v3').mkdir()
-for name in ('research.py','reviewed.json','router33.py','planner.py','strategy.py','semantic35.py','evidence_report.py'):
+for key in ('period-analysis','competitor-analysis','analysis-review'):
+    dst=dest/'v3'/'skills'/key
+    dst.mkdir(parents=True)
+    shutil.copyfile(root/'v3'/'skills'/key/'contract.json',dst/'contract.json')
+for name in ('analysis36.py','research.py','reviewed.json','router33.py','planner.py','strategy.py','semantic35.py','evidence_report.py'):
     shutil.copyfile(root/'v3'/name,dest/'v3'/name)
 for name in ('web35.py','semantic_reader.py'):shutil.copyfile(root/'cloud'/name,dest/name)
 p=dest/'service.py'
 s=p.read_text('utf8').replace('import hy_agent','import hy_agent,web35').replace('data.js client.js','data.js client.js v3.js v3.css')
-s=s.replace("dict(count=COUNT,ai=enabled())","dict(count=COUNT,ai=enabled(),ready=web35.ready.is_set(),version='3.5')")
+s=s.replace("dict(count=COUNT,ai=enabled())","dict(count=COUNT,ai=enabled(),ready=web35.ready.is_set(),version='3.6')")
 s=s.replace("path!='/api/research'","path not in ('/api/research','/api/preview')")
 s=s.replace("return reply(run(req,digest('client:'+visitor),network))","return reply(web35.handle(req,digest('client:'+visitor),network,path=='/api/preview'))")
 s=s.replace("    init()\n    if '--prepare' not in sys.argv:", """    if '--prepare' in sys.argv:init()

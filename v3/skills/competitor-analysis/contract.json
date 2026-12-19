@@ -1,0 +1,14 @@
+{
+  "name": "competitor-analysis",
+  "version": "3.6.0",
+  "title": "共同子主题",
+  "tool": "cross_analysis",
+  "columns": [
+    "子主题",
+    "产品",
+    "命中",
+    "可检索",
+    "提及率 %",
+    "首款减本款 · 百分点"
+  ]
+}
