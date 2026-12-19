@@ -204,6 +204,7 @@ async function run(req){
   if(aiMode)data.model=req.skill?'off':aiMode.value
   const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(V3.cloud?90000:30000)])):publicResult(data)
   if(id!==serial)return
+  if(req.project40)r.project40=req.project40
   offlineReport({question:req.question,response:r,retry:req,task})
   if(!$('result').querySelector('article'))throw Error('无法呈现报告，请重试')
   track('research_completed',task,Math.round(performance.now()-t))

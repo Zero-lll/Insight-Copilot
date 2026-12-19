@@ -1,0 +1,59 @@
+dialog.project40[open]{display:block;position:fixed;inset:0;margin:auto;width:min(1120px,94vw);height:min(800px,92dvh);max-width:none;max-height:none;background:var(--paper);color:var(--body);padding:0;border:1px solid var(--line);border-radius:18px;overflow:auto;box-shadow:0 24px 100px #212d2138;font-size:15px;line-height:1.6;animation:none;transform:none}
+.project40::backdrop{background:#24251f66}
+.project40 :is(h2,h3){line-height:1.45;overflow-wrap:anywhere}
+.project40 h2{font-size:26px;margin:0}
+.project40 h3{font-size:18px;margin:0}
+.project40 p,.project40 pre{margin:6px 0 12px;overflow-wrap:anywhere}
+.project40 pre{font:inherit;white-space:pre-wrap;background:var(--bg);padding:18px;border-radius:10px}
+.project40 small{font-size:13px;display:block;color:var(--quiet);margin:7px 0}
+.project40 .pRow,.pMessage{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:10px 0 16px}
+.project40>.pRow{background:var(--paper);margin:0;padding:14px 24px;border-bottom:1px solid var(--line);color:var(--ink)}
+.pGrid{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100% - 68px)}
+.pLeft{padding:24px 18px;background:var(--bg);border-right:1px solid var(--line)}
+.pLeft button{display:block;text-align:left;width:100%;margin-bottom:10px;overflow-wrap:anywhere}
+.pBody{padding:26px 32px;min-width:0}
+.pBody>.pRow:nth-of-type(2){justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.project40 button,.pMessage button,.controls .pPrimary{font:inherit;cursor:pointer;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+.project40 button:hover,.project40 button[aria-pressed=true]{background:var(--pale);border-color:var(--ink)}
+.project40 button.pPrimary,.controls button.pPrimary{background:var(--ink);color:var(--paper)}
+.project40 .pPrimary:hover{opacity:.87}
+.project40 label{font-size:14px;color:var(--ink);display:block;margin:12px 0;flex:1}
+.project40 :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-width:0;background:var(--paper);color:var(--body);font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-top:4px}
+.project40 textarea{resize:vertical;height:82px}
+.project40 fieldset{min-width:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 13px}
+.project40 fieldset label{display:inline-flex;align-items:baseline;gap:6px;margin:6px 14px 6px 0;overflow-wrap:anywhere}
+.project40 input[type=checkbox]{accent-color:var(--ink);flex:none}
+.pGroup{padding:12px 0;border-top:1px solid var(--line)}
+.pGroup .pRow{justify-content:flex-start}
+.pFields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pBody a,.pBody summary,.pMethod summary{color:var(--ink);display:block;cursor:pointer;margin:8px 0}
+.pMethod summary{display:list-item}
+.pMethod{padding:7px 18px;background:var(--pale);border-radius:9px;font-size:14px}
+.pBanner:not(:empty),.pMessage:not(:empty){color:var(--accent);padding:9px 20px;background:var(--bg);font-size:14px}
+.pMessage:empty,.project40 [hidden]{display:none}
+@media(max-width:800px){
+.pGrid,.pFields{display:block}
+.pLeft,.pBody{padding:14px}
+.pLeft button{width:auto;display:inline-block;margin:0 6px 6px 0}
+.pLeft small{font-size:12px}
+.project40 .pRow>label{flex-basis:100%;margin:3px}
+.project40>.pRow{padding:10px 12px;position:sticky;top:0;z-index:1}
+.project40>.pRow b{font-size:13px}
+header nav{overflow-x:auto;justify-content:flex-start;max-width:100%}
+header nav button{flex:none}
+}
+@media print{.project40,.pMessage{display:none!important}}
+
+.pBody>.pGroup:nth-child(4){border-top:0;padding-top:0}
+.pGroup label:has(select){margin:4px 0}
+.pGroup .pRow{margin:0 0 8px}
+.pBody>.pGroup>p{margin:5px 0 10px}
+.pGroup fieldset{margin-top:12px}
+.pBody{overflow-wrap:anywhere}
+
+.pDraft{max-width:740px;margin:auto;padding:20px 8px}
+.pDraft h3{border-top:1px solid var(--line);padding-top:18px;margin:22px 0 12px;color:var(--ink)}
+.pDraft p{font-size:15px;line-height:1.85}
+.pDraft strong{color:var(--accent)}
+.pDraft a{background:var(--pale);padding:8px 12px;border-radius:6px}
+.pBody details details{padding-left:12px}

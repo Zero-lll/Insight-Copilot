@@ -85,7 +85,7 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
     client=re.sub('核验一条反馈 · .*?</aside>','样本仅用于发现线索，结论请回到讨论核验。</aside>',client)
     if not engine:client=client.replace('25,238 条 GitHub 主帖',f'{n} 条公开摘要')
     files.update({k:v.encode() for k,v in {'index.html':html,'ui.js':ui,'online.css':read(ROOT/'cloud/preview_online.css'),
-        'client.js':'const V3='+json.dumps(config)+';\n'+client,'v3.js':read(ROOT/'v3/app.js')+'\n;'+read(ROOT/'v3/review39.js'),'v3.css':read(ROOT/'v3/style.css')+'\n'+read(ROOT/'v3/review39.css')}.items()})
+        'client.js':'const V3='+json.dumps(config)+';\n'+client,'v3.js':read(ROOT/'v3/app.js')+'\n;'+read(ROOT/'v3/review39.js')+'\n;'+read(ROOT/'v3/projects.js'),'v3.css':read(ROOT/'v3/style.css')+'\n'+read(ROOT/'v3/review39.css')+'\n'+read(ROOT/'v3/projects.css')}.items()})
     gate=threading.BoundedSemaphore(2)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -125,6 +125,11 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
                         result.pop('review39',None)
                     if not result.get('review39'):
                         result.setdefault('activities',[]).append('未能核对明细口径，保留原报告')
+                    else:
+                        from v3.methods40 import method
+                        try:result['method40']=method(result)
+                        except (KeyError,ValueError,TypeError,IndexError):
+                            result['activities'].append('方法摘要缺失，保留原始表格')
                 self.send(result)
             except Exception as ex:
                 msg=getattr(ex,'reason',None)
