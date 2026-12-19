@@ -1,0 +1,239 @@
+{
+  "baseline": "03e25e4ec92695ae466e42ece0d2a4427c602aa3",
+  "scope": "授权 006 快照，离线 live，禁用云模型，固定 2025 年，开发验收，不是独立质量评测。每组先用第一题预热一次，再依次执行三轮，按题报告时延中位数。",
+  "metric": "全题必须与 SQL 产品、起止日期、总数、各产品可检索分母一致。月度题另核全部月度分子分母。半年题必须直接列两期各自命中数、分母、提及率及后减前百分点变化。对比题必须直接列各重叠子主题两侧分子、分母、百分比与首减次百分点差，零分母不得作比较。百分比误差≤0.01。按输出字段自动核验，不从部件代算缺失结果；若等价文字未被解析，另查原报告。复用同一规则分类器，仅核算术及交付，非语义准确率。失败计入分母。",
+  "tasks": [
+    {
+      "id": "count1",
+      "type": "count",
+      "topic": "模型配置",
+      "req": {
+        "products": [
+          "ComfyUI",
+          "Fooocus"
+        ],
+        "question": "对比反馈主帖数量",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "count2",
+      "type": "count",
+      "topic": "工作流",
+      "req": {
+        "products": [
+          "InvokeAI",
+          "ComfyUI"
+        ],
+        "question": "对比反馈主帖数量",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "count3",
+      "type": "count",
+      "topic": "安装与启动",
+      "req": {
+        "products": [
+          "Krita AI Diffusion",
+          "SwarmUI"
+        ],
+        "question": "对比反馈主帖数量",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "count4",
+      "type": "count",
+      "topic": "稳定性",
+      "req": {
+        "products": [
+          "Stable Diffusion WebUI",
+          "InvokeAI"
+        ],
+        "question": "对比反馈主帖数量",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "month1",
+      "type": "month",
+      "topic": "模型配置",
+      "req": {
+        "products": [
+          "ComfyUI"
+        ],
+        "question": "按月查看模型配置的规则命中数量和分母",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "month2",
+      "type": "month",
+      "topic": "工作流",
+      "req": {
+        "products": [
+          "InvokeAI"
+        ],
+        "question": "按月查看工作流的规则命中数量和分母",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "month3",
+      "type": "month",
+      "topic": "安装与启动",
+      "req": {
+        "products": [
+          "Krita AI Diffusion"
+        ],
+        "question": "按月查看安装与启动的规则命中数量和分母",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "month4",
+      "type": "month",
+      "topic": "稳定性",
+      "req": {
+        "products": [
+          "Stable Diffusion WebUI"
+        ],
+        "question": "按月查看稳定性的规则命中数量和分母",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "period1",
+      "type": "period",
+      "topic": "模型配置",
+      "req": {
+        "products": [
+          "ComfyUI"
+        ],
+        "question": "分析模型配置的月度趋势，比较前后两个半年的命中占比及百分点变化",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "period2",
+      "type": "period",
+      "topic": "工作流",
+      "req": {
+        "products": [
+          "InvokeAI"
+        ],
+        "question": "分析工作流的月度趋势，比较前后两个半年的命中占比及百分点变化",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "period3",
+      "type": "period",
+      "topic": "安装与启动",
+      "req": {
+        "products": [
+          "Krita AI Diffusion"
+        ],
+        "question": "分析安装与启动的月度趋势，比较前后两个半年的命中占比及百分点变化",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "period4",
+      "type": "period",
+      "topic": "稳定性",
+      "req": {
+        "products": [
+          "Stable Diffusion WebUI"
+        ],
+        "question": "分析稳定性的月度趋势，比较前后两个半年的命中占比及百分点变化",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "compare1",
+      "type": "compare",
+      "topic": "模型配置",
+      "req": {
+        "products": [
+          "ComfyUI",
+          "Fooocus"
+        ],
+        "question": "对比模型配置的子主题差异，列出双方都有提及的子主题及各自占比和百分点差",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "compare2",
+      "type": "compare",
+      "topic": "工作流",
+      "req": {
+        "products": [
+          "InvokeAI",
+          "ComfyUI"
+        ],
+        "question": "对比工作流的子主题差异，列出双方都有提及的子主题及各自占比和百分点差",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "compare3",
+      "type": "compare",
+      "topic": "安装与启动",
+      "req": {
+        "products": [
+          "Krita AI Diffusion",
+          "SwarmUI"
+        ],
+        "question": "对比安装与启动的子主题差异，列出双方都有提及的子主题及各自占比和百分点差",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    },
+    {
+      "id": "compare4",
+      "type": "compare",
+      "topic": "稳定性",
+      "req": {
+        "products": [
+          "Stable Diffusion WebUI",
+          "InvokeAI"
+        ],
+        "question": "对比稳定性的子主题差异，列出双方都有提及的子主题及各自占比和百分点差",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "method": "auto"
+      }
+    }
+  ]
+}
