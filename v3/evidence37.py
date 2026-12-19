@@ -61,10 +61,8 @@ def study(payload,docs,prompt,lookup,chat):
     products=payload['产品顺序']
     if len(products) not in (1,2) or len(docs)>4 or any(d['product'] not in products for d in docs):raise ValueError('scope')
     tri=decode(chat(messages(CHECK,dict(待核主张=payload['待核主张'],文档=material(docs)))))['rows']
-    decisions=check(tri,docs,'EGWBXU')
-    if len(decisions)!=len(docs) or len(tri)!=len(docs):raise ValueError('missing decision')
-    known={i:{'E':'S','G':'C'}.get(c) for i,j,c in decisions}
-    support=[docs[i-1]['product'] for i,c in known.items() if c=='S']
+    known,missing=adjudicate(tri,docs)
+    support=[docs[i-1]['product'] for i,c in known.items() if c and c[1]=='S']
     more=[]
     for p in sorted(products,key=support.count):
         if len(more)>=2 or support.count(p)>=2:continue
@@ -74,15 +72,14 @@ def study(payload,docs,prompt,lookup,chat):
     pool=docs+more
     if more:
         second=decode(chat(messages(CHECK,dict(待核主张=payload['待核主张'],文档=material(more)))))['rows']
-        extra=check(second,more,'EGWBXU')
-        if len(extra)!=len(more) or len(second)!=len(more):raise ValueError('missing extra')
-        for i,j,c in extra:
-            known[i+len(docs)]={'E':'S','G':'C'}.get(c)
+        supplemental,gaps=adjudicate(second,more)
+        known.update({i+len(docs):v for i,v in supplemental.items()})
+        missing.extend(i+len(docs) for i in gaps)
     if time.monotonic()-start>55:raise TimeoutError()
     obj=decode(chat(messages(prompt+'\n'+VERIFY,dict(payload,文档=material(pool)))))
-    distinct=len({r[0] for r in obj['refs']})
     rows=check(obj['refs'],pool,'SC')
-    kept=[[i,j,c] for i,j,c in rows if known[i]==c]
+    distinct=len(set(r[0] for r in obj['refs']))
+    kept=[[i,j,c] for i,j,c in rows if known[i]==(j,c)]
     discarded=len(rows)-len(kept)
     obj['refs']=kept
     if not all(isinstance(obj.get(k),str) and obj[k].strip() for k in ['finding','next']):raise ValueError('statement')
@@ -91,8 +88,30 @@ def study(payload,docs,prompt,lookup,chat):
         labels=[c for i,j,c in kept if pool[i-1]['product']==p]
         audit.append(dict(product=p,support=labels.count('S'),contrary=labels.count('C'),
             status='正反并存' if len(set(labels))>1 else '个案' if labels.count('S')==1 else '多帖线索' if 'S' in labels else '仅见反例' if labels else '未找到直接依据'))
+    if missing:
+        obj['finding']='有未确认材料，暂不采用整体推断。'+'；'.join(a['product']+' · '+a['status'] for a in audit)
     # A disputed attribution cannot survive as free-form prose.
     if discarded or len(rows)<distinct or re.search('证明了|已经修复|必然导致|显著优于',obj['finding']):
         obj['finding']='；'.join(a['product']+' · '+a['status'] for a in audit)+'。证据复核有分歧，原推断暂停采信，不能由提及率外推体验。'
-    return dict(answer=obj,audit=audit,supplement=len(more),blocked=discarded,
+    return dict(answer=obj,audit=audit,unjudged=missing,supplement=len(more),blocked=discarded,
         sources=[dict(product=pool[i-1]['product'],url=pool[i-1]['url'],line=j,direction=c) for i,j,c in kept],pool=pool)
+
+def adjudicate(rows,docs):
+    """Post-trial guard. Missing or conflicting votes cannot become evidence."""
+    if not isinstance(rows,list) or len(rows)>24:raise ValueError('invalid envelope')
+    votes={n:set() for n in range(1,len(docs)+1)}
+    for row in rows:
+        try:
+            n,line,c=check([row],docs,'EGWBXU')[0]
+        except (ValueError,IndexError):
+            continue
+        votes[n].add((line,c))
+    missing=[n for n,choices in votes.items() if len({c for _,c in choices})!=1]
+    known={n:None for n in votes}
+    for n,choices in votes.items():
+        if n in missing:continue
+        line,c=min(choices)
+        if c in ('E','G'):
+            if len(choices)>1:missing.append(n)
+            else:known[n]=(line,'S' if c=='E' else 'C')
+    return known,sorted(missing)

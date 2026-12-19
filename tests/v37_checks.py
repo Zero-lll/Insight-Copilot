@@ -19,3 +19,9 @@ for label,expected in [('W',1),('E',0)]:
     assert len(r['sources'])==(0 if expected else 2)
     if expected:assert '暂停采信' in r['answer']['finding']
 print('scope-local evidence guards OK')
+
+assert e.adjudicate([[2,1,'E']],docs)==({1:None,2:(1,'S'),3:None},[1,3])
+assert e.adjudicate([[1,1,'W'],[1,1,'B'],[2,1,'W'],[2,1,'W']],docs[:2])==({1:None,2:None},[1])
+assert e.adjudicate([[1,1,'G'],[1,1,'E']],docs[:1])==({1:None},[1])
+assert e.adjudicate([[1,1,'E'],[1,1,'E']],docs[:1])==({1:(1,'S')},[])
+print('partial judgment guards OK')
