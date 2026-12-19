@@ -335,7 +335,7 @@ class Research:
                 tools=[step[0] for step in b.steps],tokens=[0,0],stop=r['plan']['stop'])
         return r
 
-    def verify_claim(self,report,payload,docs,prompt,kind,terms,chat):
+    def verify_claim(self,report,payload,docs,prompt,kind,terms,chat,*,resilient=False):
         """Local approved tasks only. Never expose inputs or private fragments to clients."""
         from . import evidence37 as ev
         scope=report['scope']
@@ -345,6 +345,8 @@ class Research:
             for d in docs:
                 if ev.sem.fetch(db,scope,kind,d['product'],d['url'],d['number'])!=d:raise ValueError('source')
             seen={d['url'] for d in docs}
-            result=ev.study(payload,docs,prompt,lambda p:ev.search(db,scope,kind,p,terms,seen),chat)
+            from . import evidence38
+            study=evidence38.study if resilient else ev.study
+            result=study(payload,docs,prompt,lambda p:ev.search(db,scope,kind,p,terms,seen),chat)
         result.pop('pool')
         return result
