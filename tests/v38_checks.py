@@ -24,3 +24,9 @@ valid=json.dumps(dict(rows=[[1,1,'U'],[2,1,'S']],finding='review',next='test'))
 assert run(valid,fail)['sources'][0]['product']=='B'
 assert run(valid,lambda p:[dict(product='X',url='x')])['supplement']==0
 print('8 fault and scope checks passed')
+
+r=run(valid)
+assert r['answer']['next']=='measure' and '+10.00' in r['answer']['finding']
+assert r['answer']['refs']==[[2,1,'S']]
+assert run(json.dumps(dict(rows=[[1,1,'S'],[2,1,'U']],finding='没有数据',next='rewrite')))['answer']['finding']=='base'
+print('review cannot overwrite statistical findings or next actions')

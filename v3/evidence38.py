@@ -41,12 +41,12 @@ def study(payload,docs,prompt,lookup,chat):
             i,line,direction=ev.check([row],docs,'SC')[0]
             marks.setdefault(i,set()).add((line,direction))
         except (ValueError,IndexError):continue
-    refs=[[i,*next(iter(v))] for i,v in marks.items() if len(v)==1]
+    refs=[[i,*min(v)] for i,v in marks.items() if len({c for _,c in v})==1]
     base['refs']=refs
     pool=list(docs)
     result=dict(answer=base,base=base.copy(),state='基础报告，未完成二次核验',supplement=0,issues=[],pool=pool)
     def finish():
-        result['sources']=[dict(product=pool[i-1]['product'],url=pool[i-1]['url'],line=j,direction=c) for i,j,c in result['answer']['refs']]
+        result['sources']=[dict(document=i,product=pool[i-1]['product'],url=pool[i-1]['url'],line=j,direction=c) for i,j,c in result['answer']['refs']]
         return result
     for p in ps:
         if sum(docs[i-1]['product']==p and c=='S' for i,j,c in refs)>=2:continue
@@ -77,7 +77,29 @@ def study(payload,docs,prompt,lookup,chat):
             result['state']='部分核验，保留基础报告'
             return finish()
         if re.search('必然导致|已经修复|显著优于|证明了',audit['finding']):return finish()
-        result['answer']=dict(base,refs=result['verified'],finding=audit['finding'],next=audit['next'])
+        # This pass sees only excerpts. It must never edit statistics or action plans.
+        revised=result['verified']
+        if len(refs)!=len(marks) or {tuple(r) for r in revised} != {tuple(r) for r in refs}:
+            if not checked:return finish()
+            finding=render_update(data,checked,pool,revised)
+            result['answer']=dict(base,refs=revised,finding=finding)
         result['state']='模型复核完成' if not result['issues'] else '补查受限，现有材料已复核'
     except Exception as ex:result['issues'].append(type(ex).__name__)
     return finish()
+
+def render_update(data,checked,pool,refs):
+    period=data['类别']=='期间'
+    labels=['前半年','后半年'] if period else data['产品顺序']
+    values='，'.join(f'{label} {n}/{d}' for label,(n,d) in zip(labels,checked['counts']))
+    gap=checked['delta']
+    change='按口径不计算差值' if gap is None else ('后半年减前半年' if period else '首款减次款')+f'{gap:+.2f} 个百分点'
+    checks=[]
+    for p in data['产品顺序']:
+        votes=[(i,c) for i,_,c in refs if pool[i-1]['product']==p]
+        pos=[str(i) for i,c in votes if c=='S']
+        neg=[str(i) for i,c in votes if c=='C']
+        text='支持线索见帖号'+'、'.join(pos) if pos else '未找到直接支持'
+        if neg:text+='，反例见帖号'+'、'.join(neg)
+        checks.append(p+' '+text)
+    return (f'规则命中/可检索主帖为{values}，{change}。关于“'+data['待核主张']+'”，'
+            +'；'.join(checks)+'。仅限已读片段，不代表发生率或因果。建议先按下列步骤复现，再判断是否优先改动。')
