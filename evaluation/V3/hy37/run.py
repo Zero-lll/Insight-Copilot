@@ -41,14 +41,18 @@ if len(sys.argv)==3:
     sys.exit()
 assert digest==sys.argv[4] and hy_agent.MODEL=='hy4-flash' and sys.stdin.isatty()
 out=w/'runs'
-out.mkdir(exist_ok=False)
+resume='--remaining' in sys.argv
+out.mkdir(exist_ok=resume)
+if resume:assert {p.stem for p in out.glob('*.json')}=={f'N{i}{arm}' for i in range(1,4) for arm in ('old','new')}
 os.environ['IC_ENV']=sys.argv[3]
 os.environ['IC_PUBLIC_API_KEY']=getpass.getpass('Temporary credential: ')
 assert os.environ['IC_PUBLIC_API_KEY'].startswith('eyJ')
-total=errors=0
+errors=0
+total=sum(sum(l['usage']) for p in out.glob('*.json') for l in read(p)['logs'])
 last=0
 for n,(i,(payload,docs,kind,terms,pool)) in enumerate(pack.items()):
     for arm in (['new','old'] if n%2 else ['old','new']):
+        if resume and n<3:continue
         if errors>=2:sys.exit(2)
         logs=[]
         def ask(msg):
@@ -73,7 +77,7 @@ for n,(i,(payload,docs,kind,terms,pool)) in enumerate(pack.items()):
             else:item['answer']=ev.decode(ask(ev.messages(prompt,payload)))
         except Exception as ex:
             item['error']=type(ex).__name__
-            errors+=1
+            if not resume or not isinstance(ex,ValueError):errors+=1
         with (out/(i+arm+'.json')).open('x',encoding='utf8') as f:json.dump(item,f)
         print(i,arm,len(logs),total,item.get('error','ok'),flush=True)
         if item.get('error')=='RuntimeError':sys.exit(3)
