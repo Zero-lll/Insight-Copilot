@@ -45,9 +45,9 @@ Insight Copilot 帮助 AI 创作工具的产品经理从两条路径找到值得
 
 ## 一分钟产品演示
 
-[![播放 Insight Copilot 产品演示，从用户反馈到产品决策](docs/V3/tour-v4/cover.png)](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=1c2936a)
+[![播放 Insight Copilot 产品演示，从用户反馈到产品决策](docs/V3/tour-v4/cover.png)](https://zero-lll.github.io/Insight-Copilot/tour-v4/workbench-music.mp4)
 
-**[▶ 在线播放 · 01:00](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=1c2936a)**　·　[下载 MP4](https://github.com/Zero-lll/Insight-Copilot/raw/main/docs/V3/tour-v4/Insight-Copilot-V4.mp4)　·　中文字幕，轻音乐，无旁白
+**[▶ 在线播放 · 01:00](https://zero-lll.github.io/Insight-Copilot/tour-v4/workbench-music.mp4)**　·　[下载 MP4](https://github.com/Zero-lll/Insight-Copilot/raw/main/docs/V3/tour-v4/Insight-Copilot-V4.mp4)　·　中文字幕，轻音乐，无旁白
 
 | 时间 | 画面 |
 |---|---|
