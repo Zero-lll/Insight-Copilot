@@ -10,20 +10,9 @@
 
 部署在腾讯云 CloudBase 上 · 无需安装、注册或自备 API Key
 
-[![观看一分钟产品演示：工作流恢复，该优先做吗？](docs/V3/tour-v4/cover.png)](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=91ecf7e)
-
-**[▶ 播放 1 分钟产品演示](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=91ecf7e)**　·　[下载 MP4（约 8 MB）](https://github.com/Zero-lll/Insight-Copilot/raw/main/docs/V3/tour-v4/Insight-Copilot-V4.mp4)
-
-从两款产品的反馈差异，到一份可验证的需求草稿。视频演示本地 V4.0，腾讯云在线体验为 V3.5。
-
-<details>
-<summary>查看在线研究首页截图</summary>
-
 [![Insight Copilot 在线研究工作台，点击开始研究](docs/V3/images/research-cloud-35.png)](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)
 
-</details>
-
-[查看量化结果](#量化结果) · [查看 V4.0 研究项目与决策工作台](#研究项目与产品决策) · [三版混元同题对照](docs/V3/30-三版混元对照与报告保全.md)
+[观看演示](#一分钟产品演示) · [查看量化结果](#量化结果) · [查看 V4.0 研究项目与决策工作台](#研究项目与产品决策) · [三版混元同题对照](docs/V3/30-三版混元对照与报告保全.md)
 
 </div>
 
@@ -53,6 +42,20 @@ Insight Copilot 帮助 AI 创作工具的产品经理从两条路径找到值得
 |值得现在投入研发吗？|把事实观察、需求假设和验证建议分开，样本过少时标注缺口|可收藏、追问和导出的产品洞察卡|
 
 设计依据来自[公开需求研究](docs/V3/02-用户需求研究报告.md)与[竞品调研](docs/V3/03-竞品分析报告.md)。目标用户访谈和[研究效率实验](docs/V3/16-用户研究效率实验方案.md)仍待执行，目前没有节时或增长结论。
+
+## 一分钟产品演示
+
+[![播放 Insight Copilot 产品演示，从用户反馈到产品决策](docs/V3/tour-v4/cover.png)](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=1c2936a)
+
+**[▶ 在线播放 · 01:00](https://zero-lll.github.io/Insight-Copilot/tour-v4/Insight-Copilot-V4.mp4?v=1c2936a)**　·　[下载 MP4](https://github.com/Zero-lll/Insight-Copilot/raw/main/docs/V3/tour-v4/Insight-Copilot-V4.mp4)　·　中文字幕，轻音乐，无旁白
+
+| 时间 | 画面 |
+|---|---|
+| 00:00 | 浏览研究工作台、六款产品的反馈分布、竞品矩阵和洞察卡 |
+| 00:22 | 回看混元对 53 条材料的判读，了解样本失衡时为什么只能展示个案 |
+| 00:40 | 用一句话比较工作流反馈，把研究快照带进需求草稿 |
+
+画面来自本地 V4.0 和混元历史案例回放，在线体验为 V3.5。草稿中的验证计划用于演示，尚无真实用户测试结果。
 
 ## 量化结果
 
