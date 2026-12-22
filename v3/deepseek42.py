@@ -1,52 +1,24 @@
 """Opt-in local run. Only the fixed, synthetic workflow task may cross the network."""
 from pathlib import Path
-import http.client,json,time
+import json
 from . import fixture41,semantic35
 from .router33 import AutoPlanner
 
-MODEL='deepseek-v4.1-flash'
+from .provider44 import MODEL,Transport
 GOAL='对比工作流子主题差异，核查反例、状态并提出建议'
 PRODUCTS=['InvokeAI','ComfyUI']
 CLAIM='实际保存工作流时失败，或保存后重新打开无法恢复。仅导入和复用参数问题不计。'
 # Synthetic author expectations, never placed in model messages.
 EXPECTED={1:'S',2:'C',3:'U',4:'S',6:'N',7:'S',8:'C',9:'N'}
 
-class Meter:
+class Meter(Transport):
     def __init__(self,path):
         config=dict(line.split('=',1) for line in Path(path).read_text('utf-8-sig').splitlines()
                     if line.startswith(('CLOSEAI_API_KEY=','CLOSEAI_BASE_URL=')))
         if config.get('CLOSEAI_BASE_URL','').strip('" ').rstrip('/')!='https://api.openai-proxy.org/v1':
             raise ValueError('endpoint')
         self.key=config['CLOSEAI_API_KEY'].strip('" ')
-        self.records=[]
-        self.reserve=0
-    def __call__(self,messages,usage,tools=None):
-        body=dict(model=MODEL,temperature=0,stream=False,max_tokens=240 if tools else 700,messages=messages)
-        if tools:body.update(tools=tools,tool_choice='auto')
-        else:body.update(response_format={'type':'json_object'})
-        data=json.dumps(body,ensure_ascii=False).encode()
-        # Prior user-confirmed USD/M list prices. Conservative bytes + envelope, CNY 10/USD.
-        bound=((len(data)+1024)*.31+body['max_tokens']*1.22)*10/1e6
-        if len(data)>12000 or len(self.records)>=3 or self.reserve+bound>=3:
-            raise ValueError('limit')
-        self.reserve+=bound
-        entry=dict(kind='planner' if tools else 'review',reserved_cny=bound)
-        self.records.append(entry)
-        start=time.monotonic()
-        conn=http.client.HTTPSConnection('api.openai-proxy.org',timeout=18)
-        try:
-            conn.request('POST','/v1/chat/completions',data,{'Authorization':'Bearer '+self.key,'Content-Type':'application/json'})
-            response=conn.getresponse()
-            entry['http']=response.status
-            if response.status!=200:raise RuntimeError('provider')
-            obj=json.load(response)
-            a,b=(int(obj['usage'][k]) for k in ('prompt_tokens','completion_tokens'))
-            usage[0]+=a;usage[1]+=b
-            entry.update(tokens=[a,b],estimated_cny=(.31*a+1.22*b)*10/1e6)
-            return obj['choices'][0]['message']
-        finally:
-            conn.close()
-            entry['ms']=round(1000*(time.monotonic()-start))
+        super().__init__(self.key)
 
 def run(engine,chat):
     if not getattr(engine,'fixture',None):raise ValueError('synthetic only')

@@ -1,5 +1,6 @@
 """Read-only V3 gateway for the approved CloudBase bundle. No local replay files."""
-import json,threading,uuid
+import json,threading,uuid,os
+from v3.provider44 import Transport
 import hy_agent as hy
 import research_private as legacy
 import topic_evidence as topics
@@ -51,14 +52,24 @@ def judge(base,kind,client,network):
             except Exception:pass
         hy.slots.release()
 
-def dynamic(req,client,network):
+def deepseek_enabled():
+    return hy.enabled() and bool(os.getenv('IC_DEEPSEEK_KEY','').strip())
+
+def dynamic(req,client,network,deepseek=False):
     # No reservation for SQL, fixed methods or a single valid tool.
     task=dict(job=str(uuid.uuid4()),visitor_hash=client,net_hash=network)
     booked=False
     state='fallback'
     usage=[0,0]
+    transport=None
+    attempts=0
     def choose(messages,counts,tools):
-        nonlocal booked
+        nonlocal booked,transport,attempts
+        if not tools or attempts>=2:raise RuntimeError('tool limit')
+        attempts+=1
+        if deepseek and transport is None:
+            if not deepseek_enabled():raise RuntimeError('unavailable')
+            transport=Transport(os.environ['IC_DEEPSEEK_KEY'])
         if not booked:
             if not hy.enabled() or not hy.slots.acquire(False):raise RuntimeError('unavailable')
             try:
@@ -66,10 +77,10 @@ def dynamic(req,client,network):
                 if not booked:raise RuntimeError('limit')
             finally:
                 if not booked:hy.slots.release()
-        try:return hy.chat(messages,counts,tools)
+        try:return (transport if deepseek else hy.chat)(messages,counts,tools)
         finally:usage[:]=counts
     try:
-        result=engine.run(req,arm='live',selector=(choose,'混元'))
+        result=engine.run(req,arm='live',selector=(choose,'DeepSeek' if deepseek else '混元'))
         if not result.get('dispatch',{}).get('error'):state='ok'
         return result
     finally:
@@ -81,10 +92,10 @@ def dynamic(req,client,network):
 def handle(req,client,network,preview):
     if not ready.wait(15):raise RuntimeError()
     mode=req.pop('model','off')
-    if mode not in ('off','agent','standard','deep','verify'):raise ValueError()
+    if mode not in ('off','agent','deepseek','standard','deep','verify'):raise ValueError()
     if set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
     if preview:return engine.run(req,arm='live',preview=True)
-    if mode=='agent':return dynamic(req,client,network)
+    if mode in ('agent','deepseek'):return dynamic(req,client,network,mode=='deepseek')
     if mode in ('standard','deep') and not req.get('skill') and hy.enabled():
         engine.run(req,arm='live',preview=True)
         old=dict(req,ai=True,depth=mode)

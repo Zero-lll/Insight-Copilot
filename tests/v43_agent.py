@@ -36,4 +36,21 @@ with tempfile.TemporaryDirectory() as folder,patch.object(local43,'Meter',return
     try:planner()([], [0,0], [])
     except RuntimeError as ex:assert str(ex)=='local limit'
     else:raise AssertionError('daily limit')
-print('43 provider contracts OK (offline)')
+import os
+with patch.object(web35,'engine',e),patch.object(web35.hy,'enabled',return_value=True),patch.object(web35.hy,'budget',return_value=True) as budget,patch.object(web35,'Transport',return_value=fake),patch.dict(os.environ,IC_DEEPSEEK_KEY='unit-test-only'):
+    def ds():
+        return web35.workspace(dict(req,model='deepseek'),'client','network',False)
+    result=ds()
+    assert 'DeepSeek' in result['dispatch']['selected_by'] and budget.call_count==2
+    assert 'unit-test-only' not in json.dumps(result)
+    n=len(sent)
+    with patch.object(web35.hy,'budget',return_value=False):
+        assert ds()['dispatch']['error'] and len(sent)==n
+    with patch.object(web35,'Transport',return_value=lambda *args: (_ for _ in ()).throw(TimeoutError())):
+        assert ds()['dispatch']['error']=='TimeoutError'
+    os.environ.pop('IC_DEEPSEEK_KEY')
+    assert not web35.deepseek_enabled() and ds()['dispatch']['error'] and len(sent)==n
+    try:web35.workspace(dict(req,model='deepseek',endpoint='invalid'),'client','network',False)
+    except ValueError:pass
+    else:raise AssertionError('override accepted')
+print('43/44 provider contracts OK (offline)')

@@ -73,8 +73,8 @@ if(V3.full&&!V3.fixture){
  }
 }
 if(V3.cloud){
- aiMode=add(add(bench.querySelector('.scopeLine'),'label','混元　'),'select','')
- aiMode.setAttribute('aria-label','混元分析')
+ aiMode=add(add(bench.querySelector('.scopeLine'),'label','分析助手　'),'select','')
+ aiMode.setAttribute('aria-label','分析助手')
  aiMode.add(new Option('基础研究','off'))
  info.textContent='正在连接研究库…'
  async function checkService(attempt=0){
@@ -86,9 +86,11 @@ if(V3.cloud){
     throw Error()
    }
    if(state.ai&&aiMode.options.length===1){
-    for(const [name,val] of [['动态调度','agent'],['标准研究','standard'],['深度研究','deep'],['核验证据','verify']])aiMode.add(new Option(name,val))
+    aiMode.add(new Option('混元 · 动态调度','agent'))
+    if(state.deepseek)aiMode.add(new Option('DeepSeek · 动态调度','deepseek'))
+    for(const [name,val] of [['混元 · 标准研究','standard'],['混元 · 深度研究','deep'],['混元 · 核验证据','verify']])aiMode.add(new Option(name,val))
    }
-   info.textContent=state.ai?'选「混元 → 动态调度」体验智能选工具。每天最多 5 次混元研究，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
+   info.textContent=state.ai?'选择「动态调度」体验智能选工具。AI 研究共享每天 5 次限额，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
    forecast()
   }catch{
    info.textContent='研究库正在启动或连接中断，请稍后重试。'
@@ -96,9 +98,11 @@ if(V3.cloud){
   }
  }
  aiMode.onchange=()=>{
-  if(aiMode.value==='agent')info.textContent='混元按汇总数据选择工具，单一操作由程序直接执行。'
+  if(aiMode.value==='deepseek')info.textContent='DeepSeek 仅接收匿名汇总数字与工具类别。原帖和提问不会发送给 CloseAI。'
+  else if(aiMode.value==='off')info.textContent='基础研究使用统计与检索，不调用生成模型。'
+  else if(aiMode.value==='agent')info.textContent='混元按汇总数据选择工具，单一操作由程序直接执行。'
   else if(aiMode.value==='verify')info.textContent='核验遮罩、创作效率、提示词或画质障碍。仅依据片段，请回到原帖核实。'
-  else info.textContent='使用筛查后的反馈片段，每天最多 5 次混元研究。请勿输入个人信息。'
+  else info.textContent='使用筛查后的反馈片段，AI 研究共享每天 5 次限额。请勿输入个人信息。'
  }
  checkService()
 }

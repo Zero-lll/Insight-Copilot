@@ -1,0 +1,258 @@
+[
+  {
+    "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+    "mode": "agent",
+    "http": 200,
+    "dispatch": {
+      "mode": "agent",
+      "tools": [
+        "cross_analysis",
+        "counter_evidence_search",
+        "opportunity_extraction",
+        "issue_status_check"
+      ],
+      "stop": "目标已完成",
+      "tokens": [
+        406,
+        9
+      ],
+      "calls": 1,
+      "error": null,
+      "selected_by": [
+        "本地",
+        "混元",
+        "本地",
+        "本地"
+      ],
+      "requested": [
+        "cross_analysis",
+        "counter_evidence_search",
+        "issue_status_check",
+        "opportunity_extraction"
+      ],
+      "provider": "混元",
+      "decisions": [
+        {
+          "available": [
+            "counter_evidence_search",
+            "opportunity_extraction"
+          ],
+          "selected": "counter_evidence_search",
+          "ms": 958
+        }
+      ]
+    },
+    "rows": [
+      [
+        "InvokeAI",
+        369,
+        345,
+        3,
+        0,
+        null,
+        1
+      ],
+      [
+        "ComfyUI",
+        2980,
+        2842,
+        87,
+        0,
+        null,
+        4
+      ]
+    ]
+  },
+  {
+    "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+    "mode": "deepseek",
+    "http": 200,
+    "dispatch": {
+      "mode": "agent",
+      "tools": [
+        "cross_analysis",
+        "counter_evidence_search",
+        "opportunity_extraction",
+        "issue_status_check"
+      ],
+      "stop": "目标已完成",
+      "tokens": [
+        511,
+        208
+      ],
+      "calls": 1,
+      "error": null,
+      "selected_by": [
+        "本地",
+        "DeepSeek",
+        "本地",
+        "本地"
+      ],
+      "requested": [
+        "cross_analysis",
+        "counter_evidence_search",
+        "issue_status_check",
+        "opportunity_extraction"
+      ],
+      "provider": "DeepSeek",
+      "decisions": [
+        {
+          "available": [
+            "counter_evidence_search",
+            "opportunity_extraction"
+          ],
+          "selected": "counter_evidence_search",
+          "ms": 4274
+        }
+      ]
+    },
+    "rows": [
+      [
+        "InvokeAI",
+        369,
+        345,
+        3,
+        0,
+        null,
+        1
+      ],
+      [
+        "ComfyUI",
+        2980,
+        2842,
+        87,
+        0,
+        null,
+        4
+      ]
+    ]
+  },
+  {
+    "question": "对比模型配置子主题差异，遇到证据缺口先补查，再核查反例和状态",
+    "mode": "agent",
+    "http": 200,
+    "dispatch": {
+      "mode": "agent",
+      "tools": [
+        "cross_analysis",
+        "counter_evidence_search",
+        "evidence_gap_check",
+        "issue_status_check"
+      ],
+      "stop": "目标已完成",
+      "tokens": [
+        415,
+        9
+      ],
+      "calls": 1,
+      "error": null,
+      "selected_by": [
+        "本地",
+        "混元",
+        "本地",
+        "本地"
+      ],
+      "requested": [
+        "cross_analysis",
+        "evidence_gap_check",
+        "counter_evidence_search",
+        "issue_status_check"
+      ],
+      "provider": "混元",
+      "decisions": [
+        {
+          "available": [
+            "evidence_gap_check",
+            "counter_evidence_search"
+          ],
+          "selected": "counter_evidence_search",
+          "ms": 810
+        }
+      ]
+    },
+    "rows": [
+      [
+        "InvokeAI",
+        369,
+        345,
+        8,
+        0,
+        null,
+        2
+      ],
+      [
+        "ComfyUI",
+        2980,
+        2842,
+        63,
+        0,
+        null,
+        5
+      ]
+    ]
+  },
+  {
+    "question": "对比模型配置子主题差异，遇到证据缺口先补查，再核查反例和状态",
+    "mode": "deepseek",
+    "http": 200,
+    "dispatch": {
+      "mode": "agent",
+      "tools": [
+        "cross_analysis",
+        "evidence_gap_check",
+        "counter_evidence_search",
+        "issue_status_check"
+      ],
+      "stop": "目标已完成",
+      "tokens": [
+        522,
+        240
+      ],
+      "calls": 1,
+      "error": "KeyError",
+      "selected_by": [
+        "本地",
+        "本地",
+        "本地",
+        "本地"
+      ],
+      "requested": [
+        "cross_analysis",
+        "evidence_gap_check",
+        "counter_evidence_search",
+        "issue_status_check"
+      ],
+      "provider": "DeepSeek",
+      "decisions": [
+        {
+          "available": [
+            "evidence_gap_check",
+            "counter_evidence_search"
+          ],
+          "selected": null,
+          "ms": 3968
+        }
+      ]
+    },
+    "rows": [
+      [
+        "InvokeAI",
+        369,
+        345,
+        8,
+        0,
+        null,
+        2
+      ],
+      [
+        "ComfyUI",
+        2980,
+        2842,
+        63,
+        0,
+        null,
+        5
+      ]
+    ]
+  }
+]
