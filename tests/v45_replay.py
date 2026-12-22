@@ -51,10 +51,12 @@ with sync_playwright() as w:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(origin+'/?forest&test=1')
+    page.wait_for_selector('option[value=deepseek]:enabled',state='attached')
+    assert page.get_by_label('分析助手',exact=True).locator('option').all_text_contents()==['基础研究','混元 Agent','DeepSeek Agent']
     for p in ps:page.locator('#chips button',has_text=p).click()
     page.locator('#dateA').fill(start)
     page.locator('#dateB').fill(end)
-    page.get_by_label('分析助手',exact=True).select_option('dsverify' if run['model'].startswith('deepseek') else 'verify')
+    page.get_by_label('分析助手',exact=True).select_option('deepseek' if run['model'].startswith('deepseek') else 'agent')
     page.locator('#query').fill(q)
     with page.expect_response(lambda r:r.url.endswith('/api/research')) as response:page.click('#go')
     obj=response.value.json()

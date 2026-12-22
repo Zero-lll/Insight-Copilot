@@ -1,10 +1,12 @@
 """Read-only V3 gateway for the approved CloudBase bundle. No local replay files."""
-import json,threading,uuid,os
+import json,threading,uuid,os,re,time,copy
+import semantic_reader as reader
 from v3.provider44 import Transport
 import hy_agent as hy
 import research_private as legacy
 import topic_evidence as topics
-from v3.research import Research
+from v3.research import Research,route
+from v3.strategy import decide
 from v3.evidence_report import investigate
 from v3.semantic35 import TERMS
 
@@ -69,7 +71,48 @@ def judge(base,kind,client,network,deepseek=False):
 def deepseek_enabled():
     return hy.enabled() and bool(os.getenv('IC_DEEPSEEK_KEY','').strip())
 
-def dynamic(req,client,network,deepseek=False):
+def strategy(req,mode):
+    q=req.get('question','')
+    if not isinstance(q,str):raise ValueError()
+    kind=topics.topic(q)
+    if req.get('skill') or req.get('method') in ('快速统计','反馈检索'):return 'basic',kind
+    if mode in ('verify','dsverify'):return 'verify',kind
+    if mode in ('standard','deep'):return mode,kind
+    evidence=re.search('核验|核实|补证|反例|证据|举例|是否真的',q)
+    if not evidence and route(q)=='快速统计':return 'basic',kind
+    if kind in TERMS and (evidence or re.search('痛点|失败|受阻|障碍|异常|失真|模糊|缓慢|排队|耗时|问题|困难|为何|为什么|对比|比较|如何|分析|需求|验证|补查|原因',q)):
+        return 'verify',kind
+    if mode=='agent' and kind in reader.NEED:
+        if re.search('深入|深度|综合|根因|补查|反例|多维|交叉|优先级',q):return 'deep',kind
+        if re.search('标准研究|需求|痛点|障碍|困难|原因|如何|为何|建议|为什么|差异|分析',q):return 'standard',kind
+    return 'tools',kind
+
+def enrich(base,kind,depth,chat,remaining):
+    # Keep the validated report and its citation offsets intact on partial failure.
+    draft=copy.deepcopy(base)
+    reader.analyze(draft,kind,base['ev'],depth,chat,[0,0],time.monotonic()+44,max_batches=remaining)
+    stats=draft['semantic']
+    if not stats['classified']:return False
+    offset=len(base['ev'])
+    base['ev'].extend(draft['ev'])
+    for title,body,ids in draft['parts']:
+        if title not in ('研究范围','样本差异'):
+            base['parts'].append([title,body,[offset+i for i in ids]])
+    base['semantic']=stats
+    base['plots']=draft['plots']
+    base['activities']=draft['activities']
+    base['limits']=draft['limits']
+    title='深入分析' if depth=='deep' else '主题分析'
+    base['hosted']='混元 Agent · '+title+(' · 部分未完成' if stats['failed'] else '')
+    base['summary']+=f" 混元有效判读 {stats['classified']} 条，其中 {stats['related']} 条涉及{kind}。"
+    a=base['audit']
+    for row in a['rows']:
+        row[4:]=[stats['by_product'][row[0]],sum(stats['groups'][row[0]].values()),sum(e['product']==row[0] for e in base['ev'])]
+    a['metrics'].update(实际提交=stats['submitted'],有效判读=stats['classified'],相关=stats['related'],缓存=stats['cached'],
+        无关=stats['off_topic'],不确定=stats['uncertain'],未完成=stats['failed'],报告引用=len(base['ev']))
+    return True
+
+def dynamic(req,client,network,deepseek=False,depth='tools',kind=None):
     # No reservation for SQL, fixed methods or a single valid tool.
     task=dict(job=str(uuid.uuid4()),visitor_hash=client,net_hash=network)
     booked=False
@@ -77,25 +120,42 @@ def dynamic(req,client,network,deepseek=False):
     usage=[0,0]
     transport=None
     attempts=0
-    def choose(messages,counts,tools):
+    lock=threading.Lock()
+    def request(messages,counts,tools=None):
         nonlocal booked,transport,attempts
-        if not tools or attempts>=2:raise RuntimeError('tool limit')
-        attempts+=1
-        if deepseek and transport is None:
-            if not deepseek_enabled():raise RuntimeError('unavailable')
-            transport=Transport(os.environ['IC_DEEPSEEK_KEY'])
-        if not booked:
-            if not hy.enabled() or not hy.slots.acquire(False):raise RuntimeError('unavailable')
-            try:
-                booked=hy.budget(task,'reserve',usage)
-                if not booked:raise RuntimeError('limit')
-            finally:
-                if not booked:hy.slots.release()
-        try:return (transport if deepseek else hy.chat)(messages,counts,tools)
-        finally:usage[:]=counts
+        with lock:
+            if attempts>=2 or (deepseek and not tools):raise RuntimeError('tool limit')
+            attempts+=1
+            if deepseek and transport is None:
+                if not deepseek_enabled():raise RuntimeError('unavailable')
+                transport=Transport(os.environ['IC_DEEPSEEK_KEY'])
+            if not booked:
+                if not hy.enabled() or not hy.slots.acquire(False):raise RuntimeError('unavailable')
+                try:
+                    booked=hy.budget(task,'reserve',usage)
+                    if not booked:raise RuntimeError('limit')
+                finally:
+                    if not booked:hy.slots.release()
+        before=counts[:]
+        try:
+            if tools:return (transport if deepseek else hy.chat)(messages,counts,tools)
+            return hy.chat(messages,counts)
+        finally:
+            with lock:
+                for i in (0,1):usage[i]+=counts[i]-before[i]
     try:
-        result=engine.run(req,arm='live',selector=(choose,'DeepSeek' if deepseek else '混元'))
-        if not result.get('dispatch',{}).get('error'):state='ok'
+        result=engine.run(req,arm='live',selector=(request,'DeepSeek' if deepseek else '混元'))
+        failed=result.get('dispatch',{}).get('error')
+        if not failed:state='ok'
+        if depth in ('standard','deep') and not failed and result.get('profile') and attempts<2 and not getattr(engine,'fixture',False):
+            try:
+                if not enrich(result,kind,depth,request,2-attempts) or result['semantic']['failed']:
+                    state='fallback'
+            except Exception:
+                state='fallback'
+            if state=='fallback' and not result.get('semantic'):
+                result['activities'].append('没有可用的片段判读，保留统计与检索结果')
+                result['hosted']='片段判读未完成 · 已保留原报告'
         return result
     finally:
         if booked:
@@ -108,23 +168,23 @@ def handle(req,client,network,preview):
     mode=req.pop('model','off')
     if mode not in ('off','agent','deepseek','standard','deep','verify','dsverify'):raise ValueError()
     if set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
-    if preview:return engine.run(req,arm='live',preview=True)
-    if mode in ('agent','deepseek'):return dynamic(req,client,network,mode=='deepseek')
-    if mode in ('standard','deep') and not req.get('skill') and hy.enabled():
-        engine.run(req,arm='live',preview=True)
-        old=dict(req,ai=True,depth=mode)
-        old.pop('method',None)
-        try:return legacy.run(old,client,network)
-        except Exception:pass
+    depth,kind=strategy(req,mode) if mode!='off' else ('basic',None)
+    q=req.get('question','')
+    if depth in ('standard','deep','verify') and kind and req.get('method','auto')=='auto' and route(q)=='反馈检索' and not decide(q,kind):
+        req=dict(req,method='综合研究')
+    if preview:
+        data=engine.run(req,arm='live',preview=True)
+        data['approach']={'standard':'主题分析','deep':'深入分析','verify':'核验证据','tools':'按需选工具','basic':'基础研究'}[depth]
+        return data
+    if depth in ('tools','standard','deep'):
+        return dynamic(req,client,network,mode=='deepseek',depth,kind)
     report=engine.run(req,arm='live')
-    report['hosted']='在线研究 · 统计与证据检索'
-    if mode!='off' and not req.get('skill'):
-        kind=topics.topic(req['question'])
-        if mode in ('verify','dsverify') and kind in TERMS and report.get('profile'):
-            result=judge(report,kind,client,network,mode=='dsverify')
+    report['hosted']='基础研究 · 统计与证据检索'
+    if depth=='verify':
+        if kind in TERMS and report.get('profile'):
+            result=judge(report,kind,client,network,mode in ('deepseek','dsverify'))
             if result:return result
-        report['hosted']=('证据核验支持遮罩、效率、提示词与画质主题 · 已保留基础研究'
-                         if mode in ('verify','dsverify') and kind not in TERMS else 'AI 未完成或不适用 · 已保留基础研究')
+        report['hosted']='证据核验未完成或不适用 · 已保留基础研究'
     return report
 
 def workspace(req,client,network,preview):

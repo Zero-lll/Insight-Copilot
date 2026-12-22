@@ -60,8 +60,8 @@ if(V3.full&&!V3.fixture){
  if(V3.localAgent){
    aiMode=add(add(bench.querySelector('.scopeLine'),'label','分析助手　'),'select','')
    aiMode.setAttribute('aria-label','分析助手')
-   aiMode.add(new Option('本地分析','off'))
-   aiMode.add(new Option('DeepSeek 动态调度','agent'))
+   aiMode.add(new Option('基础研究','off'))
+   aiMode.add(new Option('DeepSeek Agent','agent'))
    aiMode.onchange=()=>{
      info.textContent=aiMode.value==='agent'?'复杂问题有多个可选工具时，DeepSeek 根据汇总数字选下一步。问题和原帖留在本机。':'本地统计与检索 · 不调用生成模型'
    }
@@ -76,7 +76,15 @@ if(V3.cloud){
  aiMode=add(add(bench.querySelector('.scopeLine'),'label','分析助手　'),'select','')
  aiMode.setAttribute('aria-label','分析助手')
  aiMode.add(new Option('基础研究','off'))
+ const hy=new Option('混元 Agent','agent'),ds=new Option('DeepSeek Agent','deepseek')
+ hy.disabled=ds.disabled=true
+ aiMode.add(hy);aiMode.add(ds)
  info.textContent='正在连接研究库…'
+ aiMode.onchange=()=>{
+  forecast()
+  if(aiMode.value==='off')info.textContent=hy.disabled?'AI 暂不可用，仍可查询、看图表和导出。':'基础研究直接查数据。选择 Agent 后自动分析，按需核验证据。'
+  else info.textContent=(aiMode.value==='deepseek'?'DeepSeek 经 CloseAI':'混元')+'按需选择工具和判读已筛查的反馈片段。两款助手共享每日 5 次额度，请勿输入个人信息。'
+ }
  async function checkService(attempt=0){
   try{
    const resp=await fetch('/api/state',{signal:AbortSignal.timeout(45000)})
@@ -85,27 +93,13 @@ if(V3.cloud){
     if(attempt<12){setTimeout(()=>checkService(attempt+1),2000);return}
     throw Error()
    }
-   if(state.ai&&aiMode.options.length===1){
-    aiMode.add(new Option('混元 · 动态调度','agent'))
-    if(state.deepseek){
-     aiMode.add(new Option('DeepSeek · 动态调度','deepseek'))
-     aiMode.add(new Option('DeepSeek · 核验证据','dsverify'))
-    }
-    for(const [name,val] of [['混元 · 标准研究','standard'],['混元 · 深度研究','deep'],['混元 · 核验证据','verify']])aiMode.add(new Option(name,val))
-   }
-   info.textContent=state.ai?'选择「动态调度」体验智能选工具。AI 研究共享每天 5 次限额，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
-   forecast()
+   hy.disabled=!state.ai
+   ds.disabled=!state.deepseek
+   aiMode.onchange()
   }catch{
    info.textContent='研究库正在启动或连接中断，请稍后重试。'
    if(!info.querySelector('button'))action(info,'重新连接',()=>checkService())
   }
- }
- aiMode.onchange=()=>{
-  if(aiMode.value==='deepseek')info.textContent='DeepSeek 仅接收匿名汇总数字与工具类别。原帖和提问不会发送给 CloseAI。'
-  else if(aiMode.value==='off')info.textContent='基础研究使用统计与检索，不调用生成模型。'
-  else if(aiMode.value==='agent')info.textContent='混元按汇总数据选择工具，单一操作由程序直接执行。'
-  else if(['verify','dsverify'].includes(aiMode.value))info.textContent=(aiMode.value==='dsverify'?'DeepSeek 经 CloseAI':'混元')+'判读已筛查的短片段，按需补查一次。请选择遮罩编辑、创作效率、提示词或生成质量中的一个主题。'
-  else info.textContent='使用筛查后的反馈片段，AI 研究共享每天 5 次限额。请勿输入个人信息。'
  }
  checkService()
 }
@@ -221,10 +215,12 @@ function forecast(){
    const req={question:q||'统计主帖数量',products:[...selected],...range}
    let text
    if(V3.full){
-    const x=await api('preview',body(req),AbortSignal.timeout(6000))
+    const request=body(req)
+    if(V3.cloud)request.model=aiMode.value
+    const x=await api('preview',request,AbortSignal.timeout(6000))
     const reason={'快速统计':'可直接计数','反馈检索':'先查相关案例','综合研究':'需核对多项证据'}
     const names=Object.keys(x.counts)
-    text=(q?(routeName[x.route]||x.method)+' · '+reason[x.method]+' ｜ ':'')+(names.length>3?names.length+' 款工具':names.join('、'))+' · '+x.lo+' 至 '+x.hi+' · 可检索 '+x.pool.toLocaleString()+' 条'
+    text=(q?(x.approach || (routeName[x.route]||x.method)+' · '+reason[x.method])+' ｜ ':'')+(names.length>3?names.length+' 款工具':names.join('、'))+' · '+x.lo+' 至 '+x.hi+' · 可检索 '+x.pool.toLocaleString()+' 条'
     if(Math.min(...Object.values(x.counts))<5)text+=' · 部分产品记录少'
    }else{
     const a=build(req)

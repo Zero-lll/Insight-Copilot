@@ -29,7 +29,7 @@ for name in ('provider44.py','guard41.py','evidence37.py','evidence38.py','metho
 for name in ('web35.py','semantic_reader.py'):shutil.copyfile(root/'cloud'/name,dest/name)
 p=dest/'service.py'
 s=p.read_text('utf8').replace('import hy_agent','import hy_agent,web35').replace('data.js client.js','data.js client.js v3.js v3.css')
-s=s.replace("dict(count=COUNT,ai=enabled())","dict(count=COUNT,ai=enabled(),ready=web35.ready.is_set(),deepseek=web35.deepseek_enabled(),version='4.5')")
+s=s.replace("dict(count=COUNT,ai=enabled())","dict(count=COUNT,ai=enabled(),ready=web35.ready.is_set(),deepseek=web35.deepseek_enabled(),version='4.6')")
 s=s.replace("path!='/api/research'","path not in ('/api/research','/api/preview')")
 s=s.replace("return reply(run(req,digest('client:'+visitor),network))","return reply(web35.workspace(req,digest('client:'+visitor),network,path=='/api/preview'))")
 s=s.replace("    init()\n    if '--prepare' not in sys.argv:", """    if '--prepare' in sys.argv:init()

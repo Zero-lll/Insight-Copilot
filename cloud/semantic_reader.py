@@ -98,7 +98,7 @@ def candidates(r,kind,original,cap):
             for pair in group:
                 if pair is None:continue
                 p,num=pair
-                row=db.execute('SELECT repo,substr(created_at,1,10),title,body FROM l1 WHERE product=? AND number=? AND substr(created_at,1,10) BETWEEN ? AND ?', (p,num,scope['from'],scope['to'])).fetchone()
+                row=db.execute('SELECT repo,substr(created_at,1,10),title,body FROM l1 WHERE disposition=\'eligible\' AND product=? AND number=? AND substr(created_at,1,10) BETWEEN ? AND ?', (p,num,scope['from'],scope['to'])).fetchone()
                 if not row:continue
                 repo,day,title,body=row
                 if not re.fullmatch(r'[\w.-]+/[\w.-]+',repo):continue
@@ -150,7 +150,7 @@ def read_batch(batch,kind,chat,deadline):
     return result,usage,calls
 
 
-def analyze(r,kind,original,depth,chat,usage,deadline):
+def analyze(r,kind,original,depth,chat,usage,deadline,*,max_batches=None):
     total,tested,docs=candidates(r,kind,original,CAP[depth])
     decisions={}
     pending=[]
@@ -160,6 +160,11 @@ def analyze(r,kind,original,depth,chat,usage,deadline):
             if key in _cache and time.monotonic()-_cache[key][0]<TTL:
                 decisions[key]=_cache[key][1]
             else:pending.append(item)
+    if max_batches is not None:
+        # Scan the full depth, reuse validated cache hits, bound uncached model batches.
+        pending=pending[:8*max_batches]
+        admitted=decisions.keys()|{x[0] for x in pending}
+        docs=[x for x in docs if x[0] in admitted]
     cached=len(decisions)
     calls=submitted=0
     for start in range(0,len(pending),16):
