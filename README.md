@@ -6,13 +6,13 @@
 
 帮 AI 创作工具产品经理在需求评审前查清竞品反馈，核对原帖和反例，决定先验证哪一个问题。
 
-### [浏览公开案例 ↗](https://zero-lll.github.io/Insight-Copilot/) · [观看演示](#一分钟产品演示)
+### [立即在线体验 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)
 
-浏览器版无需安装、注册或自备 API Key，提供公开摘要和历史案例，不调用实时模型。
+腾讯云 CloudBase · 公开版 V4.6 · 无需安装、注册或自备 API Key
 
-**腾讯云研究工作台暂时停服** · [立即在线体验（额度恢复后）](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)
+[浏览备用案例](https://zero-lll.github.io/Insight-Copilot/) · [观看演示](#一分钟产品演示)
 
-腾讯云 CloudBase 已完成 V4.6 部署任务。本期免费资源点已用尽，实时访问待恢复。以下功能和截图对应 V4.6 部署包。
+首次打开可能需要等待实例启动。备用版提供公开摘要和历史案例，不调用实时模型。
 
 **6 款 AI 创作工具 · 25,238 条真实 GitHub 主帖 · 24,395 条可检索反馈**
 
