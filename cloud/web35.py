@@ -19,14 +19,18 @@ def boot():
     engine=Research()
     ready.set()
 
-def public_projection(result):
+def public_projection(result,provider='混元'):
     # Do not deliver screened private snippets to visitors, even through Markdown.
     refs=result['ev']
-    for e in refs:e['quote']='混元判为「'+e['label']+'」，请在 GitHub 原帖核实语境。'
+    for e in refs:
+        e['quality']=provider+'片段判断 · 需复核'
+        e['quote']=provider+'判为「'+e['label']+'」，请在 GitHub 原帖核实语境。'
+    result['hosted']=result['hosted'].replace('混元',provider)
     result['parts']=[[title,refs[ids[0]]['quote'] if ids else text,ids] for title,text,ids in result['parts']]
     return result
 
-def judge(base,kind,client,network):
+def judge(base,kind,client,network,deepseek=False):
+    if deepseek and not deepseek_enabled():return None
     if not hy.enabled() or not hy.slots.acquire(False):return None
     task=dict(job=str(uuid.uuid4()),visitor_hash=client,net_hash=network)
     booked=False
@@ -35,15 +39,25 @@ def judge(base,kind,client,network):
     try:
         booked=hy.budget(task,'reserve',usage)
         if not booked:return None
+        transport=Transport(os.environ['IC_DEEPSEEK_KEY']) if deepseek else hy.chat
+        attempts=0
         def metered(messages,counts):
-            try:return hy.chat(messages,counts)
+            nonlocal attempts
+            if attempts>=2:raise RuntimeError('call limit')
+            attempts+=1
+            try:return transport(messages,counts)
             finally:usage[:]=counts
         result,trace=investigate(engine,base,kind,'核对'+kind+'障碍的支持证据及反例',CLAIMS[kind],metered)
         metrics=result['audit']['metrics']
         if not metrics['有效判读']:return None
         if not metrics['未判'] and not any(row.get('error') or row.get('retrieval_error') for row in trace['log']):
             state='ok'
-        return public_projection(result)
+        provider='DeepSeek' if deepseek else '混元'
+        result['verification45']=dict(provider=provider,tokens=usage[:],ms=trace['ms'],
+            rounds=[dict(selected=len(x['docs']),judged=sum(v!='?' for _,v in x['rows']),
+                         added=sum(v in ('S','C') for _,v in x['rows']),error=bool(x.get('error') or x.get('retrieval_error')))
+                    for x in trace['log']])
+        return public_projection(result,provider)
     except Exception:
         return None
     finally:
@@ -92,7 +106,7 @@ def dynamic(req,client,network,deepseek=False):
 def handle(req,client,network,preview):
     if not ready.wait(15):raise RuntimeError()
     mode=req.pop('model','off')
-    if mode not in ('off','agent','deepseek','standard','deep','verify'):raise ValueError()
+    if mode not in ('off','agent','deepseek','standard','deep','verify','dsverify'):raise ValueError()
     if set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
     if preview:return engine.run(req,arm='live',preview=True)
     if mode in ('agent','deepseek'):return dynamic(req,client,network,mode=='deepseek')
@@ -106,16 +120,16 @@ def handle(req,client,network,preview):
     report['hosted']='在线研究 · 统计与证据检索'
     if mode!='off' and not req.get('skill'):
         kind=topics.topic(req['question'])
-        if mode=='verify' and kind in TERMS and report.get('profile'):
-            result=judge(report,kind,client,network)
+        if mode in ('verify','dsverify') and kind in TERMS and report.get('profile'):
+            result=judge(report,kind,client,network,mode=='dsverify')
             if result:return result
         report['hosted']=('证据核验支持遮罩、效率、提示词与画质主题 · 已保留基础研究'
-                         if mode=='verify' and kind not in TERMS else 'AI 未完成或不适用 · 已保留基础研究')
+                         if mode in ('verify','dsverify') and kind not in TERMS else 'AI 未完成或不适用 · 已保留基础研究')
     return report
 
 def workspace(req,client,network,preview):
     result=handle(req,client,network,preview)
-    if not preview and result.get('profile') and result.get('audit'):
+    if not preview and not result.get('verification45') and result.get('profile') and result.get('audit'):
         from v3.review39 import attach
         from v3.methods40 import method
         try:

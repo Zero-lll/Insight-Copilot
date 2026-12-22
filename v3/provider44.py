@@ -8,9 +8,10 @@ class Transport:
         self.records=[]
         self.reserve=0
     def __call__(self,messages,usage,tools=None):
-        body=dict(model=MODEL,temperature=0,stream=False,max_tokens=240 if tools else 700,messages=messages)
-        if tools:body.update(tools=tools,tool_choice='auto')
+        body=dict(model=MODEL,temperature=0,stream=False,max_tokens=480 if tools else 700,messages=messages)
+        if tools:body.update(tools=tools,tool_choice='required')
         else:body.update(response_format={'type':'json_object'})
+        body.update(thinking=dict(type="disabled"))
         data=json.dumps(body,ensure_ascii=False).encode()
         # Prior user-confirmed USD/M list prices. Conservative bytes + envelope, CNY 10/USD.
         bound=((len(data)+1024)*.31+body['max_tokens']*1.22)*10/1e6
@@ -30,7 +31,11 @@ class Transport:
             a,b=(int(obj['usage'][k]) for k in ('prompt_tokens','completion_tokens'))
             usage[0]+=a;usage[1]+=b
             entry.update(tokens=[a,b],estimated_cny=(.31*a+1.22*b)*10/1e6)
-            return obj['choices'][0]['message']
+            choice=obj['choices'][0]
+            if choice.get('finish_reason')=='length':raise ValueError('truncated')
+            message=choice['message']
+            if tools and not message.get('tool_calls'):raise ValueError('missing tool selection')
+            return message
         finally:
             conn.close()
             entry['ms']=round(1000*(time.monotonic()-start))

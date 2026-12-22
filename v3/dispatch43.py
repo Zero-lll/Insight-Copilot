@@ -1,10 +1,19 @@
 """Production model boundary. Only fixed tool names and anonymous aggregate counts leave the planner."""
+import re
 from .router33 import AutoPlanner, CROSS, GAP, IDEA, COUNTER, STATUS, TREND, ALERT, EVENT
 
 class AggregatePlanner(AutoPlanner):
     def __init__(self,chat,provider):
         super().__init__(chat)
         self.provider=provider
+
+    def prepare(self,goal,cut,ps,data):
+        super().prepare(goal,cut,ps,data)
+        # Explicit sequencing is a constraint, never send the raw instruction to the model.
+        self.order=[]
+        for a,b in re.findall(r'(?:先|优先)(?:检查|核对|查找|检索|核查)?(补查|补证|反例|证据缺口|弱侧)[^。！？]{0,20}?(?:再|然后)(?:看|检查|核对|查找|检索|核查)?(补查|补证|反例|证据缺口|弱侧)',goal):
+            x,y=[COUNTER if w=='反例' else GAP for w in (a,b)]
+            if x!=y and x in self.todo and y in self.todo:self.order=[x,y]
 
     def choose(self,goal,scope,summary,options):
         # Rebuild, never redact a serialized report. No free text, product names, dates or IDs.
@@ -25,6 +34,11 @@ class AggregatePlanner(AutoPlanner):
             {'各侧可检索与命中':coverage},stats,options)
 
     def select(self,goal,scope,results,options):
+        pending=set(self.todo)-results.keys()
+        if self.order and set(self.order)<=pending and not pending.intersection((EVENT,CROSS,TREND,ALERT)):
+            if self.order[0] not in options:raise ValueError('dependency')
+            self.actual.append('指定顺序')
+            return self.order[0]
         # For open opportunity research allow one discretionary check before recommending.
         # A model may omit this optional step, never a required one.
         if (self.chat and not self.degraded and self.route=='agent' and IDEA in self.todo

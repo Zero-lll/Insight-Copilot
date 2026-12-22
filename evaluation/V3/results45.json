@@ -1,0 +1,521 @@
+{
+  "summary": {
+    "hy4-flash": {
+      "passed": 4,
+      "mean_ms": 1857.0,
+      "tokens": [
+        3363,
+        253
+      ],
+      "extra_refs": 3,
+      "模型请求": 5,
+      "送审材料": 29,
+      "有效判读": 29,
+      "未判": 0,
+      "支持": 16,
+      "反例": 1,
+      "无关": 4,
+      "信息不足": 8
+    },
+    "deepseek-v4.1-flash": {
+      "passed": 3,
+      "mean_ms": 4444.5,
+      "tokens": [
+        3967,
+        370
+      ],
+      "extra_refs": 5,
+      "模型请求": 6,
+      "送审材料": 33,
+      "有效判读": 26,
+      "未判": 7,
+      "支持": 12,
+      "反例": 0,
+      "无关": 7,
+      "信息不足": 7
+    }
+  },
+  "first": {
+    "both_valid": 18,
+    "matched": 15,
+    "total": 25
+  },
+  "results": [
+    {
+      "model": "hy4-flash",
+      "kind": "创作效率",
+      "first_count": 7,
+      "counts": [
+        [
+          "ComfyUI",
+          3997,
+          3851,
+          90
+        ],
+        [
+          "Stable Diffusion WebUI",
+          932,
+          874,
+          21
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：排队等待或实际生成耗时过长。ComfyUI 有 2 条支持、0 条反例；Stable Diffusion WebUI 有 1 条支持、0 条反例。",
+      "test": "固定硬件、图像尺寸与步数，分别记录排队时间和推理耗时。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4929,
+        "可检索": 4725,
+        "初步命中": 111,
+        "首轮来源": 8,
+        "候选材料": 7,
+        "送审材料": 7,
+        "有效判读": 7,
+        "支持": 3,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 2,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "tokens": [
+        719,
+        59
+      ],
+      "ms": 1472,
+      "supplement": [],
+      "local_gap": false,
+      "extra_refs": 0,
+      "errors": [],
+      "qid": "E1",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "kind": "创作效率",
+      "first_count": 7,
+      "counts": [
+        [
+          "ComfyUI",
+          3997,
+          3851,
+          90
+        ],
+        [
+          "Stable Diffusion WebUI",
+          932,
+          874,
+          21
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：排队等待或实际生成耗时过长。ComfyUI 有 2 条支持、0 条反例；Stable Diffusion WebUI 有 1 条支持、0 条反例。",
+      "test": "固定硬件、图像尺寸与步数，分别记录排队时间和推理耗时。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4929,
+        "可检索": 4725,
+        "初步命中": 111,
+        "首轮来源": 8,
+        "候选材料": 7,
+        "送审材料": 7,
+        "有效判读": 7,
+        "支持": 3,
+        "反例": 0,
+        "无关": 4,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "tokens": [
+        742,
+        67
+      ],
+      "ms": 3725,
+      "supplement": [],
+      "local_gap": false,
+      "extra_refs": 0,
+      "errors": [],
+      "qid": "E1",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "kind": "遮罩编辑",
+      "first_count": 8,
+      "counts": [
+        [
+          "Krita AI Diffusion",
+          850,
+          831,
+          62
+        ],
+        [
+          "ComfyUI",
+          4568,
+          4379,
+          75
+        ]
+      ],
+      "checks": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "passed": false,
+      "summary": "判读或补查未完成。待核问题：遮罩编辑或局部重绘实际失败、结果异常。Krita AI Diffusion 有 3 条支持、0 条反例；ComfyUI 缺少直接证据。",
+      "test": "固定输入图与遮罩，记录重绘是否中断和选区外变化。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 5418,
+        "可检索": 5210,
+        "初步命中": 137,
+        "首轮来源": 15,
+        "候选材料": 12,
+        "送审材料": 12,
+        "有效判读": 5,
+        "支持": 3,
+        "反例": 0,
+        "无关": 0,
+        "信息不足": 2,
+        "未判": 7,
+        "报告引用": 3,
+        "模型请求": 2
+      },
+      "tokens": [
+        1424,
+        160
+      ],
+      "ms": 5300,
+      "supplement": [
+        1,
+        1,
+        "样本不足"
+      ],
+      "local_gap": true,
+      "extra_refs": 3,
+      "errors": [],
+      "qid": "E2",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "hy4-flash",
+      "kind": "遮罩编辑",
+      "first_count": 8,
+      "counts": [
+        [
+          "Krita AI Diffusion",
+          850,
+          831,
+          62
+        ],
+        [
+          "ComfyUI",
+          4568,
+          4379,
+          75
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：遮罩编辑或局部重绘实际失败、结果异常。Krita AI Diffusion 有 1 条支持、0 条反例；ComfyUI 有 5 条支持、0 条反例。",
+      "test": "固定输入图与遮罩，记录重绘是否中断和选区外变化。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 5418,
+        "可检索": 5210,
+        "初步命中": 137,
+        "首轮来源": 15,
+        "候选材料": 8,
+        "送审材料": 8,
+        "有效判读": 8,
+        "支持": 6,
+        "反例": 0,
+        "无关": 0,
+        "信息不足": 2,
+        "未判": 0,
+        "报告引用": 6,
+        "模型请求": 1
+      },
+      "tokens": [
+        860,
+        66
+      ],
+      "ms": 1764,
+      "supplement": [],
+      "local_gap": false,
+      "extra_refs": 0,
+      "errors": [],
+      "qid": "E2",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "hy4-flash",
+      "kind": "提示词",
+      "first_count": 5,
+      "counts": [
+        [
+          "InvokeAI",
+          1705,
+          1649,
+          26
+        ],
+        [
+          "Stable Diffusion WebUI",
+          2460,
+          2361,
+          91
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：提示词复用或提示词控制实际受阻。InvokeAI 有 1 条支持、1 条反例，需分场景验证；Stable Diffusion WebUI 有 3 条支持、0 条反例。",
+      "test": "固定模型与种子，保存并重开提示词，核对文本和权重是否一致。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4165,
+        "可检索": 4010,
+        "初步命中": 117,
+        "首轮来源": 7,
+        "候选材料": 9,
+        "送审材料": 9,
+        "有效判读": 9,
+        "支持": 4,
+        "反例": 1,
+        "无关": 1,
+        "信息不足": 3,
+        "未判": 0,
+        "报告引用": 5,
+        "模型请求": 2
+      },
+      "tokens": [
+        1183,
+        83
+      ],
+      "ms": 2539,
+      "supplement": [
+        2,
+        1,
+        "样本不足"
+      ],
+      "local_gap": true,
+      "extra_refs": 3,
+      "errors": [],
+      "qid": "E3",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "kind": "提示词",
+      "first_count": 5,
+      "counts": [
+        [
+          "InvokeAI",
+          1705,
+          1649,
+          26
+        ],
+        [
+          "Stable Diffusion WebUI",
+          2460,
+          2361,
+          91
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：提示词复用或提示词控制实际受阻。InvokeAI 有 1 条支持、0 条反例；Stable Diffusion WebUI 有 2 条支持、0 条反例。",
+      "test": "固定模型与种子，保存并重开提示词，核对文本和权重是否一致。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4165,
+        "可检索": 4010,
+        "初步命中": 117,
+        "首轮来源": 7,
+        "候选材料": 9,
+        "送审材料": 9,
+        "有效判读": 9,
+        "支持": 3,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 4,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 2
+      },
+      "tokens": [
+        1180,
+        90
+      ],
+      "ms": 5420,
+      "supplement": [
+        2,
+        1,
+        "样本不足"
+      ],
+      "local_gap": true,
+      "extra_refs": 2,
+      "errors": [],
+      "qid": "E3",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "kind": "生成质量",
+      "first_count": 5,
+      "counts": [
+        [
+          "Fooocus",
+          478,
+          451,
+          3
+        ],
+        [
+          "ComfyUI",
+          3620,
+          3492,
+          37
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：生成结果失真、模糊或出现伪影。Fooocus 缺少直接证据；ComfyUI 有 3 条支持、0 条反例。",
+      "test": "固定模型与种子，对照原始输出与后处理结果，复核模糊或伪影。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4098,
+        "可检索": 3943,
+        "初步命中": 40,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 3,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 1,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "tokens": [
+        621,
+        53
+      ],
+      "ms": 3333,
+      "supplement": [
+        1,
+        1,
+        "样本不足"
+      ],
+      "local_gap": true,
+      "extra_refs": 0,
+      "errors": [],
+      "qid": "E4",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    },
+    {
+      "model": "hy4-flash",
+      "kind": "生成质量",
+      "first_count": 5,
+      "counts": [
+        [
+          "Fooocus",
+          478,
+          451,
+          3
+        ],
+        [
+          "ComfyUI",
+          3620,
+          3492,
+          37
+        ]
+      ],
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "summary": "待核问题：生成结果失真、模糊或出现伪影。Fooocus 缺少直接证据；ComfyUI 有 3 条支持、0 条反例。",
+      "test": "固定模型与种子，对照原始输出与后处理结果，复核模糊或伪影。",
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 4098,
+        "可检索": 3943,
+        "初步命中": 40,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 3,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 1,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "tokens": [
+        601,
+        45
+      ],
+      "ms": 1653,
+      "supplement": [
+        1,
+        1,
+        "样本不足"
+      ],
+      "local_gap": true,
+      "extra_refs": 0,
+      "errors": [],
+      "qid": "E4",
+      "protocol": "323630b4753efd1cb416130727e64c334d979e6f5b19cda4bf16294919cd0b0e"
+    }
+  ]
+}

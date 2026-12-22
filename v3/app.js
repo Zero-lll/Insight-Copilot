@@ -87,7 +87,10 @@ if(V3.cloud){
    }
    if(state.ai&&aiMode.options.length===1){
     aiMode.add(new Option('混元 · 动态调度','agent'))
-    if(state.deepseek)aiMode.add(new Option('DeepSeek · 动态调度','deepseek'))
+    if(state.deepseek){
+     aiMode.add(new Option('DeepSeek · 动态调度','deepseek'))
+     aiMode.add(new Option('DeepSeek · 核验证据','dsverify'))
+    }
     for(const [name,val] of [['混元 · 标准研究','standard'],['混元 · 深度研究','deep'],['混元 · 核验证据','verify']])aiMode.add(new Option(name,val))
    }
    info.textContent=state.ai?'选择「动态调度」体验智能选工具。AI 研究共享每天 5 次限额，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
@@ -101,7 +104,7 @@ if(V3.cloud){
   if(aiMode.value==='deepseek')info.textContent='DeepSeek 仅接收匿名汇总数字与工具类别。原帖和提问不会发送给 CloseAI。'
   else if(aiMode.value==='off')info.textContent='基础研究使用统计与检索，不调用生成模型。'
   else if(aiMode.value==='agent')info.textContent='混元按汇总数据选择工具，单一操作由程序直接执行。'
-  else if(aiMode.value==='verify')info.textContent='核验遮罩、创作效率、提示词或画质障碍。仅依据片段，请回到原帖核实。'
+  else if(['verify','dsverify'].includes(aiMode.value))info.textContent=(aiMode.value==='dsverify'?'DeepSeek 经 CloseAI':'混元')+'判读已筛查的短片段，按需补查一次。请选择遮罩编辑、创作效率、提示词或生成质量中的一个主题。'
   else info.textContent='使用筛查后的反馈片段，AI 研究共享每天 5 次限额。请勿输入个人信息。'
  }
  checkService()
@@ -302,6 +305,10 @@ article=r=>{
  }
  add(box,'b',a.grade+'　'+a.advice)
  if(r.plan?.version?.startsWith('IC-S35'))add(box,'p','仅检验一个具体障碍。支持与反例均为模型原始判断，未通过人工核验。图表仍按规则统计。')
+ if(r.verification45){
+   const v=r.verification45
+   add(box,'p',v.provider+' · '+v.rounds.map((x,i)=>(i?'补查':'首轮')+'判读 '+x.judged+'/'+x.selected+' 条，支持或反例 '+x.added+' 条'+(x.error?'（未完成）':'')).join('；'))
+ }
  if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型调度尝试 · '+r.dispatch.stop)
  if(r.dispatch?.selected_by?.length){
    const names={trend_analysis:'时间趋势',anomaly_detection:'异常检测',cross_analysis:'产品交叉分析',evidence_gap_check:'弱侧补查',counter_evidence_search:'反例检索',issue_status_check:'问题状态',version_comparison:'前后窗口',opportunity_extraction:'机会提炼'}

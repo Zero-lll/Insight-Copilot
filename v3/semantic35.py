@@ -2,7 +2,7 @@
 import json,re,time,unicodedata,copy
 from collections import Counter
 
-VERSION='IC-S35-1b'
+VERSION='IC-S45-1'
 TERMS={
  '创作效率':['queue stuck waiting pending','generation slow inference latency','normal speed no delay'],
  '遮罩编辑':['mask editor selection incorrect','inpaint failed crash error','inpaint works fine no problem'],
@@ -131,6 +131,10 @@ def study(db,r,kind,approved_question,claim,chat):
         # Never retry conflicting directions. Prioritize a product with no usable judgment.
         weak=[i for i,p in enumerate(ps,1) if not any(d['product']==p and v in ('S','C')
               for d,(_,v) in zip(docs,entry['rows']))]
+        # Independent of chip order when multiple products have no direct evidence.
+        samples=Counter(d['product'] for d in docs)
+        matched={row[0]:row[3] for row in r.get('audit',{}).get('rows',[]) if len(row)>3}
+        weak.sort(key=lambda i:(samples[ps[i-1]],matched.get(ps[i-1]) or 0,ps[i-1]))
         if weak and terms and (not entry['next'] or entry['next'][0] not in weak):
             entry['next']=[weak[0],entry['next'][1] if entry['next'] else 1,'样本不足']
             entry['local_gap']=True

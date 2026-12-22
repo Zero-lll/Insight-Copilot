@@ -55,9 +55,18 @@ def apply(db,base,kind,result,depth=2):
     r['activities']=['权限与片段筛查',path,'回查原文位置和产品范围']
     r['hosted']='混元片段核验 · '+('部分未完成' if failed else '样本观察')
     r['idea']='按失败环节和环境分别复现支持与反例，回查帖子讨论。' if refs else '扩大时间范围或调整子主题后再验证。'
-    r['test']='用相同任务核对版本、配置和复现步骤。'
+    checks={'创作效率':'固定硬件、图像尺寸与步数，分别记录排队时间和推理耗时',
+            '遮罩编辑':'固定输入图与遮罩，记录重绘是否中断和选区外变化',
+            '提示词':'固定模型与种子，保存并重开提示词，核对文本和权重是否一致',
+            '生成质量':'固定模型与种子，对照原始输出与后处理结果，复核模糊或伪影'}
+    weak=[p for p,c in per.items() if c['S']+c['C']<2]
+    r['test']=checks[kind]+'。'
+    r['parts'].append(['验证建议',r['test'],[]])
+    if weak:
+        r['parts'].append(['优先补证','、'.join(weak)+' 的直接材料不足两条，请扩大时间范围或回查原帖，不作产品排名。',[]])
+    r['limits']='仅限抽取的主帖片段，不作产品排名。'+r['limits']
     r['plan']=dict(version=result['version'],method='语义证据核验',steps=[],stop=path)
-    r['limits']='图表仅描述原数据库和规则命中，不代表本次片段判断。'+base['limits']
+    r['limits']='图表仅描述原数据库和规则命中，不代表本次片段判断。'+r['limits']
     a=r['audit']
     a['grade']='证据不足' if failed or any(c['S']+c['C']<2 for c in per.values()) else '样本观察'
     a['advice']='只引用明确支持或反例，主题命中和证据方向分开统计。'
