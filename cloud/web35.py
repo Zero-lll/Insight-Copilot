@@ -93,11 +93,23 @@ def enrich(base,kind,depth,chat,remaining):
     reader.analyze(draft,kind,base['ev'],depth,chat,[0,0],time.monotonic()+44,max_batches=remaining)
     stats=draft['semantic']
     if not stats['classified']:return False
-    offset=len(base['ev'])
-    base['ev'].extend(draft['ev'])
+    # Reuse a source across tools without renumbering existing citations.
+    positions={e['url']:i for i,e in enumerate(base['ev'])}
+    refs=[]
+    for e in draft['ev']:
+        if e['url'] in positions and base['ev'][positions[e['url']]]['product']!=e['product']:
+            return False
+    for e in draft['ev']:
+        i=positions.setdefault(e['url'],len(base['ev']))
+        if i==len(base['ev']):
+            base['ev'].append(e)
+        else:
+            old=base['ev'][i]
+            base['ev'][i]=dict(old,quote=old['quote']+' ｜ '+e['quote'])
+        refs.append(i)
     for title,body,ids in draft['parts']:
         if title not in ('研究范围','样本差异'):
-            base['parts'].append([title,body,[offset+i for i in ids]])
+            base['parts'].append([title,body,list(dict.fromkeys(refs[i] for i in ids))])
     base['semantic']=stats
     base['plots']=draft['plots']
     base['activities']=draft['activities']

@@ -45,3 +45,19 @@ with patch.object(w,'engine',fake),patch.object(w,'ready') as ready,patch.object
         assert '已保留' in result['hosted'] and chat.call_count==2
         assert [c.args[1] for c in budget.call_args_list]==['reserve','fallback']
 print('V4.6 automatic modes and shared two-call cap OK')
+
+# A dynamic tool and the semantic reader can both cite the same post.
+base=dict(ev=[dict(url='a',product='A',quote='original')],parts=[['first','',[0]]],
+          summary='',audit=dict(rows=[['A',1,1,1]],metrics={}))
+def overlap(draft,*args,**kwargs):
+    draft.update(ev=[dict(url=u,product='A',quote='review') for u in ('b','a')],
+                 semantic=dict(classified=2,failed=0,by_product={'A':2},groups={'A':{'x':2}},
+                               related=2,submitted=2,cached=0,off_topic=0,uncertain=0),
+                 parts=[['second','',[0,1]]],activities=[],plots=[],limits=[])
+with patch.object(w.reader,'analyze',side_effect=overlap):
+    assert w.enrich(base,'工作流','deep',None,1)
+assert [e['url'] for e in base['ev']]==['a','b']
+assert [p[2] for p in base['parts']]==[[0],[1,0]]
+assert base['audit']['metrics']['报告引用']==2
+assert all(q in base['ev'][0]['quote'] for q in ('original','review'))
+print('V4.6 overlapping evidence and citation remapping OK')
