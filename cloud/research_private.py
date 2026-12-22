@@ -2,12 +2,13 @@
 import json,hashlib,contextlib,sqlite3,re,threading,uuid,functools
 from pathlib import Path
 from backend.scope import Stop,safe,CUES
-import rag22, sources21
+import sources21
 from dual22 import agent
 
 BASE=Path(__file__).resolve().parent/'outputs/V2'
 REVIEWED='70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98'
 def init():
+    import rag22
     global notes,topics
     if sources21.versions()!=['v2'] or rag22.digest(sources21.dbpath('v2'))!=REVIEWED:raise RuntimeError('Snapshot integrity')
     if len(rag22.ids('v2'))!=24395:raise RuntimeError('Index mismatch')

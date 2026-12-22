@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "python": "3.13.9",
+  "local": {
+    "posts": 25238,
+    "disposition": {
+      "context_hold": 503,
+      "eligible": 24496,
+      "encoding_hold": 1,
+      "payload_hold": 68,
+      "privacy_hold": 42,
+      "quality_hold": 121,
+      "recovered_local": 7
+    },
+    "snapshot": "e25cbd674eebdb55d169afefbbe25c4ad20edd7eddbb247dcabc627bba56c4a3",
+    "version": "v2",
+    "policy": "e5-448-mean-unit-v1",
+    "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "index_sha": "74a76e2e9436aa2416acff38755d62f5e4d737f4c9520d6d50f16ef0fab862a8",
+    "metadata_sha": "813a23cbeabef3ad290bafa6e619b07485763020abda7611663e0d67525b57e3",
+    "indexed": 24430,
+    "chunks": 27880
+  },
+  "private006": {
+    "posts": 25238,
+    "disposition": {
+      "eligible": 24395
+    },
+    "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+    "version": "v2",
+    "policy": "e5-448-mean-unit-v1",
+    "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "index_sha": "ec40089a3ec9797cf9331b976e1fa6ee5e3b28d335ed19b52d9ea78d4da722b1",
+    "metadata_sha": "3dbe44c02e983d8a0497979c1796b5378d9069765818f57561a8653d8275ea4f",
+    "indexed": 24395,
+    "chunks": 27756
+  },
+  "only_local": 35,
+  "failed": 0,
+  "skipped": 0
+}

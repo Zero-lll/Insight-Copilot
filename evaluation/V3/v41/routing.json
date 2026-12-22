@@ -1,0 +1,888 @@
+{
+  "date": "2026-12-22",
+  "python": "3.13.9",
+  "os": "win32",
+  "version": "synthetic-41",
+  "fixture_sha": "894d3ec0bef406f2501bc8d5b311daa948a59454fb4f41204d4ac2f33775a3ab",
+  "window": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "model": null,
+  "requests": 0,
+  "skipped": 0,
+  "arms": {
+    "fixed": {
+      "rows": [
+        {
+          "case": "count",
+          "question": "主帖数量",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [],
+          "tools": [
+            "sql_count"
+          ],
+          "ms": 6.644,
+          "evidence": [],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "数据库精确统计",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "pair",
+          "question": "对比工作流子主题差异",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 4.356,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "period",
+          "question": "分析工作流更新前后差异，以2025-07-01为界",
+          "products": [
+            "InvokeAI"
+          ],
+          "required": [
+            "version_comparison"
+          ],
+          "tools": [
+            "version_comparison",
+            "issue_status_check"
+          ],
+          "ms": 4.56,
+          "evidence": [
+            4,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 2
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "thin",
+          "question": "对比模型配置子主题差异，补查弱侧、反例和状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 9.872,
+          "evidence": [
+            10
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": false,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "normal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 3.728,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": false,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "repeat",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 4.545,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": false,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "illegal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 4.325,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": false,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "budget",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "issue_status_check"
+          ],
+          "ms": 3.436,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": false,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        }
+      ],
+      "n": 8,
+      "passed": 3,
+      "failed": 5,
+      "tools": 21,
+      "simulated": 0,
+      "fallback": 0,
+      "natural_contracts": 3,
+      "natural_n": 5,
+      "steps_per_contract": 7.0,
+      "p95_ms": 9.872,
+      "quality": null
+    },
+    "route": {
+      "rows": [
+        {
+          "case": "count",
+          "question": "主帖数量",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [],
+          "tools": [
+            "sql_count"
+          ],
+          "ms": 4.784,
+          "evidence": [],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "数据库精确统计",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "pair",
+          "question": "对比工作流子主题差异",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis"
+          ],
+          "tools": [
+            "cross_analysis"
+          ],
+          "ms": 9.451,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "period",
+          "question": "分析工作流更新前后差异，以2025-07-01为界",
+          "products": [
+            "InvokeAI"
+          ],
+          "required": [
+            "version_comparison"
+          ],
+          "tools": [
+            "version_comparison"
+          ],
+          "ms": 3.832,
+          "evidence": [
+            4,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 2
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "thin",
+          "question": "对比模型配置子主题差异，补查弱侧、反例和状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 8.317,
+          "evidence": [
+            10
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "normal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 6.685,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "repeat",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 4.699,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "illegal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 5.383,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "budget",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 7.241,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        }
+      ],
+      "n": 8,
+      "passed": 8,
+      "failed": 0,
+      "tools": 24,
+      "simulated": 0,
+      "fallback": 0,
+      "natural_contracts": 5,
+      "natural_n": 5,
+      "steps_per_contract": 3.0,
+      "p95_ms": 9.451,
+      "quality": null
+    },
+    "mock": {
+      "rows": [
+        {
+          "case": "count",
+          "question": "主帖数量",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [],
+          "tools": [
+            "sql_count"
+          ],
+          "ms": 4.3,
+          "evidence": [],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "数据库精确统计",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "pair",
+          "question": "对比工作流子主题差异",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis"
+          ],
+          "tools": [
+            "cross_analysis"
+          ],
+          "ms": 3.715,
+          "evidence": [
+            4,
+            1,
+            9,
+            7
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "period",
+          "question": "分析工作流更新前后差异，以2025-07-01为界",
+          "products": [
+            "InvokeAI"
+          ],
+          "required": [
+            "version_comparison"
+          ],
+          "tools": [
+            "version_comparison"
+          ],
+          "ms": 6.029,
+          "evidence": [
+            4,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 2
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 0
+        },
+        {
+          "case": "thin",
+          "question": "对比模型配置子主题差异，补查弱侧、反例和状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "evidence_gap_check",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "evidence_gap_check",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 6.836,
+          "evidence": [
+            10
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "证据不足",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 1
+        },
+        {
+          "case": "normal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "opportunity_extraction",
+            "counter_evidence_search",
+            "issue_status_check"
+          ],
+          "ms": 5.9,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": false,
+          "error": null,
+          "simulated": 1
+        },
+        {
+          "case": "repeat",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 5.155,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": true,
+          "error": "ValueError",
+          "simulated": 1
+        },
+        {
+          "case": "illegal",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 4.272,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": true,
+          "error": "ValueError",
+          "simulated": 1
+        },
+        {
+          "case": "budget",
+          "question": "对比工作流子主题差异，核查反例、状态并提出建议",
+          "products": [
+            "InvokeAI",
+            "ComfyUI"
+          ],
+          "required": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "issue_status_check",
+            "opportunity_extraction"
+          ],
+          "tools": [
+            "cross_analysis",
+            "counter_evidence_search",
+            "opportunity_extraction",
+            "issue_status_check"
+          ],
+          "ms": 4.717,
+          "evidence": [
+            4,
+            1,
+            9,
+            7,
+            3
+          ],
+          "scope": {
+            "InvokeAI": 6,
+            "ComfyUI": 6
+          },
+          "grade": "规则命中线索",
+          "valid": true,
+          "facts": true,
+          "contract": true,
+          "fallback": true,
+          "error": "TimeoutError",
+          "simulated": 1
+        }
+      ],
+      "n": 8,
+      "passed": 8,
+      "failed": 0,
+      "tools": 24,
+      "simulated": 5,
+      "fallback": 3,
+      "natural_contracts": 5,
+      "natural_n": 5,
+      "steps_per_contract": 3.0,
+      "p95_ms": 6.836,
+      "quality": null
+    }
+  }
+}

@@ -68,7 +68,8 @@ def study(payload,docs,prompt,lookup,chat):
             try:
                 i,j,c=ev.check([row],pool,'SCU')[0]
                 votes.setdefault(i,set()).add((j,c))
-            except (ValueError,IndexError):continue
+            except (ValueError,IndexError):
+                result['issues'].append('非法证据行')
         valid={i:next(iter(v)) for i,v in votes.items() if len(v)==1}
         result['unjudged']=[i for i in range(1,len(pool)+1) if i not in valid]
         result['verified']=[[i,j,c] for i,(j,c) in valid.items() if c!='U']

@@ -1,0 +1,210 @@
+{
+  "version": "pool41-synthetic",
+  "questions": 4,
+  "k": 5,
+  "failed": 0,
+  "skipped": 0,
+  "timing": "fixed synthetic input, not benchmark",
+  "arms": {
+    "literal": {
+      "n": 4,
+      "mean_ms": 2.5,
+      "p95_ms": 4,
+      "returned": 3,
+      "quality": {
+        "hit5": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        },
+        "precision5": {
+          "n": 1,
+          "sum": 0.2,
+          "mean": 0.2
+        },
+        "recall_pool5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "mrr5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "ndcg5": {
+          "n": 2,
+          "sum": 1.4437016069115602,
+          "mean": 0.7218508034557801
+        },
+        "false_alarm": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        }
+      },
+      "partial_only": 1,
+      "empty_pool": 1
+    },
+    "R0": {
+      "n": 4,
+      "mean_ms": 2.5,
+      "p95_ms": 4,
+      "returned": 3,
+      "quality": {
+        "hit5": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        },
+        "precision5": {
+          "n": 1,
+          "sum": 0.2,
+          "mean": 0.2
+        },
+        "recall_pool5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "mrr5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "ndcg5": {
+          "n": 2,
+          "sum": 1.4437016069115602,
+          "mean": 0.7218508034557801
+        },
+        "false_alarm": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        }
+      },
+      "partial_only": 1,
+      "empty_pool": 1
+    },
+    "R1": {
+      "n": 4,
+      "mean_ms": 2.5,
+      "p95_ms": 4,
+      "returned": 3,
+      "quality": {
+        "hit5": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        },
+        "precision5": {
+          "n": 1,
+          "sum": 0.2,
+          "mean": 0.2
+        },
+        "recall_pool5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "mrr5": {
+          "n": 1,
+          "sum": 1.0,
+          "mean": 1.0
+        },
+        "ndcg5": {
+          "n": 2,
+          "sum": 1.5562983930884395,
+          "mean": 0.7781491965442198
+        },
+        "false_alarm": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        }
+      },
+      "partial_only": 1,
+      "empty_pool": 1
+    },
+    "R2": {
+      "n": 4,
+      "mean_ms": 2.5,
+      "p95_ms": 4,
+      "returned": 3,
+      "quality": {
+        "hit5": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        },
+        "precision5": {
+          "n": 1,
+          "sum": 0.2,
+          "mean": 0.2
+        },
+        "recall_pool5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "mrr5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "ndcg5": {
+          "n": 2,
+          "sum": 1.4437016069115602,
+          "mean": 0.7218508034557801
+        },
+        "false_alarm": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        }
+      },
+      "partial_only": 1,
+      "empty_pool": 1
+    },
+    "R3": {
+      "n": 4,
+      "mean_ms": 2.5,
+      "p95_ms": 4,
+      "returned": 3,
+      "quality": {
+        "hit5": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        },
+        "precision5": {
+          "n": 1,
+          "sum": 0.2,
+          "mean": 0.2
+        },
+        "recall_pool5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "mrr5": {
+          "n": 1,
+          "sum": 0.5,
+          "mean": 0.5
+        },
+        "ndcg5": {
+          "n": 2,
+          "sum": 1.4437016069115602,
+          "mean": 0.7218508034557801
+        },
+        "false_alarm": {
+          "n": 1,
+          "sum": 1,
+          "mean": 1
+        }
+      },
+      "partial_only": 1,
+      "empty_pool": 1
+    }
+  }
+}

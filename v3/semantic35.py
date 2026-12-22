@@ -47,7 +47,10 @@ def fetch(db,scope,kind,product,url,number):
 def initial(db,r,kind):
     seen=set()
     docs=[]
-    for e in r['ev'][:8]:
+    # Interleave products without changing the total eight-document budget.
+    groups=[[e for e in r['ev'] if e['product']==p] for p in r['scope']['products']]
+    for e in [g[i] for i in range(max(map(len,groups),default=0)) for g in groups if i<len(g)]:
+        if len(docs)==8:break
         d=fetch(db,r['scope'],kind,e['product'],e['url'],e['number'])
         if d and d['url'] not in seen:
             seen.add(d['url'])
@@ -93,6 +96,10 @@ def extra(db,r,kind,decision):
         if len(docs)==4:break
     return docs
 
+def request_rows(chat,usage,payload,docs,ps,terms):
+    messages=[dict(role='system',content=PROMPT),dict(role='user',content=json.dumps(payload,ensure_ascii=False))]
+    return parse(chat(messages,usage)['content'],docs,ps,terms)
+
 def study(db,r,kind,approved_question,claim,chat):
     ps=r['scope']['products']
     usage=[0,0]
@@ -111,8 +118,7 @@ def study(db,r,kind,approved_question,claim,chat):
         try:
             if t-start>35 or sum(usage)>4500:raise TimeoutError()
             entry['sent']=True
-            msg=chat([dict(role='system',content=PROMPT),dict(role='user',content=json.dumps(payload,ensure_ascii=False))],usage)
-            entry['rows'],entry['next']=parse(msg['content'],docs,ps,terms)
+            entry['rows'],entry['next']=request_rows(chat,usage,payload,docs,ps,terms)
             entry['invalid_rows']=sum(v=='?' for _,v in entry['rows'])
             if docs and entry['invalid_rows']==len(docs):entry['error']='NoValidRows'
         except Exception as ex:
@@ -121,7 +127,14 @@ def study(db,r,kind,approved_question,claim,chat):
         finally:
             entry['usage']=[v-u for v,u in zip(usage,before)]
             entry['ms']=round(1000*(time.monotonic()-t))
-        if step or not entry['next']:break
+        if step:break
+        # Never retry conflicting directions. Prioritize a product with no usable judgment.
+        weak=[i for i,p in enumerate(ps,1) if not any(d['product']==p and v in ('S','C')
+              for d,(_,v) in zip(docs,entry['rows']))]
+        if weak and terms and (not entry['next'] or entry['next'][0] not in weak):
+            entry['next']=[weak[0],entry['next'][1] if entry['next'] else 1,'样本不足']
+            entry['local_gap']=True
+        if not entry['next']:break
         try:docs=extra(db,r,kind,entry['next'])
         except Exception as ex:
             entry['retrieval_error']=type(ex).__name__

@@ -1,0 +1,630 @@
+{
+  "q": "对比工作流子主题差异，核查反例、状态并提出建议",
+  "title": "对比工作流子主题差异，核查反例、状态并提出建议",
+  "scope": {
+    "products": [
+      "InvokeAI",
+      "ComfyUI"
+    ],
+    "layer": "L1",
+    "topics": [
+      "工作流"
+    ],
+    "keyword": "",
+    "from": "2025-01-01",
+    "to": "2025-12-31",
+    "version": "synthetic-41",
+    "sources": [
+      "ic-fixture/InvokeAI",
+      "ic-fixture/ComfyUI"
+    ]
+  },
+  "counts": {
+    "InvokeAI": 6,
+    "ComfyUI": 6
+  },
+  "ev": [
+    {
+      "product": "InvokeAI",
+      "number": 1,
+      "url": "/fixture/ic-fixture/InvokeAI/issues/1",
+      "day": "2025-01-01",
+      "label": "InvokeAI · 支持",
+      "quote": "工作流保存失败，重启后无法恢复。",
+      "quality": "合成片段 · 方向待复核"
+    },
+    {
+      "product": "InvokeAI",
+      "number": 2,
+      "url": "/fixture/ic-fixture/InvokeAI/issues/2",
+      "day": "2025-03-20",
+      "label": "InvokeAI · 反例",
+      "quote": "工作流保存后可以恢复，重新打开也正常。",
+      "quality": "合成片段 · 方向待复核"
+    },
+    {
+      "product": "InvokeAI",
+      "number": 4,
+      "url": "/fixture/ic-fixture/InvokeAI/issues/4",
+      "day": "2025-07-01",
+      "label": "InvokeAI · 支持",
+      "quote": "工作流保存时闪退，节点未保存。",
+      "quality": "合成片段 · 方向待复核"
+    },
+    {
+      "product": "ComfyUI",
+      "number": 7,
+      "url": "/fixture/ic-fixture/ComfyUI/issues/7",
+      "day": "2025-04-01",
+      "label": "ComfyUI · 支持",
+      "quote": "工作流恢复失败，但保存按钮可见。",
+      "quality": "合成片段 · 方向待复核"
+    },
+    {
+      "product": "ComfyUI",
+      "number": 8,
+      "url": "/fixture/ic-fixture/ComfyUI/issues/8",
+      "day": "2025-06-30",
+      "label": "ComfyUI · 反例",
+      "quote": "保存工作流后恢复正常。",
+      "quality": "合成片段 · 方向待复核"
+    }
+  ],
+  "parts": [
+    [
+      "核验主张",
+      "实际保存工作流时失败，或保存后重新打开无法恢复。仅导入和复用参数问题不计。",
+      []
+    ],
+    [
+      "InvokeAI · 支持",
+      "工作流保存失败，重启后无法恢复。",
+      [
+        0
+      ]
+    ],
+    [
+      "InvokeAI · 反例",
+      "工作流保存后可以恢复，重新打开也正常。",
+      [
+        1
+      ]
+    ],
+    [
+      "InvokeAI · 支持",
+      "工作流保存时闪退，节点未保存。",
+      [
+        2
+      ]
+    ],
+    [
+      "ComfyUI · 支持",
+      "工作流恢复失败，但保存按钮可见。",
+      [
+        3
+      ]
+    ],
+    [
+      "ComfyUI · 反例",
+      "保存工作流后恢复正常。",
+      [
+        4
+      ]
+    ]
+  ],
+  "chart": {
+    "rows": [
+      {
+        "label": "保存与复用",
+        "product": "InvokeAI",
+        "value": 4,
+        "details": []
+      },
+      {
+        "label": "保存与复用",
+        "product": "ComfyUI",
+        "value": 4,
+        "details": []
+      },
+      {
+        "label": "恢复与丢失",
+        "product": "InvokeAI",
+        "value": 2,
+        "details": []
+      },
+      {
+        "label": "恢复与丢失",
+        "product": "ComfyUI",
+        "value": 4,
+        "details": []
+      }
+    ],
+    "analysis": "facets",
+    "title": "工作流 · 相关主帖数",
+    "allowed": [
+      "bar",
+      "heatmap",
+      "table"
+    ],
+    "kind": "bar",
+    "version": "v2",
+    "dataset_id": "72bf897ed763aea1543f6a219f1c46b74f2785a8d8acedc07f6ee28f6789c604",
+    "filters": {
+      "products": [
+        "InvokeAI",
+        "ComfyUI"
+      ],
+      "layer": "L1",
+      "topics": [
+        "工作流"
+      ],
+      "keyword": "",
+      "from": "2025-01-01",
+      "to": "2025-12-31",
+      "version": "synthetic-41",
+      "sources": [
+        "ic-fixture/InvokeAI",
+        "ic-fixture/ComfyUI"
+      ]
+    },
+    "sources": [
+      "ic-fixture/InvokeAI",
+      "ic-fixture/ComfyUI"
+    ],
+    "aggregation": "分主题去重主帖",
+    "denominator": 11,
+    "represented": 8,
+    "source": "合成主帖",
+    "limits": [
+      "按同段关键词匹配，主帖按主题去重，可跨主题。命中不代表故障或用户占比，未命中不代表没有问题。"
+    ]
+  },
+  "plots": [
+    {
+      "rows": [
+        {
+          "product": "InvokeAI",
+          "label": "合计",
+          "value": 6,
+          "details": []
+        },
+        {
+          "product": "ComfyUI",
+          "label": "合计",
+          "value": 6,
+          "details": []
+        }
+      ],
+      "analysis": "volume",
+      "title": "产品主帖数量",
+      "allowed": [
+        "bar",
+        "heatmap",
+        "table"
+      ],
+      "kind": "bar",
+      "version": "v2",
+      "dataset_id": "72a38e3e9fd284b7957a83e2d53e7f4c9f6a0f53e9aafefd4cd5846414737b56",
+      "filters": {
+        "products": [
+          "InvokeAI",
+          "ComfyUI"
+        ],
+        "layer": "L1",
+        "topics": [
+          "工作流"
+        ],
+        "keyword": "",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "version": "synthetic-41",
+        "sources": [
+          "ic-fixture/InvokeAI",
+          "ic-fixture/ComfyUI"
+        ]
+      },
+      "sources": [
+        "ic-fixture/InvokeAI",
+        "ic-fixture/ComfyUI"
+      ],
+      "aggregation": "按产品和创建日期汇总",
+      "denominator": 12,
+      "represented": 12,
+      "source": "合成主帖",
+      "limits": [
+        "全范围统计，非检索命中数。首尾年度可能不完整，空白表示无记录。"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "product": "InvokeAI",
+          "label": "2025",
+          "value": 6,
+          "details": []
+        },
+        {
+          "product": "ComfyUI",
+          "label": "2025",
+          "value": 6,
+          "details": []
+        }
+      ],
+      "analysis": "trend",
+      "title": "年度主帖数量",
+      "allowed": [
+        "bar",
+        "heatmap",
+        "table",
+        "line"
+      ],
+      "kind": "bar",
+      "version": "v2",
+      "dataset_id": "db87a85ab82f6d9f12ee2b619aea7daae22ba584e4a60b5342dc5d358a9bd4e9",
+      "filters": {
+        "products": [
+          "InvokeAI",
+          "ComfyUI"
+        ],
+        "layer": "L1",
+        "topics": [
+          "工作流"
+        ],
+        "keyword": "",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "version": "synthetic-41",
+        "sources": [
+          "ic-fixture/InvokeAI",
+          "ic-fixture/ComfyUI"
+        ]
+      },
+      "sources": [
+        "ic-fixture/InvokeAI",
+        "ic-fixture/ComfyUI"
+      ],
+      "aggregation": "按产品和创建日期汇总",
+      "denominator": 12,
+      "represented": 12,
+      "source": "合成主帖",
+      "limits": [
+        "全范围统计，非检索命中数。首尾年度可能不完整，空白表示无记录。"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "label": "保存与复用",
+          "product": "InvokeAI",
+          "value": 4,
+          "details": []
+        },
+        {
+          "label": "保存与复用",
+          "product": "ComfyUI",
+          "value": 4,
+          "details": []
+        },
+        {
+          "label": "恢复与丢失",
+          "product": "InvokeAI",
+          "value": 2,
+          "details": []
+        },
+        {
+          "label": "恢复与丢失",
+          "product": "ComfyUI",
+          "value": 4,
+          "details": []
+        }
+      ],
+      "analysis": "facets",
+      "title": "工作流 · 相关主帖数",
+      "allowed": [
+        "bar",
+        "heatmap",
+        "table"
+      ],
+      "kind": "bar",
+      "version": "v2",
+      "dataset_id": "72bf897ed763aea1543f6a219f1c46b74f2785a8d8acedc07f6ee28f6789c604",
+      "filters": {
+        "products": [
+          "InvokeAI",
+          "ComfyUI"
+        ],
+        "layer": "L1",
+        "topics": [
+          "工作流"
+        ],
+        "keyword": "",
+        "from": "2025-01-01",
+        "to": "2025-12-31",
+        "version": "synthetic-41",
+        "sources": [
+          "ic-fixture/InvokeAI",
+          "ic-fixture/ComfyUI"
+        ]
+      },
+      "sources": [
+        "ic-fixture/InvokeAI",
+        "ic-fixture/ComfyUI"
+      ],
+      "aggregation": "分主题去重主帖",
+      "denominator": 11,
+      "represented": 8,
+      "source": "合成主帖",
+      "limits": [
+        "按同段关键词匹配，主帖按主题去重，可跨主题。命中不代表故障或用户占比，未命中不代表没有问题。"
+      ]
+    }
+  ],
+  "summary": "DeepSeek 样例判读 · InvokeAI 支持 2 条，反例 1 条；ComfyUI 支持 1 条，反例 1 条。仅针对保存与恢复，不能给产品排名。",
+  "activities": [
+    "确认研究范围 · 完成 · 25 ms",
+    "SQL 核对分母 · 完成 · 1 ms",
+    "核对主题与产品交叉分布 · 完成 · 2 ms",
+    "本地 · 比较产品间的子主题分布和各侧分母",
+    "DeepSeek · 检索反例、修复或其他解释。若研究异常",
+    "本地 · 根据已核材料形成产品机会和下一步验证建议",
+    "本地 · 核查来源的关闭状态和维护者回复线索",
+    "目标已完成",
+    "校验范围与引文 · 完成 · 0 ms",
+    "完成范围内检查",
+    "analysis-review · 3.6.0",
+    "competitor-analysis · 3.6.0",
+    "核对合成帖号、行号与方向"
+  ],
+  "limits": "合成样例，不代表真实产品。仅定位可能相关的原帖，尚未验证语义或当前版本。 按同段关键词匹配，主帖按主题去重，可跨主题。命中不代表故障或用户占比，未命中不代表没有问题。 规则线索仅用于定位，不能代替原帖。 关闭不等于修复；主帖、问题和账号不能互换。",
+  "test": "按相同插件与版本验证保存、关闭、重新打开。",
+  "hosted": "合成题实测回放 · DeepSeek V4.1 Flash · 工具调度与片段判读",
+  "plan": {
+    "method": "综合研究",
+    "steps": [
+      [
+        "确认研究范围",
+        "完成",
+        25
+      ],
+      [
+        "SQL 核对分母",
+        "完成",
+        1
+      ],
+      [
+        "核对主题与产品交叉分布",
+        "完成",
+        2
+      ],
+      [
+        "校验范围与引文",
+        "完成",
+        0
+      ]
+    ],
+    "version": "V3.3",
+    "stop": "完成范围内检查"
+  },
+  "profile": {
+    "InvokeAI": {
+      "searchable": 5,
+      "matched": 4,
+      "topics": {
+        "保存与复用": 4,
+        "恢复与丢失": 2
+      }
+    },
+    "ComfyUI": {
+      "searchable": 6,
+      "matched": 4,
+      "topics": {
+        "保存与复用": 4,
+        "恢复与丢失": 4
+      }
+    }
+  },
+  "tables": [
+    [
+      "共同子主题",
+      [
+        "子主题",
+        "产品",
+        "命中",
+        "可检索",
+        "提及率 %",
+        "首款减本款 · 百分点"
+      ],
+      [
+        [
+          "保存与复用",
+          "InvokeAI",
+          4,
+          5,
+          80.0,
+          null
+        ],
+        [
+          "保存与复用",
+          "ComfyUI",
+          4,
+          6,
+          66.67,
+          13.33
+        ],
+        [
+          "恢复与丢失",
+          "InvokeAI",
+          2,
+          5,
+          40.0,
+          null
+        ],
+        [
+          "恢复与丢失",
+          "ComfyUI",
+          4,
+          6,
+          66.67,
+          -26.67
+        ]
+      ]
+    ],
+    [
+      "产品与子主题 · 每帖可涉及多项",
+      [
+        "产品",
+        "子主题",
+        "命中",
+        "可检索"
+      ],
+      [
+        [
+          "InvokeAI",
+          "保存与复用",
+          4,
+          5
+        ],
+        [
+          "InvokeAI",
+          "恢复与丢失",
+          2,
+          5
+        ],
+        [
+          "ComfyUI",
+          "保存与复用",
+          4,
+          6
+        ],
+        [
+          "ComfyUI",
+          "恢复与丢失",
+          4,
+          6
+        ]
+      ]
+    ]
+  ],
+  "proposal": "先核对「保存与复用」的 8 条规则线索，再用同一创作任务比较有无引导时的完成率。",
+  "candidates": 8,
+  "audit": {
+    "grade": "合成样例观察",
+    "advice": "模型方向未经人工核验，规则命中与判读结果分别统计。",
+    "rows": [
+      [
+        "InvokeAI",
+        6,
+        5,
+        4,
+        4,
+        3,
+        3
+      ],
+      [
+        "ComfyUI",
+        6,
+        6,
+        4,
+        4,
+        2,
+        2
+      ]
+    ],
+    "metrics": {
+      "数据库主帖": 12,
+      "筛选记录": 12,
+      "可检索": 11,
+      "初步命中": 8,
+      "候选": 8,
+      "选入": 8,
+      "实际提交": 8,
+      "缓存": 0,
+      "有效判读": 8,
+      "相关": 5,
+      "无关": 2,
+      "不确定": 1,
+      "未完成": 0,
+      "报告引用": 5,
+      "AI 直接引用": 5
+    }
+  },
+  "analysis36": [
+    {
+      "name": "analysis-review",
+      "version": "3.6.0",
+      "tool": "audit"
+    },
+    {
+      "name": "competitor-analysis",
+      "version": "3.6.0",
+      "tool": "cross_analysis"
+    }
+  ],
+  "dispatch": {
+    "mode": "agent",
+    "tools": [
+      "cross_analysis",
+      "counter_evidence_search",
+      "opportunity_extraction",
+      "issue_status_check"
+    ],
+    "stop": "目标已完成",
+    "tokens": [
+      585,
+      126
+    ],
+    "calls": 1,
+    "error": null,
+    "selected_by": [
+      "本地",
+      "DeepSeek",
+      "本地",
+      "本地"
+    ],
+    "requested": [
+      "cross_analysis",
+      "counter_evidence_search",
+      "issue_status_check",
+      "opportunity_extraction"
+    ],
+    "review_tokens": [
+      595,
+      560
+    ]
+  },
+  "sampleReplay": true,
+  "run42": {
+    "date": "2026-12-22",
+    "model": "deepseek-v4.1-flash",
+    "calls": [
+      {
+        "kind": "planner",
+        "tokens": [
+          585,
+          126
+        ],
+        "ms": 4016
+      },
+      {
+        "kind": "review",
+        "tokens": [
+          595,
+          560
+        ],
+        "ms": 7609
+      }
+    ],
+    "estimate_cny": 0.0120272,
+    "actual_bill": null,
+    "predictions": {
+      "1": "S",
+      "2": "C",
+      "3": "U",
+      "4": "S",
+      "6": "N",
+      "7": "S",
+      "8": "C",
+      "9": "N"
+    }
+  }
+}

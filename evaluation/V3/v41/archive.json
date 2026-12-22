@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-22",
+  "python": "3.13.9",
+  "platform": "win32",
+  "tasks": {
+    "sha256": "b08b26fafc7852103d0d5f21bf23ee77ae5d5c4832c95a8f7bd6165a1ab8660c",
+    "split": {
+      "dev": 55,
+      "validation": 30,
+      "holdout": 35
+    },
+    "family_overlap": 0,
+    "exact_query_overlap": 0,
+    "holdout_inference": 0,
+    "metadata_only": true
+  },
+  "36": {
+    "old": {
+      "analysis": 1,
+      "conclusion": 1,
+      "evidence": 1,
+      "passed": 0,
+      "n": 8,
+      "failed": 8,
+      "skipped": 0,
+      "empty_success": [
+        "P2"
+      ]
+    },
+    "new": {
+      "analysis": 8,
+      "conclusion": 7,
+      "evidence": 2,
+      "passed": 2,
+      "n": 8,
+      "failed": 6,
+      "skipped": 0,
+      "empty_success": [
+        "C1",
+        "P2"
+      ]
+    }
+  },
+  "38": {
+    "v36": {
+      "numeric": 8,
+      "quality": 8,
+      "evidence": 5,
+      "passed": 5,
+      "n": 8,
+      "failed": 3,
+      "skipped": 0,
+      "empty_success": [
+        "T2",
+        "T4",
+        "T5",
+        "T8"
+      ]
+    },
+    "v37": {
+      "numeric": 8,
+      "quality": 6,
+      "evidence": 6,
+      "passed": 6,
+      "n": 8,
+      "failed": 2,
+      "skipped": 0,
+      "empty_success": [
+        "T4",
+        "T5",
+        "T7",
+        "T8"
+      ]
+    },
+    "v38": {
+      "numeric": 8,
+      "quality": 1,
+      "evidence": 7,
+      "passed": 1,
+      "n": 8,
+      "failed": 7,
+      "skipped": 0,
+      "empty_success": [
+        "T4",
+        "T5",
+        "T7",
+        "T8"
+      ]
+    }
+  },
+  "replay": {
+    "version": "HY38 frozen responses / guard41",
+    "sql_checked": true,
+    "rows": {
+      "T1": {
+        "known": 1,
+        "strict_empty": false,
+        "text_changed": true,
+        "refs_changed": true,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 1,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T2": {
+        "known": 1,
+        "strict_empty": false,
+        "text_changed": true,
+        "refs_changed": true,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 1,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T3": {
+        "known": 1,
+        "strict_empty": false,
+        "text_changed": true,
+        "refs_changed": true,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 1,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T4": {
+        "known": 0,
+        "strict_empty": true,
+        "text_changed": true,
+        "refs_changed": false,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 0,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T5": {
+        "known": 0,
+        "strict_empty": true,
+        "text_changed": false,
+        "refs_changed": false,
+        "validation_changed": false,
+        "fallback": true,
+        "proposed": 0,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T6": {
+        "known": 1,
+        "strict_empty": false,
+        "text_changed": true,
+        "refs_changed": false,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 1,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T7": {
+        "known": 0,
+        "strict_empty": true,
+        "text_changed": true,
+        "refs_changed": false,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 0,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      },
+      "T8": {
+        "known": 0,
+        "strict_empty": true,
+        "text_changed": true,
+        "refs_changed": false,
+        "validation_changed": true,
+        "fallback": true,
+        "proposed": 0,
+        "direct": 0,
+        "counts_preserved": true,
+        "quality": "未验证"
+      }
+    },
+    "skipped": 0,
+    "requests": 0,
+    "refusals": 0,
+    "strict_empty": 4,
+    "fallback": 8,
+    "passed": 0,
+    "not_passed": 8
+  }
+}

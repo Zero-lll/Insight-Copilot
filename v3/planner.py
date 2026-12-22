@@ -38,13 +38,15 @@ class Planner:
         prompt=dict(目标=goal,范围=scope,已完成=summary)
         tools=[dict(type='function',function=dict(name=k,description=v,parameters={'type':'object','properties':{}})) for k,v in options.items()]
         messages=[dict(role='system',content=PROMPT),dict(role='user',content=json.dumps(prompt,ensure_ascii=False))]
-        if len(self.calls)>=9 or self.usage[0]>20000 or self.usage[1]>1500 or time.monotonic()-self.start>84:raise TimeoutError()
+        if len(self.calls)>=9 or self.usage[0]>=20000 or self.usage[1]>=1500 or time.monotonic()-self.start>84:raise TimeoutError()
         log={'state':prompt,'options':list(options)}
         self.calls.append(log)
         t=time.monotonic()
         before=self.usage[:]
         try:
             msg=self.chat(messages,self.usage,tools)
+            if self.usage[0]>20000 or self.usage[1]>1500 or time.monotonic()-self.start>84:
+                raise TimeoutError('planner budget')
             call,=msg['tool_calls']
             fn=call['function']
             if fn['name'] not in options or json.loads(fn['arguments'] or '{}')!={}:raise ValueError()

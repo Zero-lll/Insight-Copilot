@@ -1,5 +1,5 @@
 """Read-only research methods on top of the existing validated report tables."""
-from datetime import date
+from datetime import date, timedelta
 from .strategy import anomaly_detection
 
 METHODS={
@@ -20,6 +20,10 @@ def method(r):
             before,after=[row for row in tables['更新前后'] if row[0]==p]
             _,lo,end,x,m=before
             _,start,hi,y,n=after
+            if lo>end or date.fromisoformat(end)+timedelta(days=1)!=date.fromisoformat(start):
+                raise ValueError('discontinuous windows')
+            if any(type(z)!=int or z<0 for z in (m,n)) or any(d and (type(v)!=int or not 0<=v<=d) for v,d in [(x,m),(y,n)]):
+                raise ValueError('counts')
             if (date.fromisoformat(end)-date.fromisoformat(lo))!=(date.fromisoformat(hi)-date.fromisoformat(start)):
                 raise ValueError('unequal windows')
             if not m or not n:

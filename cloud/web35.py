@@ -38,8 +38,10 @@ def judge(base,kind,client,network):
             try:return hy.chat(messages,counts)
             finally:usage[:]=counts
         result,trace=investigate(engine,base,kind,'核对'+kind+'障碍的支持证据及反例',CLAIMS[kind],metered)
-        if any(row.get('error') for row in trace['log']):return None
-        state='ok'
+        metrics=result['audit']['metrics']
+        if not metrics['有效判读']:return None
+        if not metrics['未判'] and not any(row.get('error') or row.get('retrieval_error') for row in trace['log']):
+            state='ok'
         return public_projection(result)
     except Exception:
         return None
@@ -49,12 +51,40 @@ def judge(base,kind,client,network):
             except Exception:pass
         hy.slots.release()
 
+def dynamic(req,client,network):
+    # No reservation for SQL, fixed methods or a single valid tool.
+    task=dict(job=str(uuid.uuid4()),visitor_hash=client,net_hash=network)
+    booked=False
+    state='fallback'
+    usage=[0,0]
+    def choose(messages,counts,tools):
+        nonlocal booked
+        if not booked:
+            if not hy.enabled() or not hy.slots.acquire(False):raise RuntimeError('unavailable')
+            try:
+                booked=hy.budget(task,'reserve',usage)
+                if not booked:raise RuntimeError('limit')
+            finally:
+                if not booked:hy.slots.release()
+        try:return hy.chat(messages,counts,tools)
+        finally:usage[:]=counts
+    try:
+        result=engine.run(req,arm='live',selector=(choose,'混元'))
+        if not result.get('dispatch',{}).get('error'):state='ok'
+        return result
+    finally:
+        if booked:
+            try:hy.budget(task,state,usage)
+            except Exception:pass
+            finally:hy.slots.release()
+
 def handle(req,client,network,preview):
     if not ready.wait(15):raise RuntimeError()
     mode=req.pop('model','off')
-    if mode not in ('off','standard','deep','verify'):raise ValueError()
+    if mode not in ('off','agent','standard','deep','verify'):raise ValueError()
     if set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
     if preview:return engine.run(req,arm='live',preview=True)
+    if mode=='agent':return dynamic(req,client,network)
     if mode in ('standard','deep') and not req.get('skill') and hy.enabled():
         engine.run(req,arm='live',preview=True)
         old=dict(req,ai=True,depth=mode)
@@ -71,3 +101,16 @@ def handle(req,client,network,preview):
         report['hosted']=('证据核验支持遮罩、效率、提示词与画质主题 · 已保留基础研究'
                          if mode=='verify' and kind not in TERMS else 'AI 未完成或不适用 · 已保留基础研究')
     return report
+
+def workspace(req,client,network,preview):
+    result=handle(req,client,network,preview)
+    if not preview and result.get('profile') and result.get('audit'):
+        from v3.review39 import attach
+        from v3.methods40 import method
+        try:
+            attach(result,engine)
+            if result.get('review39'):result['method40']=method(result)
+        except (KeyError,TypeError,ValueError,IndexError):
+            result.pop('review39',None)
+            result.setdefault('activities',[]).append('明细未通过核验，保留原报告')
+    return result

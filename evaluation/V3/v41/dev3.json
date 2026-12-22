@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-22",
+  "python": "3.13.9",
+  "config": {
+    "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+    "protocol": "b08b26fafc7852103d0d5f21bf23ee77ae5d5c4832c95a8f7bd6165a1ab8660c",
+    "engine": "3a8e8eb00041777f4c03b0eb437d58bcf54433d19f85fdce2d16844f9e50cb17",
+    "model": "本地向量，生成关闭",
+    "prompt": null,
+    "split": "dev",
+    "started": "2026-12-18T19:28:22.191519"
+  },
+  "sha256": "e956e379d2b6a92b412bc391b3019f97cfd20047f5f15923f67c6e6379e812a6",
+  "k": 5,
+  "pairs": 504,
+  "pending": 504,
+  "failed": 0,
+  "skipped": 0,
+  "arms": {
+    "literal": {
+      "n": 40,
+      "mean_ms": 14.454,
+      "p95_ms": 24.72,
+      "returned": 5,
+      "quality": null
+    },
+    "R0": {
+      "n": 40,
+      "mean_ms": 38.281,
+      "p95_ms": 55.63,
+      "returned": 40,
+      "quality": null
+    },
+    "R1": {
+      "n": 40,
+      "mean_ms": 29.558,
+      "p95_ms": 40.51,
+      "returned": 40,
+      "quality": null
+    },
+    "R2": {
+      "n": 40,
+      "mean_ms": 46.659,
+      "p95_ms": 62.21,
+      "returned": 40,
+      "quality": null
+    },
+    "R3": {
+      "n": 40,
+      "mean_ms": 53.03,
+      "p95_ms": 66.95,
+      "returned": 40,
+      "quality": null
+    }
+  }
+}

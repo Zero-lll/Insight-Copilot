@@ -15,7 +15,7 @@ def route(q,skill=None):
 
 def confidence(ns,compare=False):
     if not ns or min(ns)==0:return '证据不足','补充缺失侧或扩大时间范围，再判断。'
-    if min(ns)==1:return '个案展示','至少一方只有一个案例，不推断主要痛点。先核验原帖，或切换为单产品研究。'
+    if min(ns)==1:return '个案展示','至少一方只有一个案例，不推断主要痛点或体验排名。先补查弱侧原帖，或切换为单产品研究。'
     if compare and max(ns)>=5*min(ns):return '样本失衡','样本量相差至少五倍，不能排名。先核实覆盖期与重复问题。'
     if min(ns)<5:return '样本定性观察','只描述已见案例，扩大检索主题，并主动寻找反例。'
     return '探索性需求假设','请独立核验多条同向材料、问题状态与反例，不能外推用户占比。'
@@ -140,7 +140,7 @@ class Research:
             report=self.run(req,'live')
         return planner.attach(report)
 
-    def run(self,req,arm='D',preview=False,planner=None,goal=None):
+    def run(self,req,arm='D',preview=False,planner=None,goal=None,selector=None):
         import topic_evidence as te,research_private as rp,retrieval22 as rr,analysis_skill
         from backend.scope import Stop
         b=Bound(100 if planner else 22)
@@ -149,7 +149,7 @@ class Research:
         cuts=strategy.CUT.findall(original)
         if len(cuts)>1:raise Stop('clarify','一次请指定一个分界日。')
         cut=cuts[0] if cuts else None
-        normalized=re.sub('比较|对比','分析',strategy.CUT.sub('',original)) if cut else original
+        normalized=re.sub('比较|对比|差异','分析',strategy.CUT.sub('',original)) if cut else original
         halves=arm=='live' and not cut and not req.get('skill') and analysis36.HALVES.search(original)
         if halves:normalized=analysis36.time_intent(normalized)
         packet,ctx,label=b.call('确认研究范围',lambda:self.resolve(dict(req,question=normalized)))
@@ -194,7 +194,10 @@ class Research:
             planning_goal=original+' 月度趋势' if halves else original
             mode,goals=route_scope(planning_goal,len(ps)>1,cut)
             if goals:
-                planner=AutoPlanner()
+                if selector and mode=='agent' and not preview:
+                    from .dispatch43 import AggregatePlanner
+                    planner=AggregatePlanner(*selector)
+                else:planner=AutoPlanner()
                 goal=planning_goal
             else:automatic=False
         if halves:
@@ -218,7 +221,7 @@ class Research:
         with self.read() as d:
             def search(query,subset):
                 z=dict(s,products=subset,sources=[self.repos[p] for p in subset])
-                return rr.retrieve(d,z,query,mode='R2',k=5)
+                return rr.retrieve(d,z,query,mode='R0' if getattr(self,'lexical',False) else 'R2',k=5)
             found=[]
             if advanced:
                 r.update(q=original,title=original)
@@ -234,7 +237,7 @@ class Research:
                     alt=strategy.analyze(b,d,r,kind,data,cut,search,method=='综合研究')
                 r['candidates']=len({x['url'] for x in r['ev']}|{u for _,items in data.values() for _,u,_,_ in items})
             elif arm=='B' or method!='快速统计':
-                found=b.call('混合检索',lambda:search(q,ps))
+                found=b.call('FTS5 全文检索' if getattr(self,'lexical',False) else '混合检索',lambda:search(q,ps))
                 if arm in ('live','D') and method=='综合研究':
                     thin=[p for p in ps if sum(x['product']==p for x in found)<2]
                     if thin:
@@ -329,13 +332,24 @@ class Research:
         if automatic:r=planner.attach(r)
         if r.get('analysis36'):
             r['activities'].extend(x['name']+' · '+x['version'] for x in r['analysis36'])
+        missing=[x[0] for x in r['audit']['rows'] if not x[2]]
+        if missing:
+            r['audit']['advice']='、'.join(missing)+' 无可检索覆盖，不能解释为零命中。'+r['audit']['advice']
+        elif r['audit']['metrics']['初步命中']==0:
+            r['audit']['advice']='有可检索主帖，但规则零命中。请扩展关键词或改查原帖。'
+        if getattr(self,'lexical',False):
+            for part in r['parts']:
+                if isinstance(part,list):part[1]=part[1].replace('语义检索','全文检索')
+            r['hosted']='合成演练 · 无向量权重，仅全文检索与 SQL · 模型判读 0 条'
+            r['scope']['version']='synthetic-41'
+            r['limits']='合成样例，不代表真实产品。'+r['limits']
         if automatic:return r
         if arm=='live' and planner is None:
             r['dispatch']=dict(mode='sql' if method=='快速统计' else 'workflow',calls=0,
                 tools=[step[0] for step in b.steps],tokens=[0,0],stop=r['plan']['stop'])
         return r
 
-    def verify_claim(self,report,payload,docs,prompt,kind,terms,chat,*,resilient=False):
+    def verify_claim(self,report,payload,docs,prompt,kind,terms,chat,*,resilient=True,confirmed=None):
         """Local approved tasks only. Never expose inputs or private fragments to clients."""
         from . import evidence37 as ev
         scope=report['scope']
@@ -345,8 +359,12 @@ class Research:
             for d in docs:
                 if ev.sem.fetch(db,scope,kind,d['product'],d['url'],d['number'])!=d:raise ValueError('source')
             seen={d['url'] for d in docs}
-            from . import evidence38
-            study=evidence38.study if resilient else ev.study
-            result=study(payload,docs,prompt,lambda p:ev.search(db,scope,kind,p,terms,seen),chat)
+            from . import guard41
+            guard41.bind(report,payload,kind,db)
+            def lookup(p):return ev.search(db,scope,kind,p,terms,seen)
+            if resilient:
+                result=guard41.study(payload,docs,prompt,lookup,chat,confirmed=confirmed)
+            else:  # explicit historical v37 comparator, never a UI option
+                result=ev.study(payload,docs,prompt,lookup,chat)
         result.pop('pool')
         return result

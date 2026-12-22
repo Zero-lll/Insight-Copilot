@@ -45,7 +45,7 @@ function open(page,project){
  current=db.projects.find(x=>x.id===(project||current?.id))||db.projects[0]
  modal.replaceChildren();modal.scrollTop=0
  const bar=row(modal)
- el(bar,'b','Insight Copilot　 /　研究项目')
+ el(bar,'b',V3.fixture?'研究项目　/　合成演练 · 非真实反馈':'Insight Copilot　 /　研究项目')
  btn(bar,'关闭工作区',()=>modal.close())
  const banner=el(modal,'div','','pBanner');banner.setAttribute('role','status')
  const grid=el(modal,'div','','pGrid')
@@ -109,8 +109,8 @@ function pick(r){
  })
 }
 function capture(r){
- const pins=(r.decision39?.pins||[]).filter(x=>legal(x)&&r.review39?.cells.some(c=>c.product===x.product&&x.topic===c.topic&&c.records.some(y=>y[0]===x.number)&&x.url==='https://github.com/'+c.repo+'/issues/'+x.number))
- const snap={task:r.task_id,q:r.q,scope:r.scope,method:r.method40||null,fingerprint:r.review39?.fingerprint||r.scope.version,
+ const pins=(r.decision39?.pins||[]).filter(x=>legal(x)&&r.review39?.cells.some(c=>c.product===x.product&&x.topic===c.topic&&c.records.some(y=>y[0]===x.number)&&x.url===(V3.fixture?'/fixture/':'https://github.com/')+c.repo+'/issues/'+x.number))
+ const snap={metrics:r.audit?.metrics,task:r.task_id,q:r.q,scope:r.scope,method:r.method40||null,fingerprint:r.review39?.fingerprint||r.scope.version,
     topic:r.review39?.topic,summary:r.summary,grade:r.audit?.grade,limit:r.audit?.advice,pins,
     note:r.decision39?.note||'',next:r.decision39?.next||'',report:markdown(r)}
  if(current.reports.some(x=>x.task===snap.task&&x.report===snap.report)){
@@ -122,11 +122,13 @@ function capture(r){
  tab='研究记录';open();warn('已保存快照。可继续分析或建立需求机会。')
 }
 function downloadNote(name,body){
+ if(V3.fixture)body='合成演练 · 非真实反馈 · 来源仅在本地样例运行时可打开\n\n'+body
  const a=document.createElement('a')
  a.download=name+'.md';a.href=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 function records(host){
+ info(host,'仅保存在当前浏览器。导出含研究快照和当前草稿，不含完整修订日志，不支持恢复。')
  const h=row(host)
  const uniqueTasks=new Set(current.reports.map(s=>s.task))
  el(h,'h3',uniqueTasks.size+' 次研究 · '+current.reports.length+' 份快照')
@@ -175,10 +177,10 @@ function methods(host){
  el(product,'legend','研究产品')
  const checks=meta.products.map(name=>{
     const label=el(product,'label'),input=el(label,'input')
-    input.type='checkbox';input.checked=(scope?.products||selected).includes(name)
+    input.type='checkbox';input.checked=(scope?.products||(V3.fixture&&!selected.length?V3.products.map(x=>x[0]):selected)).includes(name)
     label.append(name);return input
  })
- const dates=row(gr),from=text(dates,'起始日期',scope?.from||range.from||'','date'),to=text(dates,'结束日期',scope?.to||range.to||'','date')
+ const dates=row(gr),from=text(dates,'起始日期',scope?.from||range.from||(V3.fixture?'2025-01-01':''),'date'),to=text(dates,'结束日期',scope?.to||range.to||(V3.fixture?'2025-12-31':''),'date')
  const cut=text(dates,'分界日','','date')
  const announce=el(gr,'p','','pBanner')
  function sync(){
@@ -250,6 +252,7 @@ function prd(o){
    tasks.add(s.task)
    lines.push('### '+md(s.q),s.scope.from+' 至 '+s.scope.to+' · '+md(s.scope.products.join('、'))+' · '+s.fingerprint,
     md(s.summary),...(s.method?.facts||[]).map(x=>md(x)),md(s.limit))
+   if(s.metrics)lines.push((V3.fixture?'合成主帖':'GitHub Issues')+' · '+['数据库主帖','筛选记录','可检索','初步命中','有效判读'].map(k=>k+' '+(s.metrics[k]??'未知')).join(' / '))
    if(s.note)lines.push('研究者判断　'+md(s.note))
  }
  lines.push('## 线索与反例','按原帖链接去重共 '+new Set(pins.map(x=>x.url)).size+' 帖。标记来自研究者，不能推算独立用户或发生率。')
@@ -291,7 +294,7 @@ function showDraft(host,o){
  const h=row(host)
  btn(h,'返回机会池',()=>{tab='机会池';open()})
  btn(h,'编辑机会',()=>open(p=>edit(p,o)))
- btn(h,'导出 PRD',()=>downloadNote('PRD-'+o.id+'-v'+o.rev,prd(o)),true)
+ btn(h,'导出 PRD',()=>{downloadNote('PRD-'+o.id+'-v'+o.rev,prd(o));for(const s of linked(o))track('draft_exported',s.task)},true)
  const doc=el(host,'section','','pDraft')
  for(const line of prd(o).split('\n\n')){
    if(line.startsWith('- '))continue
@@ -351,7 +354,7 @@ function edit(host,old,seed){
    if(old)current.ideas[current.ideas.indexOf(old)]=o
    else current.ideas.unshift(o)
    historyEntry(o.title+' · '+o.stage+' · 修订 '+o.rev,prd(o))
-   if(commit()){tab='机会池';open(p=>showDraft(p,o))}
+   if(commit()){for(const s of linked(o))track('decision_saved',s.task);tab='机会池';open(p=>showDraft(p,o))}
  },true)
 }
 const articleBefore=article,mdBefore=markdown
@@ -382,7 +385,7 @@ article=r=>{
    if(!project)return
    current=project
    if(!current.reports.some(x=>x.task===r.task_id)){
-     const snap={task:r.task_id,id:uuid(),at:now(),q:r.q,scope:r.scope,method:r.method40||null,fingerprint:r.review39?.fingerprint||r.scope.version,topic:r.review39?.topic,summary:r.summary,grade:r.audit.grade,limit:r.audit.advice,pins:[],note:'',next:'',report:markdown(r)}
+     const snap={metrics:r.audit?.metrics,task:r.task_id,id:uuid(),at:now(),q:r.q,scope:r.scope,method:r.method40||null,fingerprint:r.review39?.fingerprint||r.scope.version,topic:r.review39?.topic,summary:r.summary,grade:r.audit.grade,limit:r.audit.advice,pins:[],note:'',next:'',report:markdown(r)}
      current.reports.unshift(snap)
      historyEntry('方法研究 · '+r.q,snap.fingerprint+' · '+snap.summary)
      if(!commit())return

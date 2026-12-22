@@ -52,7 +52,7 @@ function reviewDesk(r,anchor){
  }
  action(notes,'导出评审记录',()=>{
    const link=document.createElement('a');link.download='review-'+a.fingerprint+'.md'
-   link.href=URL.createObjectURL(new Blob(['# '+md(r.title)+'\n'+reviewText(r)],{type:'text/markdown;charset=utf-8'}));link.click()
+   link.href=URL.createObjectURL(new Blob([(V3.fixture?'合成演练 · 非真实反馈\n':'')+'# '+md(r.title)+'\n'+reviewText(r)],{type:'text/markdown;charset=utf-8'}));link.click()
    setTimeout(()=>URL.revokeObjectURL(link.href),2000);track('review_export',r.task_id)
  },'rvExport')
  const pins=add(notes,'div','','rvPins')

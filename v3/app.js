@@ -1,16 +1,27 @@
 let serial=0, pending, active, delay, seq=0
-const prefix='ic.v3.'+(new URLSearchParams(location.search).has('test')?'test.':'local.')+V3.n+'.'
+const prefix='ic.v3.'+(V3.fixture?'fixture41.':'')+(new URLSearchParams(location.search).has('test')?'test.':'local.')+V3.n+'.'
 const session=load('sessionStorage',prefix+'session',null)||crypto.randomUUID()
 try{sessionStorage.setItem(prefix+'session',JSON.stringify(session))}catch{}
 function saveLocal(key,data){
  try{localStorage.setItem(prefix+key,JSON.stringify(data));return true}catch{return false}
 }
 track=function(name,task,ms,answer){
+ if(!['有帮助','证据不足','答非所问'].includes(answer))answer=undefined
  const key='events',list=load('localStorage',prefix+key,[])
- list.push({session,task,name:({report_export:'report_exported',evidence_view:'evidence_opened'})[name]||name,at:Date.now(),ms,answer})
+ list.push({session,task,kind:(V3.fixture||!V3.full||navigator.webdriver||prefix.includes('.test.'))?'demo':'local',name:({report_export:'report_exported',evidence_view:'evidence_opened'})[name]||name,at:Date.now(),ms,answer})
  saveLocal(key,list.slice(-500))
 }
 track('page_view')
+function usageSummary(events){
+ const real=events.filter(x=>x.kind==='local'&&x.task)
+ const tasks=name=>new Set(real.filter(x=>x.name===name).map(x=>x.task))
+ const started=tasks('research_started'), rendered=tasks('research_completed')
+ const out={发起:started.size}
+ for(const [name,key] of Object.entries({已呈现:'research_completed',失败:'research_failed',打开证据:'evidence_opened',已评审:'quality_accepted',已存决策:'decision_saved',已导出草稿:'draft_exported',已反馈:'feedback_submitted'})){
+   out[name]=[...tasks(key)].filter(t=>started.has(t)&&(key==='research_failed'||rendered.has(t))).length
+ }
+ return out
+}
 const settings=add($('desk'),'section','','settings')
 $('form').before(settings)
 settings.setAttribute('aria-label','研究设置')
@@ -27,9 +38,9 @@ quick.querySelectorAll('button')[2].textContent='竞品指标对比'
 const starter=add(tasks,'div','','starter')
 add(starter,'strong','示例提问')
 for(const [label,q] of [
- ['两款工具的模型配置有何差异？','对比 ComfyUI 和 Fooocus 的模型配置痛点与差异'],
- ['ComfyUI 安装时卡在哪里？','查找 ComfyUI 安装失败的反馈'],
- V3.full?['模型配置反馈何时突增？','分析 ComfyUI 近一年模型配置反馈是否异常增长，核查原因与反例']:['InvokeAI 反馈量如何变化？','按年统计 InvokeAI 的反馈数量趋势']]){
+ V3.fixture?['对比工作流反馈','对比 InvokeAI 和 ComfyUI 工作流子主题差异']:['两款工具的模型配置有何差异？','对比 ComfyUI 和 Fooocus 的模型配置痛点与差异'],
+ V3.fixture?['找保存反馈','查找工作流保存反馈']:['ComfyUI 安装时卡在哪里？','查找 ComfyUI 安装失败的反馈'],
+ V3.fixture?['定位模型加载线索','对比模型配置子主题差异']:V3.full?['模型配置反馈何时突增？','分析 ComfyUI 近一年模型配置反馈是否异常增长，核查原因与反例']:['InvokeAI 反馈量如何变化？','按年统计 InvokeAI 的反馈数量趋势']]){
  action(starter,label,()=>{$('query').value=q;track('example_selected');forecast();$('query').focus()})
 }
 const choice=add(add(bench.querySelector('.scopeLine'),'label','研究方式　'),'select','')
@@ -40,36 +51,59 @@ const line=add($('form').querySelector('.bar'),'span','','forecast')
 line.setAttribute('role','status')
 $('go').before(line)
 $('query').placeholder='想了解用户在哪一步遇到困难？例如，对比 ComfyUI 和 Fooocus 的模型配置问题'
-const info=add($('mode'),'p',V3.full?'本机研究库 · 生成模型关闭，使用统计、向量检索与规则核验':'公开摘要版 · 仅 '+notes.length+' 条，不代表全库。生成模型关闭。')
+const info=add($('mode'),'p',V3.full?(V3.fixture?'合成演练 · 2025 年 · SQL 与 FTS5 全文检索，未加载向量或生成模型':'本机研究库 · 生成模型关闭，使用统计、向量检索与规则核验'):'公开摘要版 · 仅 '+notes.length+' 条，不代表全库。生成模型关闭。')
 let aiMode
+if(V3.full&&!V3.fixture){
+ const count=V3.products.reduce((n,p)=>n+p[1],0).toLocaleString()
+ const scope=add(bench,'small','','source43')
+ scope.textContent='GitHub Issues · '+V3.products.length+' 款产品 · '+count+' 条真实主帖。浏览反馈仅展示 '+notes.length+' 条公开摘要，研究按所选范围查询。'
+ if(V3.localAgent){
+   aiMode=add(add(bench.querySelector('.scopeLine'),'label','分析助手　'),'select','')
+   aiMode.setAttribute('aria-label','分析助手')
+   aiMode.add(new Option('本地分析','off'))
+   aiMode.add(new Option('DeepSeek 动态调度','agent'))
+   aiMode.onchange=()=>{
+     info.textContent=aiMode.value==='agent'?'复杂问题有多个可选工具时，DeepSeek 根据汇总数字选下一步。问题和原帖留在本机。':'本地统计与检索 · 不调用生成模型'
+   }
+   aiMode.onchange()
+   action(starter,'对比工作流并核查反例',()=>{
+     $('query').value='对比工作流子主题差异，核查反例、状态并提出建议'
+     choice.value='auto';forecast();$('query').focus()
+   })
+ }
+}
 if(V3.cloud){
  aiMode=add(add(bench.querySelector('.scopeLine'),'label','混元　'),'select','')
  aiMode.setAttribute('aria-label','混元分析')
  aiMode.add(new Option('基础研究','off'))
  info.textContent='正在连接研究库…'
- async function checkService(){
+ async function checkService(attempt=0){
   try{
    const resp=await fetch('/api/state',{signal:AbortSignal.timeout(45000)})
    const state=await resp.json()
-   if(!state.ready)throw Error()
-   if(state.ai&&aiMode.options.length===1){
-    for(const [name,val] of [['标准研究','standard'],['深度研究','deep'],['核验证据','verify']])aiMode.add(new Option(name,val))
+   if(!state.ready){
+    if(attempt<12){setTimeout(()=>checkService(attempt+1),2000);return}
+    throw Error()
    }
-   info.textContent=state.ai?'可选混元分析 · 每天最多 5 次，使用筛查后的反馈片段，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
+   if(state.ai&&aiMode.options.length===1){
+    for(const [name,val] of [['动态调度','agent'],['标准研究','standard'],['深度研究','deep'],['核验证据','verify']])aiMode.add(new Option(name,val))
+   }
+   info.textContent=state.ai?'选「混元 → 动态调度」体验智能选工具。每天最多 5 次混元研究，请勿输入个人信息。':'混元暂不可用 · 仍可检索反馈、查看图表与导出报告。'
    forecast()
   }catch{
    info.textContent='研究库正在启动或连接中断，请稍后重试。'
-   if(!info.querySelector('button'))action(info,'重新连接',checkService)
+   if(!info.querySelector('button'))action(info,'重新连接',()=>checkService())
   }
  }
  aiMode.onchange=()=>{
-  if(aiMode.value==='verify')info.textContent='核验遮罩、创作效率、提示词或画质障碍。仅依据片段，请回到原帖核实。'
+  if(aiMode.value==='agent')info.textContent='混元按汇总数据选择工具，单一操作由程序直接执行。'
+  else if(aiMode.value==='verify')info.textContent='核验遮罩、创作效率、提示词或画质障碍。仅依据片段，请回到原帖核实。'
   else info.textContent='使用筛查后的反馈片段，每天最多 5 次混元研究。请勿输入个人信息。'
  }
  checkService()
 }
 const archiveLinks=add($('mode'),'div','','archiveLinks')
-if(V3.replay)action(archiveLinks,'回看混元案例',async()=>{
+if(V3.replay)action(archiveLinks,V3.fixture?'回看 DeepSeek 实测':'回看混元案例',async()=>{
  try{
   const r=await (await fetch('/api/archive')).json()
   offlineReport({question:r.q,response:r,retry:{question:r.q,products:r.scope.products,from:r.scope.from,to:r.scope.to}})
@@ -133,6 +167,23 @@ if(V3.comparison?.length)action(archiveLinks,'对照实验回放',()=>{
  if(V3.comparison.some(x=>x.startsWith('api/comparison/')))action(tabs,'上轮混元调度',()=>render('comparison'))
  render(newest?'routing':'comparison')
 })
+const stats41=add($('mode'),'details','','usage41')
+add(stats41,'summary','本机任务统计')
+function update41(){
+ const rows=load('localStorage',prefix+'events',[])
+ const counts=usageSummary(rows)
+ stats41.querySelectorAll('p').forEach(x=>x.remove())
+ add(stats41,'p',counts.发起?Object.entries(counts).map(([k,n])=>k+' '+n).join('　'):'暂无可统计的真实任务')
+ add(stats41,'p','仅本浏览器最近 500 个事件。按任务去重，排除样例与自动化。已评审指使用者核对范围、原帖和结论后主动确认。清除事件不影响报告与项目。')
+}
+stats41.ontoggle=update41
+action(stats41,'清除本机事件',()=>{localStorage.removeItem(prefix+'events');update41()})
+if(V3.fixture){
+ $('query').placeholder='例如，比较两款产品的工作流反馈'
+ const host=$('cases')
+ action(host,'在研究项目中练习竞品对比',()=>$('projects40').click())
+ add(host,'p','合成练习 · 选择 2025 年和两款产品，核对反例，把判断和验证指标写进草稿。')
+}
 const saved=()=>load('localStorage',prefix+'saved',[])
 action(archiveLinks,'收藏的洞察',()=>{
  const el=drawer('收藏的洞察')
@@ -202,7 +253,7 @@ async function run(req){
  try{
   const data=body(req)
   if(aiMode)data.model=req.skill?'off':aiMode.value
-  const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(V3.cloud?90000:30000)])):publicResult(data)
+  const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(V3.cloud||V3.localAgent?90000:30000)])):publicResult(data)
   if(id!==serial)return
   if(req.project40)r.project40=req.project40
   offlineReport({question:req.question,response:r,retry:req,task})
@@ -221,12 +272,12 @@ function cardData(r){
 }
 function exportCard(x){
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([x.text],{type:'text/markdown'}));a.download='产品洞察.md';a.click()
+ a.href=URL.createObjectURL(new Blob([(V3.fixture?'合成演练 · 非真实反馈\n':'')+x.text],{type:'text/markdown'}));a.download='产品洞察.md';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  track('insight_exported',x.task)
 }
 const oldMd=markdown,oldArticle=article,oldEvidence=evidence
-markdown=r=>oldMd(r)+(r.audit?'\n\n## 证据边界\n'+md(r.audit.grade+' · '+r.audit.advice)+'\n'+Object.entries(r.audit.metrics).map(([k,v])=>k+' '+(v??'未知')).join(' / ')+'\n产品 · 范围 · 可检索 · 命中 · 判读 · 相关 · 来源\n'+r.audit.rows.map(x=>x.map(i=>i??'—').join(' · ')).join('\n'):'')+(r.tables||[]).map(([title,header,rows])=>'\n\n## '+md(title)+'\n\n'+[header,header.map(()=>'---'),...rows].map(row=>'| '+row.map(x=>md(String(x??'—'))).join(' | ')+' |').join('\n')).join('')+(r.card?'\n\n'+cardData(r).text:'')
+markdown=r=>(r.sampleReplay?'合成题 · DeepSeek 历史实测回放\n\n':V3.fixture?'合成演练 · 非真实反馈 · 未使用模型\n\n':'')+oldMd(r)+(r.audit?'\n\n## 证据边界\n'+md(r.audit.grade+' · '+r.audit.advice)+'\n'+Object.entries(r.audit.metrics).map(([k,v])=>k+' '+(v??'未知')).join(' / ')+'\n产品 · 范围 · 可检索 · 命中 · 判读 · 相关 · 来源\n'+r.audit.rows.map(x=>x.map(i=>i??'—').join(' · ')).join('\n'):'')+(r.tables||[]).map(([title,header,rows])=>'\n\n## '+md(title)+'\n\n'+[header,header.map(()=>'---'),...rows].map(row=>'| '+row.map(x=>md(String(x??'—'))).join(' | ')+' |').join('\n')).join('')+(r.card?'\n\n'+cardData(r).text:'')
 evidence=(x,i,task)=>{
  oldEvidence(x,i,task)
  if(x.check?.pr)add($('panel'),'p','正文提到 PR #'+x.check.pr+'，实际关联及合并状态待核。')
@@ -240,9 +291,21 @@ article=r=>{
  if(!r.audit)return
  const a=r.audit,box=add($('result').querySelector('article'),'section','','boundary')
  $('result').querySelector('.lead').after(box)
+ if(V3.fixture){
+   box.open=true
+   if(r.sampleReplay)add(box,'p','历史实测 · 一次工具选择，一次逐帖判读。本次打开未调用模型。')
+   add(box,'p','合成演练 · #12 与 #1 重复，仅计入主帖总量。可检索数为去重后主帖，判读仅计模型实际完成量。')
+ }
  add(box,'b',a.grade+'　'+a.advice)
  if(r.plan?.version?.startsWith('IC-S35'))add(box,'p','仅检验一个具体障碍。支持与反例均为模型原始判断，未通过人工核验。图表仍按规则统计。')
- if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型请求 · '+r.dispatch.stop)
+ if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型调度尝试 · '+r.dispatch.stop)
+ if(r.dispatch?.selected_by?.length){
+   const names={trend_analysis:'时间趋势',anomaly_detection:'异常检测',cross_analysis:'产品交叉分析',evidence_gap_check:'弱侧补查',counter_evidence_search:'反例检索',issue_status_check:'问题状态',version_comparison:'前后窗口',opportunity_extraction:'机会提炼'}
+   const steps=add(box,'details','')
+   add(steps,'summary','查看分析路径 · '+r.dispatch.tools.length+' 步')
+   for(const [i,t] of r.dispatch.tools.entries())add(steps,'p',(i+1)+'　'+(names[t]||t)+'　·　'+(r.dispatch.selected_by[i]||'本地')+'选择')
+   if(r.dispatch.error)add(box,'p','模型调度未完成，已用本地规则继续。')
+ }
  if(r.plan)add(box,'p',r.scope.from+' 至 '+r.scope.to+'　·　范围 '+a.metrics.筛选记录+' 条　·　可检索 '+a.metrics.可检索+' 条　·　'+r.plan.method)
  if(r.monthly){
   for(const o of document.querySelectorAll('#result option'))if(o.text==='按年份分布'){o.value=o.text;o.text='按月份分布'}
@@ -297,5 +360,10 @@ article=r=>{
   action(ops,'继续核查反例',()=>deepenReport(r,'核查反例和其他可能原因'))
  }
  const f=add(box,'div','这份结果能支持下一步判断吗？','vote noprint')
- for(const v of ['有帮助','证据不足','答非所问'])action(f,v,()=>{track('feedback_submitted',r.task_id,undefined,v);f.textContent='已在本机记录，谢谢。'})
+ if(V3.full)action(f,'已核对范围、原帖与结论',e=>{
+   const opened=load('localStorage',prefix+'events',[]).some(x=>x.task===r.task_id&&x.name==='evidence_opened')
+   if(!opened){e.currentTarget.textContent='请先打开证据再确认';return}
+   track('quality_accepted',r.task_id);e.currentTarget.textContent='已记录个人复核';e.currentTarget.disabled=true
+ })
+ for(const v of ['有帮助','证据不足','答非所问'])action(f,v,e=>{track('feedback_submitted',r.task_id,undefined,v);e.currentTarget.textContent='反馈已记录';e.currentTarget.disabled=true})
 }

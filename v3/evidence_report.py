@@ -32,13 +32,13 @@ def apply(db,base,kind,result,depth=2):
             refs.append(e)
             parts.append([e['product']+' · '+e['label']+' · '+('补查' if step else '首轮'),e['quote'],[len(refs)-1]])
     n=sum(labels.values())
-    failed=any('error' in x or 'retrieval_error' in x for x in logs)
+    failed=bool(labels['?']) or any('error' in x or 'retrieval_error' in x for x in logs)
     path='仅首轮判读'
     if depth==2:
         path='未触发补查'
         if logs[0]['next']:
             i,j,reason=logs[0]['next']
-            path=f"{reason}，在 {s['products'][i-1]} 范围检索「{TERMS[kind][j-1]}」，新增 {sum(len(e['docs']) for e in logs[1:])} 条送审材料"
+            path=('程序补查 · ' if logs[0].get('local_gap') else '模型补查 · ')+f"{reason}，在 {s['products'][i-1]} 范围检索「{TERMS[kind][j-1]}」，新增 {sum(len(e['docs']) for e in logs[1:])} 条候选材料"
     headline=[]
     for p,c in per.items():
         line=f"{p} 有 {c['S']} 条支持、{c['C']} 条反例"
@@ -65,7 +65,7 @@ def apply(db,base,kind,result,depth=2):
         c=per[row[0]]
         row[4:]=[sum(c.values()),c['S']+c['C'],c['S']+c['C']]
     a['metrics']={k:v for k,v in a['metrics'].items() if k in ('数据库主帖','筛选记录','可检索','初步命中')}
-    a['metrics'].update(首轮来源=len(base['ev']),送审材料=n,有效判读=n-labels['?'],支持=labels['S'],反例=labels['C'],
+    a['metrics'].update(首轮来源=len(base['ev']),候选材料=n,送审材料=sum(len(e['docs']) for e in logs if e['sent']),有效判读=n-labels['?'],支持=labels['S'],反例=labels['C'],
         无关=labels['N'],信息不足=labels['U'],未判=labels['?'],报告引用=len(refs),模型请求=sum(int(e['sent']) for e in logs))
     return r
 
