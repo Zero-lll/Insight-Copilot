@@ -302,6 +302,12 @@ article=r=>{
  }
  add(box,'b',a.grade+'　'+a.advice)
  if(r.plan?.version?.startsWith('IC-S35'))add(box,'p','仅检验一个具体障碍。支持与反例均为模型原始判断，未通过人工核验。图表仍按规则统计。')
+ if(r.rag50){
+   const x=r.rag50
+   add(box,'p',x.unavailable?'未完成片段判读，保留检索与统计，不生成结论。':
+    x.findings?'模型归纳 '+x.findings+' 项 · 关联 '+x.cited+' 条原帖。验证建议尚未实测，请对照下方支持与反例。':'仅有逐帖判读，没有通过检查的模型归纳。')
+   if(x.rejected)add(box,'p','未采用 '+x.rejected+' 项重复或未通过核查的归纳。')
+ }
  if(r.verification45){
    const v=r.verification45
    add(box,'p',v.provider+' · '+v.rounds.map((x,i)=>(i?'补查':'首轮')+'判读 '+x.judged+'/'+x.selected+' 条，支持或反例 '+x.added+' 条'+(x.error?'（未完成）':'')).join('；'))
@@ -340,6 +346,7 @@ article=r=>{
     add(panel,'p',topic+' · '+ref+' 比 '+name+' '+diff+' 个百分点'+(n<5||rows.some(x=>x[0]===topic&&x[2]<5)?'（命中不足 5 条的一侧请逐帖核实）':''))
    }
   }
+  if(title==='证据从哪里来')add(panel,'p','检索候选与规则等来源合并去重，筛查后分轮送审。有效表示返回了合法方向和行号，语义仍需核对。支持和反例可以回查原帖。')
   if(title==='分期提及率')add(panel,'p','按期汇总命中数和分母后相除。缺月不计算，差值使用舍入前的比率。')
   const tbl=add(add(panel,'div','','wideTable'),'table','')
   for(const [i,row] of [head,...rows].entries()){

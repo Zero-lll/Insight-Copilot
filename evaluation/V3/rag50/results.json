@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-23",
+  "snapshot": "006",
+  "period": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "tasks": [
+    "对比两款产品的生成质量问题，核验反例",
+    "查找遮罩编辑相关反馈"
+  ],
+  "products": [
+    [
+      "ComfyUI",
+      "InvokeAI"
+    ],
+    [
+      "ComfyUI"
+    ]
+  ],
+  "runs": [
+    {
+      "round": "a",
+      "task": 1,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        706,
+        94
+      ],
+      "semantic_ms": 1485,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 4,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 4,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-1",
+        "findings": 0,
+        "rejected": 2,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 0,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [],
+      "supplement": false
+    },
+    {
+      "round": "a",
+      "task": 1,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        719,
+        103
+      ],
+      "semantic_ms": 3139,
+      "estimated_closeai_cny": 0.0034854999999999994,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 2,
+        "支持": 1,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 0,
+        "未判": 3,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-1",
+        "findings": 0,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 0,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [],
+      "supplement": true
+    },
+    {
+      "round": "a",
+      "task": 2,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 2,
+      "tokens": [
+        1499,
+        152
+      ],
+      "semantic_ms": 24919,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 9,
+        "送审材料": 9,
+        "有效判读": 9,
+        "支持": 4,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 4,
+        "未判": 0,
+        "报告引用": 4,
+        "模型请求": 2
+      },
+      "generation": {
+        "version": "IC-RAG50-1",
+        "findings": 0,
+        "rejected": 2,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 4
+        },
+        "cited": 0,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [],
+      "supplement": true
+    },
+    {
+      "round": "a",
+      "task": 2,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        814,
+        97
+      ],
+      "semantic_ms": 3988,
+      "estimated_closeai_cny": 0.0037068,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 3,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-1",
+        "findings": 0,
+        "rejected": 1,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 0,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [],
+      "supplement": false
+    },
+    {
+      "round": "b",
+      "task": 1,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        772,
+        71
+      ],
+      "semantic_ms": 1490,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 4,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 4,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-2",
+        "findings": 2,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 4,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 画面失真 · 样本观察",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，开关后处理，记录失真位置。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/9297",
+            "https://github.com/Comfy-Org/ComfyUI/issues/7194",
+            "https://github.com/Comfy-Org/ComfyUI/issues/9138"
+          ]
+        },
+        {
+          "title": "模型归纳 · InvokeAI · 画面模糊 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议保持分辨率不变，开关后处理，记录清晰度。",
+          "refs": [
+            "https://github.com/invoke-ai/InvokeAI/issues/8608"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "b",
+      "task": 1,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        786,
+        77
+      ],
+      "semantic_ms": 3138,
+      "estimated_closeai_cny": 0.003376,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 3,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-2",
+        "findings": 2,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 3,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 画面失真 · 样本观察",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，开关后处理，记录失真位置。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/9297",
+            "https://github.com/Comfy-Org/ComfyUI/issues/9138"
+          ]
+        },
+        {
+          "title": "模型归纳 · InvokeAI · 画面模糊 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，切换采样器，记录清晰度。",
+          "refs": [
+            "https://github.com/invoke-ai/InvokeAI/issues/8608"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "b",
+      "task": 2,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        901,
+        59
+      ],
+      "semantic_ms": 12191,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 3,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-2",
+        "findings": 1,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 1,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 遮罩绘制 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议使用同一底图，对照软边和硬边，记录选区边缘偏差。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/10462"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "b",
+      "task": 2,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        891,
+        67
+      ],
+      "semantic_ms": 3141,
+      "estimated_closeai_cny": 0.0035795,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 2,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 2,
+        "未判": 0,
+        "报告引用": 2,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-2",
+        "findings": 1,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 1,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 遮罩绘制 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议使用同一底图，对照软边和硬边，记录选区边缘偏差。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/10462"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "c",
+      "task": 1,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        772,
+        71
+      ],
+      "semantic_ms": 1813,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 4,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 4,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 2,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 4,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 画面失真 · 样本观察",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，开关后处理，记录失真位置。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/9297",
+            "https://github.com/Comfy-Org/ComfyUI/issues/7194",
+            "https://github.com/Comfy-Org/ComfyUI/issues/9138"
+          ]
+        },
+        {
+          "title": "模型归纳 · InvokeAI · 画面模糊 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议保持分辨率不变，开关后处理，记录清晰度。",
+          "refs": [
+            "https://github.com/invoke-ai/InvokeAI/issues/8608"
+          ]
+        }
+      ],
+      "supplement": true
+    },
+    {
+      "round": "c",
+      "task": 1,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "f527338f22",
+      "calls": 1,
+      "tokens": [
+        786,
+        77
+      ],
+      "semantic_ms": 4782,
+      "estimated_closeai_cny": 0.003376,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 3349,
+        "可检索": 3187,
+        "初步命中": 32,
+        "首轮来源": 16,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 3,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 0,
+        "未判": 0,
+        "报告引用": 3,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 2,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 2,
+          "rule": 3,
+          "extra": 0
+        },
+        "cited": 3,
+        "focus": [
+          "画面模糊",
+          "画面失真"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 画面失真 · 样本观察",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，开关后处理，记录失真位置。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/9297",
+            "https://github.com/Comfy-Org/ComfyUI/issues/9138"
+          ]
+        },
+        {
+          "title": "模型归纳 · InvokeAI · 画面模糊 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议固定种子，切换采样器，记录清晰度。",
+          "refs": [
+            "https://github.com/invoke-ai/InvokeAI/issues/8608"
+          ]
+        }
+      ],
+      "supplement": true
+    },
+    {
+      "round": "c",
+      "task": 2,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        901,
+        59
+      ],
+      "semantic_ms": 12136,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 3,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 1,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 1,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 遮罩绘制 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议使用同一底图，对照软边和硬边，记录选区边缘偏差。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/10462"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "c",
+      "task": 2,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        891,
+        78
+      ],
+      "semantic_ms": 3857,
+      "estimated_closeai_cny": 0.0037137,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 1,
+        "信息不足": 3,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 0,
+        "rejected": 1,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 0,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [],
+      "supplement": false
+    },
+    {
+      "round": "d",
+      "task": 2,
+      "model": "hy4-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        944,
+        59
+      ],
+      "semantic_ms": 1346,
+      "estimated_closeai_cny": null,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 2,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 1,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 1,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 遮罩绘制 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议使用同一底图，对照软边和硬边，记录选区边缘偏差。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/10462"
+          ]
+        }
+      ],
+      "supplement": false
+    },
+    {
+      "round": "d",
+      "task": 2,
+      "model": "deepseek-v4.1-flash",
+      "first_context_sha256_prefix": "44c63198a6",
+      "calls": 1,
+      "tokens": [
+        934,
+        58
+      ],
+      "semantic_ms": 3471,
+      "estimated_closeai_cny": 0.003603,
+      "metrics": {
+        "数据库主帖": 25238,
+        "筛选记录": 2980,
+        "可检索": 2842,
+        "初步命中": 38,
+        "首轮来源": 6,
+        "候选材料": 5,
+        "送审材料": 5,
+        "有效判读": 5,
+        "支持": 1,
+        "反例": 0,
+        "无关": 2,
+        "信息不足": 2,
+        "未判": 0,
+        "报告引用": 1,
+        "模型请求": 1
+      },
+      "generation": {
+        "version": "IC-RAG50-3",
+        "findings": 1,
+        "rejected": 0,
+        "sources": {
+          "retrieval": 4,
+          "rule": 1,
+          "extra": 0
+        },
+        "cited": 1,
+        "focus": [
+          "遮罩绘制"
+        ]
+      },
+      "findings": [
+        {
+          "title": "模型归纳 · ComfyUI · 遮罩绘制 · 个案",
+          "body": "就该障碍，所引材料中有支持线索。建议使用同一底图，对照软边和硬边，记录选区边缘偏差。",
+          "refs": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/10462"
+          ]
+        }
+      ],
+      "supplement": false
+    }
+  ]
+}

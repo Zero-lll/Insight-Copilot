@@ -12,6 +12,7 @@ def apply(db,base,kind,result,depth=2):
     parts=[]
     labels=Counter()
     per={p:Counter() for p in s['products']}
+    stages={p:Counter() for p in per}
     seen=set()
     for step,entry in enumerate(logs):
         for idx,d in enumerate(entry['docs']):
@@ -19,8 +20,11 @@ def apply(db,base,kind,result,depth=2):
             live=fetch(db,s,kind,d['product'],d['url'],d['number'])
             if not live or d!=live or d['url'] in seen:raise ValueError('source mismatch')
             seen.add(d['url'])
+            stage=stages[d['product']]
+            stage['extra' if step else 'first']+=1
+            stage['sent']+=int(entry['sent'])
             line,label=entry['rows'][idx] if idx<len(entry['rows']) else (0,'?')
-            if label not in DIRECTIONS or not 1<=line<=len(d['lines']):
+            if not entry['sent'] or type(label)!=str or label not in DIRECTIONS or type(line)!=int or not 1<=line<=len(d['lines']):
                 labels['?']+=1
                 continue
             labels[label]+=1
@@ -67,6 +71,21 @@ def apply(db,base,kind,result,depth=2):
     r['limits']='仅限抽取的主帖片段，不作产品排名。'+r['limits']
     r['plan']=dict(version=result['version'],method='语义证据核验',steps=[],stop=path)
     r['limits']='图表仅描述原数据库和规则命中，不代表本次片段判断。'+r['limits']
+    if 'retrieval47' in base:
+        # Sources include rule/planner candidates as well as the hybrid ranking.
+        sources=Counter(d['product'] for d in base['ev'])
+        table=[]
+        for p,c in per.items():
+            stage=stages[p]
+            sent=stage['sent']
+            valid=sum(c.values())
+            table.append([p,base['retrieval47']['counts'][p],sources[p],stage['first'],
+                          stage['extra'],sent,valid,sent-valid,c['S'],c['C'],c['N'],c['U']])
+            if not (stage['first']+stage['extra']):
+                r['parts'].append(['材料缺口',p+' 没有通过筛查的片段。请扩大时间范围或查原帖，不能据此认定没有问题。',[]])
+            elif not valid:
+                r['parts'].append(['判读缺口',p+' 有候选片段，但没有有效判读。请复查原帖或稍后重试。',[]])
+        r['tables']=[['证据从哪里来', ['产品','检索候选','合并来源','首轮入选','补查入选','送审','有效','送审未判','支持','反例','无关','信息不足'],table],*r.get('tables',[])]
     a=r['audit']
     a['grade']='证据不足' if failed or any(c['S']+c['C']<2 for c in per.values()) else '样本观察'
     a['advice']='只引用明确支持或反例，主题命中和证据方向分开统计。'

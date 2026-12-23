@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-23",
+  "python": "3.13.9",
+  "protocol": "ed3d223adc4dae1f26c0b18bbc6d0d572ed7a0920f1f92fc5ab9b6e0af3ff00a",
+  "files": {
+    "web35.py": "b39cb4376d5f7662470225d560c9c329f7927b0677d3ddd0aae2a75cc711b968",
+    "semantic35.py": "7f3ab4d3450d05f6961a164d2b302c3420fa5e4ff86a18702922230ed7a68b32",
+    "__init__.py": "03efe6b1aacb648fccb7dafb5485e92a4cced7640ca2a5f225450946459c163c",
+    "research.py": "2a01522e29d1e521e88f97dd362b3abd8bd597ad99e472ec296b19746d22202c"
+  },
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "model_calls": 0,
+  "skipped": 0,
+  "failed": 0,
+  "n": 12,
+  "rows": [
+    {
+      "id": "P1Q1",
+      "products": [
+        "ComfyUI",
+        "InvokeAI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 5,
+        "InvokeAI": 5
+      },
+      "all_candidates": 15,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.01,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P1Q2",
+      "products": [
+        "ComfyUI",
+        "InvokeAI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 5,
+        "InvokeAI": 5
+      },
+      "all_candidates": 15,
+      "live47": [
+        4,
+        1
+      ],
+      "extra_ms": 0.012,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "P1Q3",
+      "products": [
+        "ComfyUI",
+        "InvokeAI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 5,
+        "InvokeAI": 5
+      },
+      "all_candidates": 14,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.008,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P1Q4",
+      "products": [
+        "ComfyUI",
+        "InvokeAI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 3,
+        "InvokeAI": 2
+      },
+      "all_candidates": 11,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.006,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P2Q1",
+      "products": [
+        "Fooocus",
+        "Stable Diffusion WebUI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "Fooocus": 1,
+        "Stable Diffusion WebUI": 4
+      },
+      "all_candidates": 7,
+      "live47": [
+        2,
+        3
+      ],
+      "extra_ms": 0.006,
+      "extra_calls": 0,
+      "refill48": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "P2Q2",
+      "products": [
+        "Fooocus",
+        "Stable Diffusion WebUI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "Fooocus": 5,
+        "Stable Diffusion WebUI": 5
+      },
+      "all_candidates": 12,
+      "live47": [
+        0,
+        2
+      ],
+      "extra_ms": 124.399,
+      "extra_calls": 1,
+      "refill48": [
+        0,
+        2
+      ],
+      "eligible_docs": {
+        "Fooocus": [
+          56,
+          0
+        ]
+      }
+    },
+    {
+      "id": "P2Q3",
+      "products": [
+        "Fooocus",
+        "Stable Diffusion WebUI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "Fooocus": 1,
+        "Stable Diffusion WebUI": 4
+      },
+      "all_candidates": 8,
+      "live47": [
+        2,
+        3
+      ],
+      "extra_ms": 0.02,
+      "extra_calls": 0,
+      "refill48": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "P2Q4",
+      "products": [
+        "Fooocus",
+        "Stable Diffusion WebUI"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "Fooocus": 1,
+        "Stable Diffusion WebUI": 4
+      },
+      "all_candidates": 8,
+      "live47": [
+        3,
+        4
+      ],
+      "extra_ms": 0.008,
+      "extra_calls": 0,
+      "refill48": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "P3Q1",
+      "products": [
+        "ComfyUI",
+        "Krita AI Diffusion"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 5,
+        "Krita AI Diffusion": 5
+      },
+      "all_candidates": 16,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.008,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P3Q2",
+      "products": [
+        "ComfyUI",
+        "Krita AI Diffusion"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 5,
+        "Krita AI Diffusion": 5
+      },
+      "all_candidates": 14,
+      "live47": [
+        4,
+        2
+      ],
+      "extra_ms": 0.007,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "P3Q3",
+      "products": [
+        "ComfyUI",
+        "Krita AI Diffusion"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 4,
+        "Krita AI Diffusion": 1
+      },
+      "all_candidates": 11,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.007,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P3Q4",
+      "products": [
+        "ComfyUI",
+        "Krita AI Diffusion"
+      ],
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "hybrid": {
+        "ComfyUI": 2,
+        "Krita AI Diffusion": 3
+      },
+      "all_candidates": 10,
+      "live47": [
+        4,
+        4
+      ],
+      "extra_ms": 0.008,
+      "extra_calls": 0,
+      "refill48": [
+        4,
+        4
+      ]
+    }
+  ],
+  "live47": {
+    "both": 11,
+    "docs": 78
+  },
+  "refill48": {
+    "both": 11,
+    "docs": 78
+  },
+  "policy_sha": "0fa1e4224fde1990607a18b368c879a6cbe39a29de252345b2694c39b479be03",
+  "year": 2025,
+  "followup": "40362edde293933e981d955d5785aac521a030b82a033e72bb04f6f1a20275be",
+  "overhead": {
+    "calls": 1,
+    "n": 12,
+    "mean_ms": 10.375,
+    "p95_ms": 124.399
+  }
+}

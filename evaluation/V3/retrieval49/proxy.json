@@ -1,0 +1,1580 @@
+{
+  "date": "2026-12-23",
+  "python": "3.13.9",
+  "stage": "proxy",
+  "inputs": {
+    "protocol": "fd9db9c5b7541fd9ba02bb3d47f92abe89d2ad004163b9e353d771947f22dad6",
+    "dev": "cd16d5518093c5a80762f20ac9b77bd9005a530586ec68036c587ed425c0f787",
+    "proxy": "5200f0af885bde25967e06d203e696f9a608dc07e64afeab17e54d404d174714",
+    "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+    "code": "7d963b49833e9a274ec00908013f1f589990c0315a34a0b919810a38c55319e3"
+  },
+  "local": true,
+  "generative_calls": 0,
+  "skipped": 0,
+  "stats": {
+    "R2": {
+      "n": 102,
+      "hit": 29,
+      "mrr": 0.175163,
+      "errors": 0,
+      "mean_ms": 55.35,
+      "p95_ms": 82.217
+    },
+    "R4": {
+      "n": 102,
+      "hit": 30,
+      "mrr": 0.192974,
+      "errors": 0,
+      "mean_ms": 54.492,
+      "p95_ms": 76.639
+    }
+  },
+  "rows": [
+    {
+      "id": "Q001",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 38.764
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 36.331
+      }
+    },
+    {
+      "id": "Q002",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 3,
+        "error": null,
+        "ms": 47.624
+      },
+      "R2": {
+        "rank": 4,
+        "error": null,
+        "ms": 48.028
+      }
+    },
+    {
+      "id": "Q003",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 50.787
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.374
+      }
+    },
+    {
+      "id": "Q004",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 46.596
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.951
+      }
+    },
+    {
+      "id": "Q005",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 60.478
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.993
+      }
+    },
+    {
+      "id": "Q006",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 64.899
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 65.568
+      }
+    },
+    {
+      "id": "Q007",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 77.007
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 62.705
+      }
+    },
+    {
+      "id": "Q008",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 47.05
+      },
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 48.129
+      }
+    },
+    {
+      "id": "Q009",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 101.712
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 81.296
+      }
+    },
+    {
+      "id": "Q010",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 60.804
+      },
+      "R2": {
+        "rank": 5,
+        "error": null,
+        "ms": 82.217
+      }
+    },
+    {
+      "id": "Q011",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 54.518
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 62.251
+      }
+    },
+    {
+      "id": "Q012",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.67
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 49.299
+      }
+    },
+    {
+      "id": "Q013",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.713
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 73.459
+      }
+    },
+    {
+      "id": "Q014",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 73.318
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 72.588
+      }
+    },
+    {
+      "id": "Q015",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.884
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 43.518
+      }
+    },
+    {
+      "id": "Q016",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 59.112
+      },
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 60.282
+      }
+    },
+    {
+      "id": "Q017",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 59.109
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 62.16
+      }
+    },
+    {
+      "id": "Q018",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 3,
+        "error": null,
+        "ms": 72.932
+      },
+      "R2": {
+        "rank": 3,
+        "error": null,
+        "ms": 67.909
+      }
+    },
+    {
+      "id": "Q019",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 63.0
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 72.509
+      }
+    },
+    {
+      "id": "Q020",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 57.905
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 64.922
+      }
+    },
+    {
+      "id": "Q021",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 58.705
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 67.388
+      }
+    },
+    {
+      "id": "Q022",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 58.9
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 64.464
+      }
+    },
+    {
+      "id": "Q023",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 56.564
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 58.327
+      }
+    },
+    {
+      "id": "Q024",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 67.964
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 66.368
+      }
+    },
+    {
+      "id": "Q025",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 45.34
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 39.175
+      }
+    },
+    {
+      "id": "Q026",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.257
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 48.498
+      }
+    },
+    {
+      "id": "Q027",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 24.229
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 25.319
+      }
+    },
+    {
+      "id": "Q028",
+      "product": "Fooocus",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 46.588
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 39.382
+      }
+    },
+    {
+      "id": "Q029",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 78.239
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 73.939
+      }
+    },
+    {
+      "id": "Q030",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 72.693
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 72.353
+      }
+    },
+    {
+      "id": "Q031",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 29.485
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 28.135
+      }
+    },
+    {
+      "id": "Q032",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 65.013
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 64.058
+      }
+    },
+    {
+      "id": "Q033",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 40.991
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 39.789
+      }
+    },
+    {
+      "id": "Q034",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 68.358
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.796
+      }
+    },
+    {
+      "id": "Q035",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 58.296
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 58.739
+      }
+    },
+    {
+      "id": "Q036",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.641
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 50.559
+      }
+    },
+    {
+      "id": "Q037",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 3,
+        "error": null,
+        "ms": 63.268
+      },
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 55.676
+      }
+    },
+    {
+      "id": "Q038",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.642
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 52.2
+      }
+    },
+    {
+      "id": "Q039",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 53.116
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 41.626
+      }
+    },
+    {
+      "id": "Q040",
+      "product": "Fooocus",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 29.468
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 33.141
+      }
+    },
+    {
+      "id": "Q041",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 46.401
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 54.819
+      }
+    },
+    {
+      "id": "Q042",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 5,
+        "error": null,
+        "ms": 35.493
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 41.163
+      }
+    },
+    {
+      "id": "Q043",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 40.784
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 44.32
+      }
+    },
+    {
+      "id": "Q044",
+      "product": "Fooocus",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 73.516
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.754
+      }
+    },
+    {
+      "id": "Q045",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.425
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.15
+      }
+    },
+    {
+      "id": "Q046",
+      "product": "Fooocus",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 38.291
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 40.226
+      }
+    },
+    {
+      "id": "Q047",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 52.936
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 58.784
+      }
+    },
+    {
+      "id": "Q048",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 60.405
+      },
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 69.216
+      }
+    },
+    {
+      "id": "Q049",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 32.076
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 36.856
+      }
+    },
+    {
+      "id": "Q050",
+      "product": "Fooocus",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 41.052
+      },
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 39.854
+      }
+    },
+    {
+      "id": "Q051",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 31.904
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 34.049
+      }
+    },
+    {
+      "id": "Q052",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 43.728
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 45.37
+      }
+    },
+    {
+      "id": "Q053",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 28.694
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 27.78
+      }
+    },
+    {
+      "id": "Q054",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 49.001
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 43.785
+      }
+    },
+    {
+      "id": "Q055",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 66.288
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 63.226
+      }
+    },
+    {
+      "id": "Q056",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 66.33
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 60.599
+      }
+    },
+    {
+      "id": "Q057",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 46.864
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 37.606
+      }
+    },
+    {
+      "id": "Q058",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 57.251
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 53.358
+      }
+    },
+    {
+      "id": "Q059",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 38.64
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 37.772
+      }
+    },
+    {
+      "id": "Q060",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.238
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.748
+      }
+    },
+    {
+      "id": "Q061",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 60.744
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 47.513
+      }
+    },
+    {
+      "id": "Q062",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 47.93
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.363
+      }
+    },
+    {
+      "id": "Q063",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 78.313
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 76.639
+      }
+    },
+    {
+      "id": "Q064",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 67.424
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 90.719
+      }
+    },
+    {
+      "id": "Q065",
+      "product": "SwarmUI",
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 31.725
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 32.274
+      }
+    },
+    {
+      "id": "Q066",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 56.877
+      },
+      "R2": {
+        "rank": 4,
+        "error": null,
+        "ms": 61.54
+      }
+    },
+    {
+      "id": "Q067",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 82.939
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 79.657
+      }
+    },
+    {
+      "id": "Q068",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 49.594
+      },
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 47.495
+      }
+    },
+    {
+      "id": "Q069",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 75.49
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 83.146
+      }
+    },
+    {
+      "id": "Q070",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.326
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 68.669
+      }
+    },
+    {
+      "id": "Q071",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 37.313
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 32.739
+      }
+    },
+    {
+      "id": "Q072",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 47.325
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 62.369
+      }
+    },
+    {
+      "id": "Q073",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 46.121
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 51.008
+      }
+    },
+    {
+      "id": "Q074",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 32.425
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 34.23
+      }
+    },
+    {
+      "id": "Q075",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.388
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.396
+      }
+    },
+    {
+      "id": "Q076",
+      "product": "InvokeAI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 63.712
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 84.111
+      }
+    },
+    {
+      "id": "Q077",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 4,
+        "error": null,
+        "ms": 33.111
+      },
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 31.754
+      }
+    },
+    {
+      "id": "Q078",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 56.484
+      },
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 56.855
+      }
+    },
+    {
+      "id": "Q079",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 68.761
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 75.694
+      }
+    },
+    {
+      "id": "Q080",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 114.187
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.262
+      }
+    },
+    {
+      "id": "Q081",
+      "product": "Fooocus",
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 27.161
+      },
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 36.042
+      }
+    },
+    {
+      "id": "Q082",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 38.962
+      },
+      "R2": {
+        "rank": 3,
+        "error": null,
+        "ms": 38.887
+      }
+    },
+    {
+      "id": "Q083",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 4,
+        "error": null,
+        "ms": 64.611
+      },
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 71.558
+      }
+    },
+    {
+      "id": "Q084",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 53.891
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.304
+      }
+    },
+    {
+      "id": "Q085",
+      "product": "SwarmUI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 33.3
+      },
+      "R4": {
+        "rank": 5,
+        "error": null,
+        "ms": 34.184
+      }
+    },
+    {
+      "id": "Q086",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 38.381
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 47.344
+      }
+    },
+    {
+      "id": "Q087",
+      "product": "SwarmUI",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 55.016
+      },
+      "R4": {
+        "rank": 4,
+        "error": null,
+        "ms": 53.829
+      }
+    },
+    {
+      "id": "Q088",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 3,
+        "error": null,
+        "ms": 57.793
+      },
+      "R2": {
+        "rank": 3,
+        "error": null,
+        "ms": 51.823
+      }
+    },
+    {
+      "id": "Q089",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 63.534
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 47.373
+      }
+    },
+    {
+      "id": "Q090",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 5,
+        "error": null,
+        "ms": 43.931
+      },
+      "R2": {
+        "rank": 3,
+        "error": null,
+        "ms": 50.205
+      }
+    },
+    {
+      "id": "Q091",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 51.662
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 46.714
+      }
+    },
+    {
+      "id": "Q092",
+      "product": "SwarmUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 43.107
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 41.052
+      }
+    },
+    {
+      "id": "Q093",
+      "product": "ComfyUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 66.38
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 50.609
+      }
+    },
+    {
+      "id": "Q094",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 83.569
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 85.319
+      }
+    },
+    {
+      "id": "Q095",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 53.118
+      },
+      "R4": {
+        "rank": 1,
+        "error": null,
+        "ms": 51.822
+      }
+    },
+    {
+      "id": "Q096",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 2,
+        "error": null,
+        "ms": 53.267
+      },
+      "R2": {
+        "rank": 2,
+        "error": null,
+        "ms": 48.521
+      }
+    },
+    {
+      "id": "Q097",
+      "product": "InvokeAI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.091
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 56.701
+      }
+    },
+    {
+      "id": "Q098",
+      "product": "ComfyUI",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 72.852
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 71.094
+      }
+    },
+    {
+      "id": "Q099",
+      "product": "Krita AI Diffusion",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 55.993
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 49.982
+      }
+    },
+    {
+      "id": "Q100",
+      "product": "Krita AI Diffusion",
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 61.975
+      },
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 57.89
+      }
+    },
+    {
+      "id": "Q101",
+      "product": "Stable Diffusion WebUI",
+      "R2": {
+        "rank": 0,
+        "error": null,
+        "ms": 70.053
+      },
+      "R4": {
+        "rank": 0,
+        "error": null,
+        "ms": 75.979
+      }
+    },
+    {
+      "id": "Q102",
+      "product": "Stable Diffusion WebUI",
+      "R4": {
+        "rank": 3,
+        "error": null,
+        "ms": 60.766
+      },
+      "R2": {
+        "rank": 1,
+        "error": null,
+        "ms": 63.777
+      }
+    }
+  ],
+  "paired": {
+    "win": 3,
+    "loss": 2,
+    "tie": 97,
+    "p": 1,
+    "gate": true
+  },
+  "by_product": {
+    "ComfyUI": {
+      "R2": {
+        "n": 19,
+        "hit": 3,
+        "mrr": 0.092105,
+        "errors": 0,
+        "mean_ms": 67.63,
+        "p95_ms": 90.719
+      },
+      "R4": {
+        "n": 19,
+        "hit": 3,
+        "mrr": 0.105263,
+        "errors": 0,
+        "mean_ms": 67.327,
+        "p95_ms": 114.187
+      }
+    },
+    "Fooocus": {
+      "R2": {
+        "n": 13,
+        "hit": 3,
+        "mrr": 0.153846,
+        "errors": 0,
+        "mean_ms": 38.16,
+        "p95_ms": 53.116
+      },
+      "R4": {
+        "n": 13,
+        "hit": 2,
+        "mrr": 0.115385,
+        "errors": 0,
+        "mean_ms": 40.846,
+        "p95_ms": 73.516
+      }
+    },
+    "InvokeAI": {
+      "R2": {
+        "n": 26,
+        "hit": 7,
+        "mrr": 0.195513,
+        "errors": 0,
+        "mean_ms": 58.326,
+        "p95_ms": 77.007
+      },
+      "R4": {
+        "n": 26,
+        "hit": 8,
+        "mrr": 0.24359,
+        "errors": 0,
+        "mean_ms": 56.183,
+        "p95_ms": 72.509
+      }
+    },
+    "Krita AI Diffusion": {
+      "R2": {
+        "n": 14,
+        "hit": 4,
+        "mrr": 0.14881,
+        "errors": 0,
+        "mean_ms": 45.373,
+        "p95_ms": 57.89
+      },
+      "R4": {
+        "n": 14,
+        "hit": 6,
+        "mrr": 0.288095,
+        "errors": 0,
+        "mean_ms": 43.655,
+        "p95_ms": 61.975
+      }
+    },
+    "Stable Diffusion WebUI": {
+      "R2": {
+        "n": 18,
+        "hit": 4,
+        "mrr": 0.112963,
+        "errors": 0,
+        "mean_ms": 64.05,
+        "p95_ms": 101.712
+      },
+      "R4": {
+        "n": 18,
+        "hit": 4,
+        "mrr": 0.12037,
+        "errors": 0,
+        "mean_ms": 63.815,
+        "p95_ms": 81.296
+      }
+    },
+    "SwarmUI": {
+      "R2": {
+        "n": 12,
+        "hit": 8,
+        "mrr": 0.409722,
+        "errors": 0,
+        "mean_ms": 46.668,
+        "p95_ms": 62.369
+      },
+      "R4": {
+        "n": 12,
+        "hit": 7,
+        "mrr": 0.304167,
+        "errors": 0,
+        "mean_ms": 43.948,
+        "p95_ms": 56.877
+      }
+    }
+  }
+}

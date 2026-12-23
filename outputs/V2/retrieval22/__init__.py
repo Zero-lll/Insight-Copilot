@@ -22,8 +22,22 @@ LEXICON={
  "显存":"vram", "内存":"memory", "放大":"upscale", "质量":"quality",
  "导出":"export", "反馈类型":"", "错误":"error", "插件":"plugin extension"
 }
-def terms(query):
+# Retrieval experiments are opt-in. Keep the historical lexicon and R0-R3 intact.
+EXTRA={
+    '队列|排队':'queue queued','卡住|卡死':'stuck freeze','崩溃|闪退':'crash crashes',
+    '慢|耗时':'slow latency','等待':'wait waiting','进度':'progress',
+    '模糊':'blurry blurred','失真|伪影':'artifacts distorted','画面|图像|图片':'image',
+    '加载':'load loading','找不到|缺失':'missing','路径':'path','列表':'list',
+    '缓存':'cache','占用|泄漏':'usage leak','切换':'switch',
+    '历史':'history','恢复':'restore recover','预览':'preview','重新打开':'reopen',
+    '后端':'backend','界面':'ui interface','浏览器':'browser',
+    '删除':'remove delete','单个':'single','临时':'temporary','完成':'completed finished',
+    '种子':'seed','尺寸':'size resolution','格式':'format','透明':'transparent',
+    '权重控制':'weight','采样':'sampler sampling','重绘':'inpaint','擦除':'erase eraser',
+}
+def terms(query,expand=False):
     extra=' '.join(v for pattern,v in LEXICON.items() if re.search(pattern,query))
+    if expand:extra+=' '+' '.join(v for pattern,v in EXTRA.items() if re.search(pattern,query))
     query+=' '+extra
     return list(dict.fromkeys(x for x in re.findall(r'[^\W_]+',query.lower()) if x not in STOP and len(x)<=60 and len(x)>1))[:24]
 def scope_ids(db,s):
@@ -70,23 +84,25 @@ def selected():
     return json.loads(f.read_text(encoding='utf8'))['mode'] if f.exists() else 'R2'
 def retrieve(db,scope,query,mode='auto',k=5):
     if mode=='auto':mode=selected()
-    if mode not in ('R0','R1','R2','R3') or type(k)!=int or not 1<=k<=30:raise ValueError('检索参数无效')
+    if mode not in ('R0','R1','R2','R3','R4','R5') or type(k)!=int or not 1<=k<=30:raise ValueError('检索参数无效')
     if not isinstance(query,str) or not query.strip() or len(query)>900 or not safe(query):return []
     ids=scope_ids(db,scope)
     if mode!='R0':
         import rag22
         ids.intersection_update(rag22.ids(scope['version']))
     if not ids:return []
-    tokens=terms(query)
+    tokens=terms(query,expand=mode=='R5')
     kw=keyword(db,tokens,scope,ids) if mode!='R1' else []
     vec=[];spans={};sim={}
     if mode!='R0':
         for i,score,*span in rag22.vector_spans(scope['version'],query,ids,DEPTH):
             if i not in ids or i in sim:continue
             vec.append(i);sim[i]=float(score);spans[i]=span
+    # With c=60 two rank-45 matches beat a lone rank-1 result. Protect strong head matches.
+    c=2 if mode in ('R4','R5') else 60
     fusion={}
     for src in (kw,vec):
-        for n,i in enumerate(src,1):fusion[i]=fusion.get(i,0)+1/(60+n)
+        for n,i in enumerate(src,1):fusion[i]=fusion.get(i,0)+1/(c+n)
     ranked=sorted(fusion,key=lambda i:(-fusion[i],i))
     cache={}
     def get(i):

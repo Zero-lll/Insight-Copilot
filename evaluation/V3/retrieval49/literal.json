@@ -1,0 +1,30 @@
+{
+  "version": "49.2",
+  "snapshot": "70b1dbd2c5409a23bffa7793852ceac88fe61ce986cf52fe213189d02b7d6e98",
+  "period": [
+    "2022-08-18",
+    "2026-12-17"
+  ],
+  "query": "查找原文包含「{}」的反馈",
+  "terms": [
+    "CUDA out of memory",
+    "ModuleNotFoundError",
+    "AttributeError",
+    "RuntimeError",
+    "xformers",
+    "ControlNet",
+    "CLIPTextEncode",
+    "KSampler",
+    "LoRA",
+    "VAE",
+    "inpainting",
+    "negative prompt",
+    "model loading",
+    "workflow",
+    "torch.cuda",
+    "out of memory",
+    "ICNoSuchNodeQZ781",
+    "ICUnknownFaultYZ973"
+  ],
+  "protocol": "预设16术语与2个虚构无结果探针 × 六产品，按产品和日期过滤，参考为 eligible 标题或正文不区分大小写的连续子串命中；不检验语义相关性。Top5 直接比较 R4 和显式短语过滤，顺序交错。以所有有答案题计算 Hit@5、严格P@5、可填槽位命中率（分母每题min(5,可用数)之和），无答案误报按返回非空计。错误计零不剔除。仅当P@5提高且Hit不降、无越界、无空集误报时保留。"
+}

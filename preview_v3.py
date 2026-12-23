@@ -16,11 +16,18 @@ def serve(port=18660,bundle=None,context=None,replay=None,comparison=None,auto_r
     engine=None
     site=ROOT/'site'
     if bundle:
-        sys.path.insert(0,str(bundle.resolve()))
+        # Prefer the current workbench over a stale v3 namespace inside an older bundle.
+        sys.path[:0]=[str(ROOT),str(bundle.resolve())]
         import service
         service.init()
         from v3.research import Research
         engine=Research(context.resolve() if context else None)
+        # A sealed 006 bundle may predate the current live query policy.
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('ic_live_ranking',ROOT/'outputs/V2/retrieval22/__init__.py')
+        ranking=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ranking)
+        engine.live_retriever=ranking.retrieve
         site=bundle/'site'
     elif not (site/'index.html').exists():
         subprocess.run([sys.executable,'-B',str(ROOT/'online/build.py')],check=True)

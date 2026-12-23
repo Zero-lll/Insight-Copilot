@@ -9,6 +9,7 @@ from v3.research import Research,route
 from v3.strategy import decide
 from v3.evidence_report import investigate
 from v3.semantic35 import TERMS
+from v3 import grounded50
 
 CLAIMS={'遮罩编辑':'遮罩编辑或局部重绘实际失败、结果异常','创作效率':'排队等待或实际生成耗时过长',
         '提示词':'提示词复用或提示词控制实际受阻','生成质量':'生成结果失真、模糊或出现伪影'}
@@ -59,7 +60,16 @@ def judge(base,kind,client,network,deepseek=False):
             rounds=[dict(selected=len(x['docs']),judged=sum(v!='?' for _,v in x['rows']),
                          added=sum(v in ('S','C') for _,v in x['rows']),error=bool(x.get('error') or x.get('retrieval_error')))
                     for x in trace['log']])
-        return public_projection(result,provider)
+        result=public_projection(result,provider)
+        aspects=result.pop('_focus50',None)
+        if aspects:
+            # handle() places checked retrieval candidates first, before rule-only evidence.
+            count=sum(base.get('retrieval47',{}).get('counts',{}).values())
+            retrieved={e['url'] for e in base['ev'][:count]}
+            grounded50.attach(result,trace,kind,aspects,retrieved)
+        if result.pop('_counter50',False) and not metrics['反例']:
+            result['parts'].append(['反例核查','本次材料未提供可确认的反例，不能排除其他使用条件下表现正常。建议扩大时间范围继续核对。',[]])
+        return result
     except Exception:
         return None
     finally:
@@ -149,7 +159,7 @@ def add_candidates(r,hybrid):
             refs.append(i)
             counts[p]+=1
     hybrid.update(counts=counts,refs=refs)
-    r['retrieval47']=dict(mode=hybrid['mode'],counts=counts,supplement=hybrid.get('supplement'))
+    r['retrieval47']=dict(mode=hybrid['mode'],ranking=hybrid.get('ranking'),counts=counts,supplement=hybrid.get('supplement'))
     if hybrid.get('supplement'):r['activities'].append(hybrid['supplement'])
     r['activities'].append(hybrid['mode']+' · 回查 '+str(len(refs))+' 条候选')
     if refs:
@@ -281,7 +291,7 @@ def handle(req,client,network,preview):
             evidence=report
             if full:
                 ids=hybrid['refs']
-                evidence=dict(report,ev=[report['ev'][i] for i in ids]+[e for i,e in enumerate(report['ev']) if i not in ids])
+                evidence=dict(report,_counter50=bool(re.search(r'反例|反证|counterexample',q,re.I)),_focus50=grounded50.focus(kind,q),ev=[report['ev'][i] for i in ids]+[e for i,e in enumerate(report['ev']) if i not in ids])
             result=judge(evidence,kind,client,network,mode in ('deepseek','dsverify'))
             if result:
                 if full:
@@ -291,6 +301,7 @@ def handle(req,client,network,preview):
                         result['summary']=report['summary']+' '+result['summary']
                 return result
         report['hosted']='证据核验未完成或不适用 · 已保留基础研究'
+        if full:report['rag50']=dict(version=grounded50.VERSION,findings=0,cited=0,rejected=0,unavailable=True)
     return report
 
 def workspace(req,client,network,preview):

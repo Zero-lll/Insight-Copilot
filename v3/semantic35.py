@@ -96,7 +96,21 @@ def extra(db,r,kind,decision):
         if len(docs)==4:break
     return docs
 
-def request_rows(chat,usage,payload,docs,ps,terms):
+def request_rows(chat,usage,payload,docs,ps,terms,*,grounded=None):
+    if grounded:
+        from . import grounded50
+        kind,aspects,entry=grounded
+        prompt=PROMPT.split('只输出JSON对象')[0]+'next 非空时填[产品序号,搜索方向序号,理由]。禁止输出原文。'
+        if kind=='遮罩编辑' and aspects==['遮罩绘制']:
+            prompt+=('只判断绘制或选区操作障碍。单纯 ControlNet、插件、模型不兼容及功能建议不算支持。'
+                     '方面必须逐字填“遮罩绘制”。next 只能是空数组或一维数组。')
+        messages=[dict(role='system',content=prompt+grounded50.instruction(kind,aspects)),
+                  dict(role='user',content=json.dumps(payload,ensure_ascii=False,separators=(',',':')))]
+        content=chat(messages,usage)['content']
+        json.loads(content.strip().removeprefix('```json').removesuffix('```').strip(),object_pairs_hook=grounded50.unique_fields)
+        parsed=parse(content,docs,ps,terms)
+        entry['findings']=grounded50.read_findings(content)
+        return grounded50.guard_rows(parsed[0],docs,kind,aspects),parsed[1]
     messages=[dict(role='system',content=PROMPT),dict(role='user',content=json.dumps(payload,ensure_ascii=False))]
     return parse(chat(messages,usage)['content'],docs,ps,terms)
 
@@ -106,6 +120,7 @@ def study(db,r,kind,approved_question,claim,chat):
     log=[]
     start=time.monotonic()
     docs=initial(db,r,kind)
+    aspects=r.get('_focus50')
     for step in range(2):
         entry=dict(docs=docs,rows=[],next=[],sent=False)
         log.append(entry)
@@ -113,12 +128,23 @@ def study(db,r,kind,approved_question,claim,chat):
         terms=TERMS[kind] if not step else []
         payload=dict(研究目标=approved_question,待核主张=claim,产品=list(enumerate(ps,1)),可选搜索方向=list(enumerate(terms,1)),
             材料=[[i,d['product'],list(enumerate(d['lines'],1))] for i,d in enumerate(docs,1)])
+        if aspects:
+            # Stay within the smaller provider envelope. Never cut a citation line.
+            from . import grounded50
+            def size():
+                return len((PROMPT+grounded50.instruction(kind,aspects)+json.dumps(payload,ensure_ascii=False)).encode('utf8'))
+            while docs and size()>9300:
+                docs=docs[:-1]
+                payload['材料'].pop()
+            entry['docs']=docs
         before=usage[:]
         t=time.monotonic()
         try:
             if t-start>35 or sum(usage)>4500:raise TimeoutError()
-            entry['sent']=True
-            entry['rows'],entry['next']=request_rows(chat,usage,payload,docs,ps,terms)
+            if docs or not aspects:
+                entry['sent']=True
+                options={'grounded':(kind,aspects,entry)} if aspects else {}
+                entry['rows'],entry['next']=request_rows(chat,usage,payload,docs,ps,terms,**options)
             entry['invalid_rows']=sum(v=='?' for _,v in entry['rows'])
             if docs and entry['invalid_rows']==len(docs):entry['error']='NoValidRows'
         except Exception as ex:
@@ -137,6 +163,11 @@ def study(db,r,kind,approved_question,claim,chat):
         weak.sort(key=lambda i:(samples[ps[i-1]],matched.get(ps[i-1]) or 0,ps[i-1]))
         if weak and terms and (not entry['next'] or entry['next'][0] not in weak):
             entry['next']=[weak[0],entry['next'][1] if entry['next'] else 1,'样本不足']
+            entry['local_gap']=True
+        if (aspects and not weak and r.get('_counter50') and terms
+            and not any(v=='C' for _,v in entry['rows']) and not entry['next']):
+            target=min(range(1,len(ps)+1),key=lambda i:(samples[ps[i-1]],ps[i-1]))
+            entry['next']=[target,len(terms),'缺少反例']
             entry['local_gap']=True
         if not entry['next']:break
         try:docs=extra(db,r,kind,entry['next'])

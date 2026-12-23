@@ -1,5 +1,5 @@
 """V3 local policy and evidence checks. Does not accept SQL, tools or filesystem paths from clients."""
-import collections, contextlib, datetime, json, re, sqlite3, time, hashlib
+import collections, contextlib, datetime, json, re, sqlite3, time, hashlib, os
 from pathlib import Path
 
 if __package__:
@@ -219,9 +219,15 @@ class Research:
         if isinstance(s.get('topics'),list) and not label:s['topics']=[]
         r['plan']=dict(method=method_name,steps=b.steps,version='V3.0',stop='完成范围内检查')
         with self.read() as d:
+            # Only live single-product Top-5 searches opt in. Comparisons and the 24-document
+            # follow-up use their frozen R2 path. The server owns this switch.
+            local=getattr(self,'live_retriever',None)
+            upgraded=arm=='live' and len(ps)==1 and (hybrid is not None or local is not None) and os.getenv('IC_RRF_LEGACY')!='1'
+            ranking='R0' if getattr(self,'lexical',False) else ('R4' if upgraded else 'R2')
+            if hybrid is not None:hybrid['ranking']=ranking
             def search(query,subset):
                 z=dict(s,products=subset,sources=[self.repos[p] for p in subset])
-                return rr.retrieve(d,z,query,mode='R0' if getattr(self,'lexical',False) else 'R2',k=5)
+                return (local if upgraded and local else rr.retrieve)(d,z,query,mode=ranking,k=5)
             # Merge a single bounded follow-up for unrepresented products. Preview and historical protocols stay unchanged.
             if hybrid is not None:
                 try:

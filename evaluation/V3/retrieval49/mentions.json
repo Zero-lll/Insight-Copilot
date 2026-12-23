@@ -1,0 +1,1872 @@
+{
+  "date": "2026-12-23",
+  "python": "3.13.9",
+  "protocol": "9cfc3b1b569cbc1947db7dcd5108156d4f4b9b979598daf2dddd579357bb1fb0",
+  "source": "31cfe68cfe83190f7a25966de3870fb75d09d6303c71aecee0fe43f76bffc5d7",
+  "stats": {
+    "R4": {
+      "n": 108,
+      "positive": 88,
+      "empty": 20,
+      "hit": 87,
+      "correct": 273,
+      "slots": 412,
+      "false_alarm": 20,
+      "errors": 0,
+      "mean_ms": 43.733,
+      "p95_ms": 68.042
+    },
+    "R6": {
+      "n": 108,
+      "positive": 88,
+      "empty": 20,
+      "hit": 86,
+      "correct": 407,
+      "slots": 412,
+      "false_alarm": 0,
+      "errors": 0,
+      "mean_ms": 56.231,
+      "p95_ms": 102.161
+    }
+  },
+  "rows": [
+    {
+      "product": "ComfyUI",
+      "term": "CUDA out of memory",
+      "available": 4,
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 77.218,
+        "error": null
+      },
+      "R6": {
+        "returned": 4,
+        "correct": 4,
+        "ms": 128.376,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "ModuleNotFoundError",
+      "available": 40,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 78.995,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 53.766,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "AttributeError",
+      "available": 113,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 41.892,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 74.676,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "RuntimeError",
+      "available": 245,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 82.399,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 59.756,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "xformers",
+      "available": 115,
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 49.155,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 78.955,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "ControlNet",
+      "available": 292,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 83.129,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 54.817,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "CLIPTextEncode",
+      "available": 99,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 53.269,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 79.102,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "KSampler",
+      "available": 528,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 75.608,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 47.566,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "LoRA",
+      "available": 609,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 50.314,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 81.124,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "VAE",
+      "available": 674,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 86.283,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 59.547,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "inpainting",
+      "available": 73,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 43.823,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 80.43,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "negative prompt",
+      "available": 34,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 93.895,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 58.396,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "model loading",
+      "available": 47,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 77.947,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 104.159,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "workflow",
+      "available": 2617,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 96.237,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 56.552,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "torch.cuda",
+      "available": 54,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 61.32,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 122.006,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "out of memory",
+      "available": 116,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 114.869,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 68.042,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 49.082,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 61.679,
+        "error": null
+      }
+    },
+    {
+      "product": "ComfyUI",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 72.12,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 49.222,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "CUDA out of memory",
+      "available": 11,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 46.776,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 56.926,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "ModuleNotFoundError",
+      "available": 15,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 27.326,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 28.686,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "AttributeError",
+      "available": 9,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 27.658,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 31.686,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "RuntimeError",
+      "available": 53,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 33.035,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 26.8,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "xformers",
+      "available": 29,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 34.585,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 32.182,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "ControlNet",
+      "available": 25,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 31.997,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 27.738,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "CLIPTextEncode",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 28.384,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 20.063,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "KSampler",
+      "available": 1,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 30.465,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 37.004,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "LoRA",
+      "available": 149,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 41.6,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 46.16,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "VAE",
+      "available": 63,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 60.479,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 50.673,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "inpainting",
+      "available": 44,
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 33.701,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 36.155,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "negative prompt",
+      "available": 24,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 41.099,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 48.136,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "model loading",
+      "available": 3,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 41.231,
+        "error": null
+      },
+      "R6": {
+        "returned": 3,
+        "correct": 3,
+        "ms": 56.364,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "workflow",
+      "available": 14,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 35.481,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 39.905,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "torch.cuda",
+      "available": 8,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 45.47,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 47.676,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "out of memory",
+      "available": 23,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 51.298,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 48.68,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 32.426,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 18.245,
+        "error": null
+      }
+    },
+    {
+      "product": "Fooocus",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 18.907,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 31.813,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "CUDA out of memory",
+      "available": 18,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 66.13,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 73.569,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "ModuleNotFoundError",
+      "available": 37,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 49.331,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 35.005,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "AttributeError",
+      "available": 39,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 35.686,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 55.467,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "RuntimeError",
+      "available": 68,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 66.04,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 46.484,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "xformers",
+      "available": 128,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 49.118,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 63.849,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "ControlNet",
+      "available": 126,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 56.394,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 37.8,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "CLIPTextEncode",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 54.12,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 34.599,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "KSampler",
+      "available": 5,
+      "R6": {
+        "returned": 3,
+        "correct": 3,
+        "ms": 65.052,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 35.824,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "LoRA",
+      "available": 266,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 56.161,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 52.642,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "VAE",
+      "available": 158,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 62.961,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 40.578,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "inpainting",
+      "available": 134,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 33.77,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 64.381,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "negative prompt",
+      "available": 36,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 69.01,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 53.046,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "model loading",
+      "available": 10,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 71.774,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 103.258,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "workflow",
+      "available": 296,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 79.668,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 55.004,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "torch.cuda",
+      "available": 15,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 54.028,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 98.777,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "out of memory",
+      "available": 38,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 76.404,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 45.371,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 40.413,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 42.813,
+        "error": null
+      }
+    },
+    {
+      "product": "InvokeAI",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 43.902,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 41.183,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "CUDA out of memory",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 55.171,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 16.31,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "ModuleNotFoundError",
+      "available": 12,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 38.693,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 30.338,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "AttributeError",
+      "available": 8,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 27.169,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.739,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "RuntimeError",
+      "available": 20,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 33.784,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 32.081,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "xformers",
+      "available": 6,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 36.437,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 43.393,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "ControlNet",
+      "available": 123,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.692,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.765,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "CLIPTextEncode",
+      "available": 2,
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 27.254,
+        "error": null
+      },
+      "R6": {
+        "returned": 1,
+        "correct": 1,
+        "ms": 32.328,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "KSampler",
+      "available": 5,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.583,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 27.4,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "LoRA",
+      "available": 143,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.198,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 41.914,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "VAE",
+      "available": 54,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.056,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 33.802,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "inpainting",
+      "available": 71,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 35.805,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 36.728,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "negative prompt",
+      "available": 23,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 48.123,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 35.404,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "model loading",
+      "available": 3,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 47.107,
+        "error": null
+      },
+      "R6": {
+        "returned": 3,
+        "correct": 3,
+        "ms": 52.99,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "workflow",
+      "available": 154,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 44.111,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 37.504,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "torch.cuda",
+      "available": 1,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 37.267,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 48.115,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "out of memory",
+      "available": 4,
+      "R6": {
+        "returned": 4,
+        "correct": 4,
+        "ms": 51.298,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 35.897,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 27.007,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 29.184,
+        "error": null
+      }
+    },
+    {
+      "product": "Krita AI Diffusion",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 26.394,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 32.222,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "CUDA out of memory",
+      "available": 69,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 68.681,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 91.985,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "ModuleNotFoundError",
+      "available": 70,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 76.839,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 45.066,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "AttributeError",
+      "available": 141,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 46.654,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 92.179,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "RuntimeError",
+      "available": 303,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 97.01,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 57.175,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "xformers",
+      "available": 510,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 42.001,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 75.918,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "ControlNet",
+      "available": 491,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 66.921,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 55.989,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "CLIPTextEncode",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 50.115,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 56.044,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "KSampler",
+      "available": 1,
+      "R6": {
+        "returned": 1,
+        "correct": 1,
+        "ms": 65.462,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 45.603,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "LoRA",
+      "available": 538,
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 46.751,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 69.605,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "VAE",
+      "available": 219,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 68.426,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 57.317,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "inpainting",
+      "available": 298,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 53.529,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 74.057,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "negative prompt",
+      "available": 139,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 88.554,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 54.765,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "model loading",
+      "available": 14,
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 70.167,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 94.57,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "workflow",
+      "available": 98,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 85.67,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 62.209,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "torch.cuda",
+      "available": 33,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 66.224,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 102.161,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "out of memory",
+      "available": 114,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 82.833,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 56.937,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 48.236,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 56.148,
+        "error": null
+      }
+    },
+    {
+      "product": "Stable Diffusion WebUI",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 56.698,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 46.343,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "CUDA out of memory",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 39.711,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 14.342,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "ModuleNotFoundError",
+      "available": 5,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 23.601,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 21.813,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "AttributeError",
+      "available": 4,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 22.665,
+        "error": null
+      },
+      "R6": {
+        "returned": 4,
+        "correct": 4,
+        "ms": 37.228,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "RuntimeError",
+      "available": 6,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 30.436,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 29.002,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "xformers",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 29.674,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 12.185,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "ControlNet",
+      "available": 18,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 34.52,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 31.106,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "CLIPTextEncode",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 31.499,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 15.59,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "KSampler",
+      "available": 10,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 36.386,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 27.919,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "LoRA",
+      "available": 118,
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 28.348,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 37.445,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "VAE",
+      "available": 39,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 30.828,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 29.996,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "inpainting",
+      "available": 15,
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 28.454,
+        "error": null
+      },
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 32.499,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "negative prompt",
+      "available": 9,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 39.835,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 3,
+        "ms": 32.228,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "model loading",
+      "available": 2,
+      "R4": {
+        "returned": 5,
+        "correct": 1,
+        "ms": 41.443,
+        "error": null
+      },
+      "R6": {
+        "returned": 2,
+        "correct": 2,
+        "ms": 52.459,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "workflow",
+      "available": 123,
+      "R6": {
+        "returned": 5,
+        "correct": 5,
+        "ms": 48.826,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 4,
+        "ms": 42.01,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "torch.cuda",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 45.661,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 17.793,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "out of memory",
+      "available": 2,
+      "R6": {
+        "returned": 2,
+        "correct": 2,
+        "ms": 52.203,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 2,
+        "ms": 46.376,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "ICNoSuchNodeQZ781",
+      "available": 0,
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 28.749,
+        "error": null
+      },
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 16.443,
+        "error": null
+      }
+    },
+    {
+      "product": "SwarmUI",
+      "term": "ICUnknownFaultYZ973",
+      "available": 0,
+      "R6": {
+        "returned": 0,
+        "correct": 0,
+        "ms": 18.064,
+        "error": null
+      },
+      "R4": {
+        "returned": 5,
+        "correct": 0,
+        "ms": 25.465,
+        "error": null
+      }
+    }
+  ],
+  "skipped": 0,
+  "generative_calls": 0
+}
