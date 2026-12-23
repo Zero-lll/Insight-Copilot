@@ -124,8 +124,71 @@ def enrich(base,kind,depth,chat,remaining):
         无关=stats['off_topic'],不确定=stats['uncertain'],未完成=stats['failed'],报告引用=len(base['ev']))
     return True
 
-def dynamic(req,client,network,deepseek=False,depth='tools',kind=None):
-    # No reservation for SQL, fixed methods or a single valid tool.
+def add_candidates(r,hybrid):
+    """Rejoin the ranking to the same read-only snapshot. No text in public candidates."""
+    scope=r['scope']
+    refs=[]
+    by_url={e['url']:i for i,e in enumerate(r['ev'])}
+    counts={p:0 for p in scope['products']}
+    with engine.read() as db:
+        for hit in hybrid['hits']:
+            p,url=hit['product'],hit['url']
+            if p not in counts:continue
+            repo=scope['sources'][scope['products'].index(p)]
+            row=db.execute("""select number,substr(created_at,1,10) from l1
+              where id=? and product=? and repo=? and url=? and disposition='eligible'
+              and substr(created_at,1,10) between ? and ?""",
+              (hit['issue_id'],p,repo,url,scope['from'],scope['to'])).fetchone()
+            if not row or url!=f'https://github.com/{repo}/issues/{row[0]}':continue
+            i=by_url.setdefault(url,len(r['ev']))
+            if i in refs:continue
+            if i==len(r['ev']):
+                r['ev'].append(dict(product=p,url=url,number=row[0],day=row[1],label='检索候选',
+                    quality='仅链接',quote='检索候选，相关性待核对。'))
+            if r['ev'][i]['product']!=p:continue
+            refs.append(i)
+            counts[p]+=1
+    hybrid.update(counts=counts,refs=refs)
+    r['retrieval47']=dict(mode=hybrid['mode'],counts=counts,supplement=hybrid.get('supplement'))
+    if hybrid.get('supplement'):r['activities'].append(hybrid['supplement'])
+    r['activities'].append(hybrid['mode']+' · 回查 '+str(len(refs))+' 条候选')
+    if refs:
+        r['parts'].append(['相关原帖 · 待核对','按检索排名选取，不代表总体分布或模型已核实。',refs])
+    else:
+        r['parts'].append([hybrid['mode'],'没有可核验的检索候选，保留统计。',[]])
+    a=r['audit']
+    a['metrics']['报告引用']=len({i for _,_,ids in r['parts'] for i in ids})
+    for row in a['rows']:
+        row[-1]=sum(e['product']==row[0] for e in r['ev'])
+
+def aggregate_review(r,hybrid,request,provider):
+    # Only counts, no user question, identifiers, product names or snippets.
+    checks={'coverage_check':'检查主帖与可检索范围之间的缺口',
+            'sample_check':'检查检索候选覆盖了多少组，提示未覆盖组'}
+    tools=[dict(type='function',function=dict(name=k,description=v,
+        parameters=dict(type='object',properties={},additionalProperties=False))) for k,v in checks.items()]
+    rows=[[int(x[1]),int(x[2]),hybrid['counts'][x[0]]] for x in r['audit']['rows']]
+    messages=[dict(role='system',content='按各组的主帖、可检索、候选数，选一项最需要补充的检查。只调用一个无参数工具。'),
+              dict(role='user',content=json.dumps(rows))]
+    usage=[0,0]
+    reply=request(messages,usage,tools)
+    call,=reply['tool_calls']
+    f=call['function']
+    key=f['name']
+    if key not in checks or json.loads(f.get('arguments','{}'))!={}:raise ValueError('invalid check')
+    if key=='coverage_check':
+        result='；'.join(f'{row[0]} 有 {v[0]-v[1]} 条主帖不在可检索范围内' for row,v in zip(r['audit']['rows'],rows))
+    else:
+        missing=[row[0] for row,v in zip(r['audit']['rows'],rows) if not v[2]]
+        result=('没有候选的产品：'+'、'.join(missing)+'。不能据此判断没有反馈。' if missing else '每款所选产品均有候选，仍需回到原帖核验相关性。')
+    r['parts'].append([checks[key],result,[]])
+    r['activities'].append(provider+'选择 · '+checks[key])
+    r['hosted']=provider+' Agent · 汇总核查，未判读正文'
+    r['aggregate47']=dict(provider=provider,tool=key,tokens=usage)
+
+
+def dynamic(req,client,network,deepseek=False,depth='tools',kind=None,full=False):
+    # Reserve only when the first model request is about to run.
     task=dict(job=str(uuid.uuid4()),visitor_hash=client,net_hash=network)
     booked=False
     state='fallback'
@@ -156,7 +219,10 @@ def dynamic(req,client,network,deepseek=False,depth='tools',kind=None):
             with lock:
                 for i in (0,1):usage[i]+=counts[i]-before[i]
     try:
-        result=engine.run(req,arm='live',selector=(request,'DeepSeek' if deepseek else '混元'))
+        provider='DeepSeek' if deepseek else '混元'
+        hybrid={}
+        result=engine.run(req,arm='live',selector=(request,provider),**({'hybrid':hybrid} if full else {}))
+        if full:add_candidates(result,hybrid)
         failed=result.get('dispatch',{}).get('error')
         if not failed:state='ok'
         if depth in ('standard','deep') and not failed and result.get('profile') and attempts<2 and not getattr(engine,'fixture',False):
@@ -168,6 +234,13 @@ def dynamic(req,client,network,deepseek=False,depth='tools',kind=None):
             if state=='fallback' and not result.get('semantic'):
                 result['activities'].append('没有可用的片段判读，保留统计与检索结果')
                 result['hosted']='片段判读未完成 · 已保留原报告'
+        if full and attempts==0 and not failed and not getattr(engine,'fixture',False):
+            try:
+                aggregate_review(result,hybrid,request,provider)
+            except Exception:
+                state='fallback'
+                result['hosted']=provider+' 暂不可用或额度不足 · 仅统计与检索'
+                result['activities'].append('汇总核查未完成，保留已核实结果')
         return result
     finally:
         if booked:
@@ -178,24 +251,45 @@ def dynamic(req,client,network,deepseek=False,depth='tools',kind=None):
 def handle(req,client,network,preview):
     if not ready.wait(15):raise RuntimeError()
     mode=req.pop('model','off')
+    full=mode in ('full_agent','full_deepseek')
+    if full:mode=mode[5:]
     if mode not in ('off','agent','deepseek','standard','deep','verify','dsverify'):raise ValueError()
     if set(req)-{'question','products','from','to','skill','method'}:raise ValueError()
+    if req.get('skill') is not None and not isinstance(req['skill'],str):raise ValueError()
     depth,kind=strategy(req,mode) if mode!='off' else ('basic',None)
+    if full:
+        kind=topics.topic(req.get('skill') or '') or kind
+        if kind in TERMS:depth='verify'
+        elif mode=='agent' and kind in reader.NEED and depth!='deep':depth='standard'
+        elif depth=='basic':depth='tools'
     q=req.get('question','')
     if depth in ('standard','deep','verify') and kind and req.get('method','auto')=='auto' and route(q)=='反馈检索' and not decide(q,kind):
         req=dict(req,method='综合研究')
     if preview:
         data=engine.run(req,arm='live',preview=True)
         data['approach']={'standard':'主题分析','deep':'深入分析','verify':'核验证据','tools':'按需选工具','basic':'基础研究'}[depth]
+        if full:data['approach']='统计 + 混合检索 · '+data['approach']
         return data
     if depth in ('tools','standard','deep'):
-        return dynamic(req,client,network,mode=='deepseek',depth,kind)
-    report=engine.run(req,arm='live')
+        return dynamic(req,client,network,mode=='deepseek',depth,kind,full)
+    hybrid={}
+    report=engine.run(req,arm='live',**({'hybrid':hybrid} if full else {}))
+    if full:add_candidates(report,hybrid)
     report['hosted']='基础研究 · 统计与证据检索'
     if depth=='verify':
-        if kind in TERMS and report.get('profile'):
-            result=judge(report,kind,client,network,mode in ('deepseek','dsverify'))
-            if result:return result
+        if not getattr(engine,"fixture",False) and kind in TERMS and (report.get('profile') or (full and report['ev'])):
+            evidence=report
+            if full:
+                ids=hybrid['refs']
+                evidence=dict(report,ev=[report['ev'][i] for i in ids]+[e for i,e in enumerate(report['ev']) if i not in ids])
+            result=judge(evidence,kind,client,network,mode in ('deepseek','dsverify'))
+            if result:
+                if full:
+                    result['activities']=report['activities']+result['activities']
+                    if req.get('skill') or report['plan']['method']=='快速统计':
+                        result['parts']=[x for x in report['parts'] if not x[2]]+result['parts']
+                        result['summary']=report['summary']+' '+result['summary']
+                return result
         report['hosted']='证据核验未完成或不适用 · 已保留基础研究'
     return report
 

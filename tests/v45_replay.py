@@ -50,9 +50,15 @@ with sync_playwright() as w:
     page.set_default_timeout(10000)
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
+    # Replay the frozen protocol with its original ordering, independently of the new live ranking.
+    def archived(route):
+        data=route.request.post_data_json
+        data['model']=data['model'].removeprefix('full_')
+        route.continue_(post_data=json.dumps(data))
+    page.route('**/api/research',archived)
     page.goto(origin+'/?forest&test=1')
     page.wait_for_selector('option[value=deepseek]:enabled',state='attached')
-    assert page.get_by_label('分析助手',exact=True).locator('option').all_text_contents()==['基础研究','混元 Agent','DeepSeek Agent']
+    assert page.get_by_label('分析助手',exact=True).locator('option').all_text_contents()==['混元 Agent','DeepSeek Agent']
     for p in ps:page.locator('#chips button',has_text=p).click()
     page.locator('#dateA').fill(start)
     page.locator('#dateB').fill(end)

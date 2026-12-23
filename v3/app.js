@@ -75,15 +75,15 @@ if(V3.full&&!V3.fixture){
 if(V3.cloud){
  aiMode=add(add(bench.querySelector('.scopeLine'),'label','分析助手　'),'select','')
  aiMode.setAttribute('aria-label','分析助手')
- aiMode.add(new Option('基础研究','off'))
  const hy=new Option('混元 Agent','agent'),ds=new Option('DeepSeek Agent','deepseek')
- hy.disabled=ds.disabled=true
  aiMode.add(hy);aiMode.add(ds)
+ aiMode.value='agent'
+ hy.disabled=ds.disabled=true
  info.textContent='正在连接研究库…'
  aiMode.onchange=()=>{
   forecast()
-  if(aiMode.value==='off')info.textContent=hy.disabled?'AI 暂不可用，仍可查询、看图表和导出。':'基础研究直接查数据。选择 Agent 后自动分析，按需核验证据。'
-  else info.textContent=(aiMode.value==='deepseek'?'DeepSeek 经 CloseAI':'混元')+'按需选择工具和判读已筛查的反馈片段。两款助手共享每日 5 次额度，请勿输入个人信息。'
+  info.textContent=hy.disabled&&ds.disabled?'AI 暂不可用，仍可查询、检索和导出。':
+    (aiMode.value==='deepseek'?'DeepSeek 经 CloseAI':'混元')+' · 每次研究都查统计与相关原帖。模型核对汇总，授权主题可判读脱敏片段。每日共享 5 次，请勿输入个人信息。'
  }
  async function checkService(attempt=0){
   try{
@@ -95,6 +95,7 @@ if(V3.cloud){
    }
    hy.disabled=!state.ai
    ds.disabled=!state.deepseek
+   if(hy.disabled&&!ds.disabled)aiMode.value="deepseek"
    aiMode.onchange()
   }catch{
    info.textContent='研究库正在启动或连接中断，请稍后重试。'
@@ -216,7 +217,7 @@ function forecast(){
    let text
    if(V3.full){
     const request=body(req)
-    if(V3.cloud)request.model=aiMode.value
+    if(V3.cloud)request.model='full_'+aiMode.value
     const x=await api('preview',request,AbortSignal.timeout(6000))
     const reason={'快速统计':'可直接计数','反馈检索':'先查相关案例','综合研究':'需核对多项证据'}
     const names=Object.keys(x.counts)
@@ -255,7 +256,7 @@ async function run(req){
  pending=new AbortController()
  try{
   const data=body(req)
-  if(aiMode)data.model=req.skill?'off':aiMode.value
+  if(aiMode)data.model=V3.cloud?'full_'+aiMode.value:(req.skill?'off':aiMode.value)
   const r=V3.full?await api('research',data,AbortSignal.any([pending.signal,AbortSignal.timeout(V3.cloud||V3.localAgent?90000:30000)])):publicResult(data)
   if(id!==serial)return
   if(req.project40)r.project40=req.project40
@@ -304,6 +305,11 @@ article=r=>{
  if(r.verification45){
    const v=r.verification45
    add(box,'p',v.provider+' · '+v.rounds.map((x,i)=>(i?'补查':'首轮')+'判读 '+x.judged+'/'+x.selected+' 条，支持或反例 '+x.added+' 条'+(x.error?'（未完成）':'')).join('；'))
+ }
+ if(r.retrieval47){
+   const {mode,counts,supplement}=r.retrieval47
+   add(box,'p',mode+(supplement?' · '+supplement:'')+' · 候选原帖 '+Object.entries(counts).map(([name,n])=>name+' '+n+' 条').join(' / ')+'。候选不代表模型已判读。')
+   if(r.aggregate47)add(box,'p',r.aggregate47.provider+' 选择了'+(r.aggregate47.tool==='sample_check'?'候选覆盖检查':'可检索范围检查')+'，仅使用匿名汇总。')
  }
  if(r.dispatch&&routeName[r.dispatch.mode])add(box,'p',routeName[r.dispatch.mode]+' · '+r.dispatch.calls+' 次模型调度尝试 · '+r.dispatch.stop)
  if(r.dispatch?.selected_by?.length){

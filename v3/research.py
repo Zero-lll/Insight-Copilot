@@ -140,7 +140,7 @@ class Research:
             report=self.run(req,'live')
         return planner.attach(report)
 
-    def run(self,req,arm='D',preview=False,planner=None,goal=None,selector=None):
+    def run(self,req,arm='D',preview=False,planner=None,goal=None,selector=None,hybrid=None):
         import topic_evidence as te,research_private as rp,retrieval22 as rr,analysis_skill
         from backend.scope import Stop
         b=Bound(100 if planner else 22)
@@ -222,6 +222,24 @@ class Research:
             def search(query,subset):
                 z=dict(s,products=subset,sources=[self.repos[p] for p in subset])
                 return rr.retrieve(d,z,query,mode='R0' if getattr(self,'lexical',False) else 'R2',k=5)
+            # Merge a single bounded follow-up for unrepresented products. Preview and historical protocols stay unchanged.
+            if hybrid is not None:
+                try:
+                    def retrieve_scope():
+                        primary=list(search(q,ps))
+                        missing=[p for p in ps if counts[p] and not any(h['product']==p for h in primary)]
+                        if missing and len(missing)<len(ps):
+                            try:
+                                extra=search(q,missing)
+                                primary.extend(h for h in extra if h['product'] in missing)
+                                hybrid['supplement']='已补查未覆盖产品'
+                            except Exception:
+                                hybrid['supplement']='补查未完成，保留首轮候选'
+                        return primary
+                    hits=b.call('全文检索' if getattr(self,'lexical',False) else '混合检索',retrieve_scope)
+                    hybrid.update(hits=hits,mode='全文检索' if getattr(self,'lexical',False) else '混合检索')
+                except Exception:
+                    hybrid.update(hits=[],mode='检索失败')
             found=[]
             if advanced:
                 r.update(q=original,title=original)
@@ -237,10 +255,10 @@ class Research:
                     alt=strategy.analyze(b,d,r,kind,data,cut,search,method=='综合研究')
                 r['candidates']=len({x['url'] for x in r['ev']}|{u for _,items in data.values() for _,u,_,_ in items})
             elif arm=='B' or method!='快速统计':
-                found=b.call('FTS5 全文检索' if getattr(self,'lexical',False) else '混合检索',lambda:search(q,ps))
+                found=hybrid['hits'] if hybrid is not None else b.call('FTS5 全文检索' if getattr(self,'lexical',False) else '混合检索',lambda:search(q,ps))
                 if arm in ('live','D') and method=='综合研究':
                     thin=[p for p in ps if sum(x['product']==p for x in found)<2]
-                    if thin:
+                    if thin and not (hybrid is not None and ('supplement' in hybrid or not found)):
                         extra=b.call('弱侧补查',lambda:search((kind or q)+' '+q,thin))
                         found=list({x['url']:x for x in found+extra}.values())
                 for x in found:
