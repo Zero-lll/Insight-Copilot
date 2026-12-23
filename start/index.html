@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>进入研究工作台 · Insight Copilot</title>
+<style>
+body{background:#f6f3ea;color:#274437;margin:0;display:grid;place-items:center;min-height:100svh;font:16px/1.8 system-ui,sans-serif}main{width:min(88%,560px);padding:24px 0;text-align:center}img{width:144px}h1{font: bold clamp(32px,7vw,46px) Georgia;margin:15px auto}h2{font-size:20px;margin:18px auto 0}p{color:#565f58;max-width:26em;margin:10px auto 26px}a,button{font:inherit;color:#784044;cursor:pointer;margin:8px}button{color:white;background:#304b40;border:0;border-radius:9px;padding:7px 21px}small{display:block;margin-top:20px}a:focus-visible,button:focus-visible{outline:3px solid #a16a6d;outline-offset:4px}
+</style>
+<main><img src="../fox.svg" alt=""><h1>Insight Copilot</h1>
+<h2 role="status">正在连接研究工作台…</h2>
+<p>工作台空闲后需要一点时间启动。连接成功后会自动进入，无需刷新。</p>
+<button hidden>重新连接</button><a href="../">先浏览历史案例</a>
+<small><a id="direct" href="https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest">直接打开腾讯云工作台</a></small>
+<noscript>请启用 JavaScript 或使用上面的直接入口。</noscript></main>
+<script>
+const direct=document.querySelector('#direct').href, title=document.querySelector('h2'), desc=document.querySelector('p'), retry=document.querySelector('button')
+let running=false
+function probe(){
+ return new Promise(resolve=>{
+  const asset=new Image()
+  const stop=setTimeout(()=>done(false),33000)
+  function done(ok){clearTimeout(stop);asset.onload=asset.onerror=null;if(!ok)asset.removeAttribute('src');resolve(ok)}
+  asset.onload=()=>done(asset.naturalWidth>0)
+  asset.onerror=()=>done(false)
+  asset.src=new URL('fox.svg',direct).href
+ })
+}
+async function connect(){
+ if(running)return
+ running=true
+ retry.hidden=true
+ desc.textContent='工作台空闲后需要一点时间启动。连接成功后会自动进入，无需刷新。'
+ const start=Date.now()
+ for(let i=0;i<5 && Date.now()-start<85000;i++){
+  title.textContent=i?'正在重新连接 · 第 '+(i+1)+' 次尝试':'正在连接研究工作台…'
+  if(await probe()){title.textContent='已连接，正在进入工作台…';location.replace(direct);return}
+  if(i<4)await new Promise(r=>setTimeout(r,[2500,5000,8000,12000][i]))
+ }
+ running=false
+ title.textContent='暂时无法连接工作台'
+ desc.textContent='可以稍后重新连接，或先查看公开案例。案例页不调用实时模型。'
+ retry.hidden=false
+}
+retry.onclick=connect
+connect()
+</script></html>
