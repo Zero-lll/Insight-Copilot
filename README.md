@@ -6,13 +6,13 @@
 
 帮 AI 创作工具产品经理在需求评审前查清竞品反馈，核对原帖和反例，决定先验证哪一个问题。
 
-### [立即在线体验 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)
+### [立即在线体验 ↗](https://zero-lll.github.io/Insight-Copilot/start/)
 
 腾讯云 CloudBase · 公开版 V4.6 · 无需安装、注册或自备 API Key
 
 [浏览备用案例](https://zero-lll.github.io/Insight-Copilot/) · [观看演示](#一分钟产品演示)
 
-首次打开可能需要等待实例启动。备用版提供公开摘要和历史案例，不调用实时模型。
+入口会在工作台启动时自动重试。若连接页无法打开，可[直连腾讯云工作台](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)。备用版提供公开摘要和历史案例，不调用实时模型。
 
 **6 款 AI 创作工具 · 25,238 条真实 GitHub 主帖 · 24,395 条可检索反馈**
 
@@ -22,7 +22,7 @@
 
 [双模型四题报告对照](evaluation/V3/report45.md) · [混元与 DeepSeek 线上对照](evaluation/V3/dispatch44.md) · [从问题到决策](#从产品问题到一次决策) · [本轮变更、失败与复验](docs/V3/33-可复现决策与证据验收.md)
 
-[![Insight Copilot V4.6 研究工作台，本地部署包预览](docs/V3/images/research-cloud-46.png)](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)
+[![Insight Copilot V4.6 研究工作台，本地部署包预览](docs/V3/images/research-cloud-46.png)](https://zero-lll.github.io/Insight-Copilot/start/)
 
 [观看演示](#一分钟产品演示) · [查看量化结果](#量化结果) · [查看 V4.0 研究项目与决策工作台](#研究项目与产品决策) · [三版混元同题对照](docs/V3/30-三版混元对照与报告保全.md)
 
@@ -153,7 +153,7 @@ Insight Copilot 帮助 AI 创作工具的产品经理从两条路径找到值得
 
 ### 新手找不到模型，要不要给导入流程加目录引导？
 
-**[在线试一试 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)**　选择输入框下方的「两款工具的模型配置有何差异？」，点击「开始研究」。展开洞察卡，点击产品名和编号核对原帖。
+**[在线试一试 ↗](https://zero-lll.github.io/Insight-Copilot/start/)**　选择输入框下方的「两款工具的模型配置有何差异？」，点击「开始研究」。展开洞察卡，点击产品名和编号核对原帖。
 
 两个开源社区都出现了关于模型目录的讨论。一个产品有几十条相关材料，另一个只找到一例。下次需求评审，应该提一个跨产品的通用方案，还是先复现某个具体障碍？
 
@@ -318,7 +318,7 @@ python tests/offline41.py
 
 ## 运行与部署
 
-**[打开在线工作台 ↗](https://insight-copilot-367874-9-1564168487.sh.run.tcloudbase.com/?forest)**　默认基础研究无需大模型。选择混元 Agent 或 DeepSeek Agent 即可按需分析。遮罩编辑、创作效率、提示词和生成质量支持两款模型逐帖核验。混元可自动扩大候选范围，实际判读量受缓存和剩余调用次数限制。模型不可用时仍可查询、看图表和导出。
+**[打开在线工作台 ↗](https://zero-lll.github.io/Insight-Copilot/start/)**　默认基础研究无需大模型。选择混元 Agent 或 DeepSeek Agent 即可按需分析。遮罩编辑、创作效率、提示词和生成质量支持两款模型逐帖核验。混元可自动扩大候选范围，实际判读量受缓存和剩余调用次数限制。模型不可用时仍可查询、看图表和导出。
 
 线上采用 **腾讯云 CloudBase 云托管 + Docker**。HTML、CSS 和 JavaScript 界面通过同源接口访问 Python / Waitress 服务。SQLite、FTS5、FAISS 和本地向量模型随私有容器部署，公开仓库不分发研究库、权重或密钥。模型共用访客和网络每日 5 次、全站每日 10 次、累计 30 次的研究限额，每次研究合计最多请求模型两次。部署者仅在服务端设置 `IC_DEEPSEEK_KEY`，无需访客填写。缺少该配置时禁用 DeepSeek。两路调度均依赖腾讯云授权和额度服务，凭证过期或额度耗尽时保留基础研究。实例按需启动，首次打开可能需要等待。
 
